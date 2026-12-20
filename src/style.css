@@ -18,9 +18,10 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #0d141c; }
 body {
-  font-family: "Pixelify Sans", ui-monospace, monospace;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
   color: var(--white);
-  -webkit-font-smoothing: none;
+  -webkit-font-smoothing: antialiased;
   user-select: none;
   touch-action: none;
 }
@@ -198,3 +199,16 @@ img.px, .px { image-rendering: pixelated; image-rendering: crisp-edges; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* legibility: pixel font only for big display text; everything else in a clean rounded sans */
+.btn, .book h2, #menu h2, #banner .b1, #dialog .who b, .detail h3 { font-family: "Pixelify Sans", "Nunito", sans-serif; }
+#hud .clock, #hud .place, #hud .count, #hud .bl, #prompt { font-size: 17px; }
+#hud .place .cat, #hud .bl { font-size: 15px; }
+.say { font-size: 16px; font-weight: 800; }
+.nameplate { font-size: 16px; font-weight: 800; }
+.card b { font-size: 17px; } .card small { font-size: 14px; }
+.catbtn { font-size: 17px; } .catbtn .n { font-size: 14px; }
+#dialog { font-size: 21px; } #dialog .who small { font-size: 16px; }
+#title .tag { font-size: 21px; font-weight: 800; }
+#title .foot { font-size: 15px; }
+.toast { font-size: 17px; } .toast .t1 { font-size: 14px; font-weight: 800; }
