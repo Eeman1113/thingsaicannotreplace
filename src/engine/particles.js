@@ -25,22 +25,28 @@ export class Particles {
     this.a = assets;
     this.cap = cap;
     this.n = 0;
-    const F = (k) => new Float32Array(cap);
+    const F = () => new Float32Array(cap);
     this.x = F(); this.y = F(); this.z = F(); this.vx = F(); this.vy = F(); this.vz = F();
     this.life = F(); this.max = F(); this.ph = F();
     this.kind = new Uint8Array(cap);
     this.kindList = Object.keys(KINDS);
+    this.K = this.kindList.map((k) => KINDS[k]);
+    this.index = new Map(this.kindList.map((k, i) => [k, i]));
     this.spr = this.kindList.map((k) => {
-      for (const s0 of KINDS[k].sprite) for (const s of ["fx_" + s0, s0]) { const g = assets.groups.get(s); if (g) return g.map((n) => assets.sprite(n)); if (assets.sprite(s)) return [assets.sprite(s)]; }
+      for (const s0 of KINDS[k].sprite) for (const s of ["fx_" + s0, s0]) { const g = assets.groups.get(s); if (g) return g.map((n) => assets.sprite(n)).filter(Boolean); if (assets.sprite(s)) return [assets.sprite(s)]; }
       return null;
     });
+    // per-kind flags resolved once instead of per particle per frame
+    this.glows = this.kindList.map((k) => !!(KINDS[k].glow || k === "firefly" || k === "sparks"));
+    this.windy = this.kindList.map((k) => (KINDS[k].sprite[0] === "smoke_puff" || KINDS[k].wobble ? 0.6 : 0));
+    this.splashKind = this.index.get("splash");
     this.quality = 1;
   }
 
   emit(kind, x, y, z, count) {
-    const ki = this.kindList.indexOf(kind);
-    if (ki < 0 || !this.spr[ki]) return;
-    const K = KINDS[kind];
+    const ki = this.index.get(kind);
+    if (ki === undefined || !this.spr[ki] || !this.spr[ki].length) return;
+    const K = this.K[ki];
     const n = Math.max(1, Math.round((count ?? K.n) * this.quality));
     for (let k = 0; k < n; k++) {
       if (this.n >= this.cap) return;
@@ -57,13 +63,13 @@ export class Particles {
 
   update(dt, wind, groundAt) {
     for (let i = 0; i < this.n; i++) {
-      const K = KINDS[this.kindList[this.kind[i]]];
+      const ki = this.kind[i], K = this.K[ki];
       this.life[i] -= dt;
       if (this.life[i] <= 0) { this.kill(i); i--; continue; }
       this.vy[i] += (K.g || 0) * dt;
       let wx = 0;
       if (K.wobble) wx = Math.sin(this.ph[i] + this.life[i] * K.wobble) * 0.6;
-      this.x[i] += (this.vx[i] + wx + wind * (K.sprite[0] === "smoke_puff" || K.wobble ? 0.6 : 0)) * dt;
+      this.x[i] += (this.vx[i] + wx + wind * this.windy[ki]) * dt;
       this.y[i] += this.vy[i] * dt;
       this.z[i] += this.vz[i] * dt;
       if (K.splash && groundAt) {
@@ -81,16 +87,20 @@ export class Particles {
     this.life[i] = this.life[j]; this.max[i] = this.max[j]; this.ph[i] = this.ph[j]; this.kind[i] = this.kind[j];
   }
 
+  // drop everything (after a teleport the old particles would hang in mid air far away)
+  clear() { this.n = 0; }
+
   draw(batch, night) {
+    const glowV = 1.4 + night * 1.5;
     for (let i = 0; i < this.n; i++) {
-      const ki = this.kind[i], K = KINDS[this.kindList[ki]], arr = this.spr[ki];
+      const ki = this.kind[i], K = this.K[ki], arr = this.spr[ki];
       const info = arr[(i + (this.ph[i] * 10 | 0)) % arr.length];
       const t = 1 - this.life[i] / this.max[i];
       let a = K.fade ? Math.min(1, (1 - t) * 2.2, t * 8 + 0.2) : 1;
       if (K.blink) a *= 0.5 + 0.5 * Math.sin(this.ph[i] * 3 + this.life[i] * 4);
       const sc = (K.scale || 1) * (1 + (K.grow || 0) * t);
       const fr = info.frames > 1 ? Math.floor((t * info.frames * 2 + this.ph[i]) % info.frames) : -1;
-      const glow = (K.glow || ki === this.kindList.indexOf("firefly") || ki === this.kindList.indexOf("sparks")) ? 1.4 + night * 1.5 : 1;
+      const glow = this.glows[ki] ? glowV : 1;
       batch.add(info, this.x[i], this.y[i], this.z[i], false, 0, glow, glow, glow, a, sc, fr);
     }
   }

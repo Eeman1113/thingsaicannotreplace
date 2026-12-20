@@ -24,11 +24,35 @@ import { THEMES, THEME_KEYS, blankTheme } from "./game/themes.js";
 
 const SEED = 20261220;
 
+// Quality ladder, best first. "auto" starts from a guess based on the GPU and walks down (fast)
+// or back up (slowly, at most once per level) from measured frame and GPU times.
 const QUALITY = {
-  high: { shadows: true, shadowSize: 2048, dof: true, targetH: 270, particles: 1, radius: 3 },
-  medium: { shadows: true, shadowSize: 1024, dof: true, targetH: 250, particles: 0.7, radius: 3 },
-  low: { shadows: false, shadowSize: 512, dof: false, targetH: 220, particles: 0.4, radius: 2 },
+  high: { shadows: true, shadowSize: 2048, dof: true, targetH: 270, particles: 1, radius: 3, lights: 12 },
+  medium: { shadows: true, shadowSize: 1024, dof: true, targetH: 250, particles: 0.7, radius: 3, lights: 8 },
+  low: { shadows: false, shadowSize: 512, dof: false, targetH: 220, particles: 0.4, radius: 2, lights: 4 },
+  potato: { shadows: false, shadowSize: 512, dof: false, targetH: 200, particles: 0.25, radius: 2, lights: 2 },
 };
+const LEVELS = ["high", "medium", "low", "potato"];
+const BUILD = typeof __BUILD_ID__ !== "undefined" ? __BUILD_ID__ : "dev";
+
+// first guess at what this machine can do, from the GPU name and a few hints
+function guessTier(gl) {
+  let name = "";
+  try {
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    name = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "");
+  } catch { /* hidden by the browser */ }
+  const s = name.toLowerCase(), ua = navigator.userAgent || "";
+  const mobile = /android|iphone|ipad|ipod|mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && /macintosh/i.test(ua));
+  const cores = navigator.hardwareConcurrency || 4, mem = navigator.deviceMemory || 4;
+  let t = 0;
+  if (/swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic|mesa offscreen/.test(s)) t = 3;
+  else if (/mali-[t4]|mali-g[57]\d\b|adreno \(tm\) [2-5]\d\d|adreno [2-5]\d\d|powervr|sgx|gma|intel.*hd graphics( [2-5]\d{2,3})?\b/.test(s)) t = 2;
+  else if (mobile || (/intel/.test(s) && !/iris xe|arc/.test(s))) t = 1;
+  if (cores <= 2 || mem <= 2) t = Math.max(t, 2);
+  else if (cores <= 4 && mem <= 4) t = Math.max(t, 1);
+  return { tier: t, name };
+}
 const hash = (a, b, s = 0) => {
   let x = Math.imul(a | 0, 374761393) + Math.imul(b | 0, 668265263) + Math.imul(s | 0, 2246822519);
   x = Math.imul(x ^ (x >>> 13), 1274126177);
@@ -61,23 +85,43 @@ class Game {
     this.assetsUrl = (p) => url(p);
     this.tmpV = new THREE.Vector3();
     this.tmpP = { x: 0, y: 0, z: 0 };
-    this.fps = { acc: 0, n: 0, t: 0, level: 0 };
+    this.fps = { level: 0, ceil: 0, win: 0, bad: 0, n: 0, good: 0, grace: 4, gpu: 0, gpuN: 0, fails: [0, 0, 0, 0] };
+    this.frameCb = (t) => this.frame(t);
+    this.vsync = 16.67; this.vsyncN = 1; this.vsyncWant = 1; this.skipK = 0; this.lastRaf = 0; this.vsyncT = 500;
+    this.vsyncBuf = new Float32Array(90); this.vsyncTmp = new Float32Array(90); this.vsyncI = 0; this.vsyncC = 0;
+    this.stream = { key: -1, missing: 1, urgent: false };
+    this.holdFade = 0;
+    this.hudT = 0; this.promptT = 0; this.promptFor = undefined;
+    this.sayPool = []; this.says = []; this.kept = [];
+    this.lightCand = [];
+    this.tgtNpc = { type: "npc", npc: null }; this.tgtProp = { type: "prop", prop: null };
+    this.hudState = { day: 1, time: "", weather: "sun", place: "", placeCat: -1, biome: "", found: 0, total: 0 };
+    this.musicT = 0; this.musicCur = null; this.musicPend = null; this.musicPendT = 0;
+    this.saveWarned = false;
   }
 
-  qualityFor() {
+  qualityName() {
     const s = this.settings.quality;
-    let q = QUALITY[s] || QUALITY.high;
-    if (s === "auto") q = QUALITY[["high", "medium", "low"][this.fps.level]] || QUALITY.high;
-    q = { ...q };
+    return s === "auto" || !QUALITY[s] ? LEVELS[this.fps.level] || "high" : s;
+  }
+  qualityFor() {
+    let q = { ...QUALITY[this.qualityName()] };
     if (this.settings.dof === "off") q.dof = false;
     if (this.settings.pixel !== "auto") q.forceScale = +this.settings.pixel;
     return q;
   }
 
   async boot() {
-    // WebGL2 check
-    const test = document.createElement("canvas").getContext("webgl2");
-    if (!test) { document.getElementById("ui").innerHTML = `<div class="nojs">This world needs WebGL2. Please try a recent Chrome, Firefox, Edge or Safari.</div>`; return; }
+    // WebGL2 check, and a first guess at how much this GPU can take
+    let test = null;
+    try { test = document.createElement("canvas").getContext("webgl2"); } catch { test = null; }
+    if (!test) { this.fatal("This world needs WebGL2, which this browser or graphics driver does not offer.", "Try a recent Chrome, Firefox, Edge or Safari, and make sure hardware acceleration is switched on."); return; }
+    const tier = guessTier(test);
+    try { test.getExtension("WEBGL_lose_context")?.loseContext(); } catch { /* fine */ }
+    this.gpuName = tier.name;
+    const saved = this.settings.autoLevel;
+    this.fps.level = Number.isInteger(saved) && saved >= 0 && saved < LEVELS.length ? saved : tier.tier;
+    this.fps.ceil = Math.min(this.fps.level, tier.tier);
     this.assets = new Assets();
     const loadingEl = document.createElement("div");
     loadingEl.id = "loading";
@@ -101,17 +145,27 @@ class Game {
       const f = sp && sp.foot ? sp.foot : [1, 1];
       return [Math.min(4, Math.max(1, f[0])), Math.min(3, Math.max(1, f[1]))];
     });
-    const worker = new Worker(new URL("./worldgen.worker.js", import.meta.url), { type: "module" });
-    const data = await new Promise((res, rej) => {
-      worker.onmessage = (ev) => {
-        const m = ev.data;
-        if (m.type === "progress") this.ui.showLoading(m.label, 0.25 + m.p * 0.7);
-        else if (m.type === "done") res(m.world);
-      };
-      worker.onerror = (e) => rej(e);
-      worker.postMessage({ type: "gen", seed: SEED, entries: E.map((e) => [e.cat, e.station, e.biome, ACTS.indexOf(e.act)]), foot, decoKinds: decoForWorker() });
-    });
-    worker.terminate();
+    const genMsg = { type: "gen", seed: SEED, entries: E.map((e) => [e.cat, e.station, e.biome, ACTS.indexOf(e.act)]), foot, decoKinds: decoForWorker() };
+    const onGen = (m, res) => {
+      if (m.type === "progress") this.ui.showLoading(m.label, 0.25 + m.p * 0.7);
+      else if (m.type === "done") res(m.world);
+    };
+    let data = null;
+    try {
+      const worker = new Worker(new URL("./worldgen.worker.js", import.meta.url), { type: "module" });
+      data = await new Promise((res, rej) => {
+        worker.onmessage = (ev) => onGen(ev.data, res);
+        worker.onerror = (e) => { e.preventDefault?.(); rej(e); };
+        worker.onmessageerror = (e) => rej(e);
+        worker.postMessage(genMsg);
+      }).finally(() => worker.terminate());
+    } catch (err) {
+      // workers blocked or broken (old browser, strict privacy mode): build the world right here
+      console.warn("[world] worker failed, generating on the main thread", err && (err.message || err));
+      this.ui.showLoading("Raising the land", 0.3);
+      await new Promise((r) => setTimeout(r, 30));
+      data = await this.generateInline(genMsg, onGen);
+    }
     console.log(`[world] generated in ${data.ms | 0} ms: ${data.settlements.length} settlements, ${data.npcs.length} villagers, ${data.props.length} props`);
     this.ui.showLoading("Waking the villagers", 0.96);
     this.world = new World(data, E);
@@ -132,19 +186,79 @@ class Game {
     this.player.place(this.start.x + 0.5, this.start.y + 0.5);
     this.camFocus = new THREE.Vector3(this.player.x, this.player.y, this.player.z);
     this.chunks.warm(this.player.x, this.player.z);
+    this.stream.key = -1;
+    this.applyLights(this.qualityFor());
+    // compile every shader now, behind the loading screen, so nothing stutters on first sight
+    this.ui.showLoading("Lighting the lamps", 0.98);
+    await this.prewarm();
     this.ui.hideLoading();
     this.toTitle(true);
-    addEventListener("resize", () => this.renderer.resize());
-    document.addEventListener("visibilitychange", () => { if (document.hidden) { this.save(); this.paused = true; } else { this.paused = false; this.last = performance.now(); } });
-    addEventListener("pointerdown", () => this.audio.unlock(), { once: true });
-    addEventListener("keydown", () => this.audio.unlock(), { once: true });
-    this.last = performance.now();
-    requestAnimationFrame((t) => this.frame(t));
+    let rz = 0;
+    addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { this.renderer.resize(); this.fps.grace = Math.max(this.fps.grace, 1); }); });
+    document.addEventListener("visibilitychange", () => this.onVisibility());
+    addEventListener("pagehide", () => this.save());
+    addEventListener("beforeunload", () => this.save());
+    const unlock = () => this.audio.unlock();
+    addEventListener("pointerdown", unlock, { once: true, capture: true });
+    addEventListener("keydown", unlock, { once: true, capture: true });
+    addEventListener("touchend", unlock, { once: true, capture: true });
+    this.input.onDevice = (d) => { if (d === "pad" && this.mode === "play") this.ui.toast("Gamepad ready", "Left stick walks, A talks, B runs or goes back, X map, Y list, Start menu.", this.ui.kit.icon("star", 24)); };
+    this.canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.contextLost = true; this.save(); }, false);
+    this.canvas.addEventListener("webglcontextrestored", () => { this.save(); location.reload(); }, false);
+    this.last = this.lastRaf = performance.now();
+    requestAnimationFrame(this.frameCb);
     this.registerSW();
   }
 
+  // the worker module, run on this thread when workers are unavailable
+  async generateInline(msg, onGen) {
+    const prevPM = self.postMessage, prevOM = self.onmessage;
+    let resolve;
+    const done = new Promise((r) => (resolve = r));
+    self.postMessage = (m) => onGen(m, resolve);
+    try {
+      await import("./worldgen.worker.js");
+      const handler = self.onmessage;
+      self.onmessage = prevOM;
+      handler({ data: msg });
+      return await done;
+    } finally { self.postMessage = prevPM; self.onmessage = prevOM; }
+  }
+
+  fatal(msg, sub) {
+    const el = document.getElementById("ui");
+    if (el) el.innerHTML = `<div class="nojs">${msg}${sub ? `<br><small>${sub}</small>` : ""}</div>`;
+  }
+
+  async prewarm() {
+    const R = this.renderer;
+    try {
+      R.look(this.camFocus.x, this.camFocus.y, this.camFocus.z);
+      if (R.r.compileAsync) await Promise.race([R.r.compileAsync(this.scene, R.camera), new Promise((r) => setTimeout(r, 4000))]);
+      else R.r.compile(this.scene, R.camera);
+      // one real frame compiles the shadow, blur, bloom and composite passes too
+      this.drawWorld(0);
+    } catch (e) { console.warn("[prewarm]", e); }
+  }
+
+  onVisibility() {
+    if (document.hidden) {
+      this.save();
+      this.paused = true;
+      this.audio.setHidden(true);
+    } else {
+      this.paused = false;
+      this.last = this.lastRaf = performance.now();
+      this.fps.grace = Math.max(this.fps.grace, 2);
+      this.audio.setHidden(false);
+    }
+  }
+
   registerSW() {
-    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register(url("sw.js")).catch(() => {});
+    if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+    // the build id in the URL gives every deploy its own cache, so a new build is never hidden
+    // behind an old one
+    navigator.serviceWorker.register(url("sw.js?v=" + encodeURIComponent(BUILD))).then((reg) => reg.update?.().catch(() => {})).catch(() => {});
   }
 
   makeVillageNames() {
@@ -209,6 +323,7 @@ class Game {
     this.dynBatch = new SpriteBatch(this.spriteMat, this.spriteDepth, 1600, { dynamic: true });
     this.scene.add(this.dynBatch.mesh);
     this.particles = new Particles(A, 900);
+    this.initGpuTimer();
     this.particles.quality = q.particles;
     this.chars = new CharDrawer(A);
     this.light = makeLightState();
@@ -216,16 +331,32 @@ class Game {
 
   applySettings(rebuild) {
     const s = this.settings;
+    const v = (x, d) => (typeof x === "number" && x >= 0 && x <= 1 ? x : d);
+    s.master = v(s.master, 0.8); s.music = v(s.music, 0.55); s.sfx = v(s.sfx, 0.8); s.amb = v(s.amb, 0.7);
+    if (s.quality !== "auto" && !QUALITY[s.quality]) s.quality = "auto";
     Object.assign(this.audio.vol, { master: s.master, music: s.music, sfx: s.sfx, amb: s.amb });
     this.audio.applyVol();
     this.clock.speed = 14 / (+s.daylen || 14);
     if (rebuild) {
       const q = this.qualityFor();
-      this.renderer.setQuality(q);
-      this.particles.quality = q.particles;
-      if (this.chunks.radius !== q.radius) { this.chunks.radius = q.radius; }
+      const key = JSON.stringify(q);
+      if (key !== this.qKey) {
+        this.qKey = key;
+        this.renderer.setQuality(q);
+        this.applyLights(q);
+        this.particles.quality = q.particles;
+        if (this.chunks.radius !== q.radius) { this.chunks.radius = q.radius; this.stream.key = -1; }
+        this.fps.grace = Math.max(this.fps.grace, 3);
+      }
     }
     writeSettings(s);
+  }
+
+  // fewer point lights on weaker machines: every light costs in every lit pixel
+  applyLights(q) {
+    const pool = this.renderer.pool, n = Math.min(pool.length, q.lights ?? pool.length);
+    for (let i = 0; i < pool.length; i++) pool[i].visible = i < n;
+    this.lightN = n;
   }
 
   // ---------------- modes ----------------
@@ -242,7 +373,8 @@ class Game {
       hasSave: !!sv, count: this.entries.length,
       onBegin: () => this.begin(null), onContinue: () => this.begin(sv), onNew: () => { clearSave(); this.begin(null); },
     });
-    this.audio.playMusic("mus_title");
+    this.musicCur = "mus_title";
+    this.audio.setMusic("mus_title", 1);
   }
 
   begin(sv) {
@@ -256,8 +388,11 @@ class Game {
       this.state.visited = new Set(sv.visited || []);
       this.state.waypoint = sv.waypoint || null;
       this.clock.t = sv.t ?? 8 / 24; this.clock.day = sv.day || 1;
+      for (const p of this.npcs.list) p.mem = { met: false, friend: 0, visits: 0, lastDay: -1, practised: false };
       for (const [i, m] of Object.entries(sv.mem || {})) { const p = this.npcs.list[+i]; if (p) Object.assign(p.mem, m); }
-      this.player.place(sv.x ?? this.start.x + 0.5, sv.z ?? this.start.y + 0.5);
+      // a save from a different world, or a spot that is now inside a wall, starts at the village
+      const W = this.world, ok = sv.seed === SEED && sv.x > 1 && sv.z > 1 && sv.x < W.W - 2 && sv.z < W.H - 2 && !W.blocked(Math.floor(sv.x), Math.floor(sv.z));
+      this.player.place(ok ? sv.x : this.start.x + 0.5, ok ? sv.z : this.start.y + 0.5);
     } else {
       for (const p of this.npcs.list) p.mem = { met: false, friend: 0, visits: 0, lastDay: -1, practised: false };
       this.clock.t = 8.2 / 24; this.clock.day = 1;
@@ -266,25 +401,37 @@ class Game {
       this.state.visited.add(this.startVillage.id);
     }
     this.applySettings(false);
-    this.chunks.warm(this.player.x, this.player.z);
+    this.particles.clear();
+    this.animals = []; this.animT = 0;
+    this.stream.key = -1; this.stream.urgent = true;
+    this.holdFade = 2.5;
     this.ui.buildHUD();
     this.lastSettle = null;
     this.camFocus.set(this.player.x, this.player.y, this.player.z);
     this.saveT = 20;
     this.fade = 1;
-    if (!sv) setTimeout(() => this.ui.toast("Welcome", "Walk with WASD. Press E to meet someone. L shows every practice in the world.", this.ui.kit.icon("heart", 24)), 1200);
-    this.audio.playMusic("mus_village_" + (1 + Math.floor(Math.random() * 3)));
+    this.fps.grace = Math.max(this.fps.grace, 3);
+    const how = this.input.device === "touch" ? "Drag on the left to walk, tap Talk to meet someone, List shows every practice in the world."
+      : this.input.device === "pad" ? "Left stick walks, A meets someone, Y shows every practice in the world."
+      : "Walk with WASD. Press E to meet someone. L shows every practice in the world.";
+    if (!sv) setTimeout(() => this.mode === "play" && this.ui.toast("Welcome", how, this.ui.kit.icon("heart", 24)), 1200);
+    this.musicCur = null; this.musicT = 0;
+    this.updateMusic(0, true);
   }
 
   save() {
-    if (this.mode !== "play") return;
+    if (this.mode !== "play" || !this.npcs) return;
     const mem = {};
-    for (const p of this.npcs.list) if (p.mem.met) mem[p.i] = p.mem;
-    writeSave({
+    for (const p of this.npcs.list) if (p.mem && p.mem.met) mem[p.i] = p.mem;
+    const ok = writeSave({
       v: 1, seed: SEED, x: this.player.x, z: this.player.z, t: this.clock.t, day: this.clock.day,
       discovered: [...this.state.discovered], practised: [...this.state.practised], attuned: [...this.state.attuned], visited: [...this.state.visited],
       waypoint: this.state.waypoint, mem,
     });
+    if (!ok && !this.saveWarned) {
+      this.saveWarned = true;
+      this.ui.toast("Could not save", "This browser is not letting the game store your progress (private mode or full storage).", this.ui.kit.icon("heart", 24));
+    }
   }
 
   locate(entry) {
@@ -295,12 +442,44 @@ class Game {
   }
   setWaypoint(loc) { this.state.waypoint = { x: loc.x, y: loc.y, village: loc.village }; }
 
+  // teleport behind a held fade: the screen stays dark while the nearby chunks stream in over a
+  // few frames (instead of one long freeze), then fades up
   fastTravel(s) {
     this.fade = 1;
+    this.holdFade = 2.5;
     this.player.place(s.x + 0.5, s.y + 1.5);
     this.camFocus.set(this.player.x, this.player.y, this.player.z);
-    this.chunks.update(this.player.x, this.player.z, 1e9);
+    this.camLead = null;
+    this.particles.clear();
+    this.animals = []; this.animT = 0;
+    this.lastSettle = undefined;
+    this.stream.key = -1; this.stream.urgent = true;
+    this.fps.grace = Math.max(this.fps.grace, 3);
     this.audio.sfx("sfx_discovery_alt", 0.6);
+  }
+
+  // are the chunks under and just around/above the camera in place?
+  nearReady(fx, fz) {
+    const W = this.world, C = this.chunks, cx = Math.floor(fx / CHUNK), cy = Math.floor(fz / CHUNK);
+    for (let dy = -2; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const x = cx + dx, y = cy + dy;
+      if (x < 0 || y < 0 || x >= W.CW || y >= W.CH) continue;
+      if (!C.chunks.has(C.key(x, y))) return false;
+    }
+    return true;
+  }
+
+  // stream chunks around (fx, fz). Only does work when the focus chunk changes or chunks are
+  // still missing, and builds one chunk per frame while walking so no frame takes the hit of
+  // several (a held fade after a teleport allows a bigger budget).
+  streamChunks(fx, fz) {
+    const S = this.stream;
+    const key = Math.floor(fx / CHUNK) * 65536 + Math.floor(fz / CHUNK);
+    if (key === S.key && S.missing === 0) return;
+    S.key = key;
+    const budget = S.urgent ? 12 : 0;
+    S.missing = this.chunks.update(fx, fz, budget);
+    if (S.missing === 0) S.urgent = false;
   }
 
   // ---------------- interaction ----------------
@@ -309,21 +488,25 @@ class Game {
     const fx = P.dir === "side" ? (P.flip ? -1 : 1) : 0, fz = P.dir === "down" ? 1 : P.dir === "up" ? -1 : 0;
     const px = P.x + fx * 0.6, pz = P.z + fz * 0.6;
     const npc = this.npcs.nearestTo(px, pz, 1.35);
-    if (npc) return { type: "npc", npc };
+    if (npc) { this.tgtNpc.npc = npc; return this.tgtNpc; }
     // props: wayshrine, notice board, unattended stations
     const tx = Math.floor(px), tz = Math.floor(pz);
     const W = this.world;
-    const k = Math.floor(tx / CHUNK) + Math.floor(tz / CHUNK) * W.CW;
-    let best = null, bd = 2.2;
-    for (const dk of [0, -1, 1, -W.CW, W.CW, -W.CW - 1, -W.CW + 1, W.CW - 1, W.CW + 1]) {
-      const list = W.chunkProps.get(k + dk);
+    const ccx = Math.floor(tx / CHUNK), ccz = Math.floor(tz / CHUNK);
+    let best = null, bd = 2.2 * 2.2;
+    for (let dz = -1; dz <= 1; dz++) for (let dx = -1; dx <= 1; dx++) {
+      const cx = ccx + dx, cz = ccz + dz;
+      if (cx < 0 || cz < 0 || cx >= W.CW || cz >= W.CH) continue;
+      const list = W.chunkProps.get(cx + cz * W.CW);
       if (!list) continue;
-      for (const p of list) {
-        const d = Math.hypot(p.x + 0.5 - px, p.y + 0.5 - pz);
-        if (d < bd && (p.kind === "wayshrine" || p.kind === "notice_board" || p.e >= 0)) { bd = d; best = p; }
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        if (!(p.kind === "wayshrine" || p.kind === "notice_board" || p.e >= 0)) continue;
+        const ex = p.x + 0.5 - px, ez = p.y + 0.5 - pz, d = ex * ex + ez * ez;
+        if (d < bd) { bd = d; best = p; }
       }
     }
-    if (best) return { type: "prop", prop: best };
+    if (best) { this.tgtProp.prop = best; return this.tgtProp; }
     return null;
   }
 
@@ -422,31 +605,110 @@ class Game {
 
   // ---------------- per-frame ----------------
   frame(now) {
-    requestAnimationFrame((t) => this.frame(t));
-    if (this.paused) return;
+    requestAnimationFrame(this.frameCb);
+    if (this.paused || this.contextLost) { this.last = this.lastRaf = now; return; }
+    // measure the display's refresh interval, then on 120/144/240 Hz screens only do a frame of
+    // work every Nth refresh (steady 60 to 82 fps) so fast monitors do not cook laptops
+    const raw = now - this.lastRaf;
+    this.lastRaf = now;
+    const VB = this.vsyncBuf;
+    if (raw > 2 && raw < 40) { VB[this.vsyncI] = raw; this.vsyncI = (this.vsyncI + 1) % VB.length; if (this.vsyncC < VB.length) this.vsyncC++; }
+    if ((this.vsyncT -= raw) <= 0 && this.vsyncC >= 30) {
+      // the refresh interval is the low end of what rAF reports (long gaps are missed frames)
+      this.vsyncT = 1000;
+      const tmp = this.vsyncTmp;
+      for (let i = 0; i < this.vsyncC; i++) tmp[i] = VB[i];
+      const sorted = tmp.subarray(0, this.vsyncC).sort();
+      this.vsync = sorted[Math.floor(this.vsyncC * 0.2)];
+      const n = this.settings.fpscap === "off" ? 1 : Math.max(1, Math.floor(16.67 / this.vsync + 0.08));
+      // change the divisor only when two readings in a row agree
+      if (n === this.vsyncWant) this.vsyncN = n; else this.vsyncWant = n;
+    }
+    if (this.vsyncN > 1 && (++this.skipK % this.vsyncN) !== 0) return;
     let dt = (now - this.last) / 1000;
     this.last = now;
-    if (dt > 0.1) dt = 0.1;
+    // a long stall (tab switch, debugger, alt-tab) resumes gently instead of teleporting
+    if (dt > 0.25) dt = 1 / 60; else if (dt > 0.1) dt = 0.1;
+    if (dt <= 0) return;
+    const t0 = performance.now();
     this.time += dt;
     U.uTime.value = this.time;
-    this.input.poll();
-    this.adaptQuality(dt);
+    this.input.setContext(this.mode, this.ui.open);
+    this.input.poll(dt);
     if (this.mode === "title") this.updateTitle(dt);
     else if (this.mode === "play") this.updatePlay(dt);
     this.drawWorld(dt);
+    // stream chunks after the frame is submitted, so the GPU is already drawing while we build
+    // (one chunk per frame), a little ahead of where the player is heading
+    const P = this.player, play = this.mode === "play";
+    this.streamChunks(this.camFocus.x + (play ? P.vx * 0.6 : 0), this.camFocus.z + (play ? P.vz * 0.6 : 0));
     this.input.endFrame();
+    this.adaptQuality(dt, performance.now() - t0);
   }
 
-  adaptQuality(dt) {
-    if (this.settings.quality !== "auto") return;
+  // ---- GPU timer (where the browser offers it) for an honest read of GPU load ----
+  initGpuTimer() {
+    try {
+      const gl = this.renderer.r.getContext();
+      const ext = gl.getExtension("EXT_disjoint_timer_query_webgl2");
+      if (!ext) return;
+      this.gt = { gl, ext, q: [], free: [], active: null };
+      for (let i = 0; i < 4; i++) this.gt.free.push(gl.createQuery());
+    } catch { this.gt = null; }
+  }
+  gpuBegin() {
+    const T = this.gt;
+    if (!T || T.active || !T.free.length) return;
+    try { const q = T.free.pop(); T.gl.beginQuery(T.ext.TIME_ELAPSED_EXT, q); T.active = q; } catch { this.gt = null; }
+  }
+  gpuEnd() {
+    const T = this.gt;
+    if (!T || !T.active) return;
+    try {
+      T.gl.endQuery(T.ext.TIME_ELAPSED_EXT); T.q.push(T.active); T.active = null;
+      // collect finished results (a frame or two late)
+      const gl = T.gl;
+      while (T.q.length && gl.getQueryParameter(T.q[0], gl.QUERY_RESULT_AVAILABLE)) {
+        const q = T.q.shift();
+        const disjoint = gl.getParameter(T.ext.GPU_DISJOINT_EXT);
+        const ns = gl.getQueryParameter(q, gl.QUERY_RESULT);
+        T.free.push(q);
+        if (!disjoint) { this.fps.gpu += ns / 1e6; this.fps.gpuN++; }
+      }
+    } catch { this.gt = null; }
+  }
+
+  // Auto quality. Every 2 s: if more than a fifth of frames missed their slot (or the GPU is
+  // nearly saturated) drop a level. After 20 s of comfortable frames with plenty of GPU
+  // headroom try one level up, but never back to a level that already failed twice.
+  adaptQuality(dt, cpuMs) {
     const f = this.fps;
-    f.acc += dt; f.n++;
-    if (f.acc > 3) {
-      const avg = f.acc / f.n;
-      f.acc = 0; f.n = 0;
-      if (avg > 1 / 38 && f.level < 2) { f.level++; this.applySettings(true); console.log("[quality] lowering to", f.level); }
-      else if (avg < 1 / 58 && f.level > 0 && (f.up = (f.up || 0) + 1) > 6) { f.up = 0; f.level--; this.applySettings(true); }
+    if (this.settings.quality !== "auto") { f.win = 0; f.n = 0; f.bad = 0; f.gpu = 0; f.gpuN = 0; return; }
+    if (f.grace > 0) { f.grace -= dt; f.win = 0; f.n = 0; f.bad = 0; f.gpu = 0; f.gpuN = 0; return; }
+    const slot = this.vsync * this.vsyncN;
+    f.win += dt; f.n++;
+    if (dt * 1000 > slot * 1.45 || cpuMs > slot * 0.9) f.bad++;
+    if (f.win < 2) return;
+    const badR = f.bad / Math.max(1, f.n), gpu = f.gpuN ? f.gpu / f.gpuN : -1;
+    f.win = 0; f.n = 0; f.bad = 0; f.gpu = 0; f.gpuN = 0;
+    const hot = badR > 0.2 || gpu > slot * 0.92;
+    if (hot && f.level < LEVELS.length - 1) {
+      f.fails[f.level]++;
+      f.level++; f.good = 0;
+      this.onAutoLevel("lower", badR, gpu);
+      return;
     }
+    const comfy = badR < 0.03 && (gpu < 0 ? true : gpu < slot * 0.4);
+    f.good = comfy ? f.good + 2 : 0;
+    if (f.good >= 20 && f.level > 0 && f.fails[f.level - 1] < 2) {
+      f.level--; f.good = 0;
+      this.onAutoLevel("raise", badR, gpu);
+    }
+  }
+  onAutoLevel(dir, badR, gpu) {
+    console.log(`[quality] ${dir} to ${LEVELS[this.fps.level]} (missed ${(badR * 100) | 0}%, gpu ${gpu < 0 ? "n/a" : gpu.toFixed(1) + " ms"})`);
+    this.settings.autoLevel = this.fps.level;
+    this.applySettings(true);
   }
 
   updateTitle(dt) {
@@ -481,6 +743,8 @@ class Game {
       const mv = this.mapView, sp = 260 / mv.zoom * dt;
       if (inp.down("KeyA") || inp.down("ArrowLeft")) mv.cx -= sp; if (inp.down("KeyD") || inp.down("ArrowRight")) mv.cx += sp;
       if (inp.down("KeyW") || inp.down("ArrowUp")) mv.cy -= sp; if (inp.down("KeyS") || inp.down("ArrowDown")) mv.cy += sp;
+      // gamepad stick pans the map too
+      if (inp.ax || inp.ay) { mv.cx += inp.ax * sp; mv.cy += inp.ay * sp; }
     } else if (ui.open === "menu") {
       if (inp.pressed("Escape")) ui.closeMenu();
     } else {
@@ -500,16 +764,26 @@ class Game {
     if (free) {
       const t = this.findTarget();
       this.target = t;
-      if (t && t.type === "npc") {
-        const p = t.npc;
-        const known = p.mem.met;
-        ui.setPrompt(p.companion ? `Talk to ${p.name}` : known ? `Talk to ${p.name}` : `Meet ${p.name}`, p.companion ? "" : known ? p.entry.who : "someone new");
-      } else if (t && t.type === "prop") {
-        const k = t.prop.kind;
-        ui.setPrompt(k === "wayshrine" ? (this.state.attuned.has(t.prop.s) ? "Wayshrine" : "Attune wayshrine") : k === "notice_board" ? "Read notice board" : "Look at workplace", "");
-      } else ui.setPrompt(null);
-      if (t && inp.pressed("KeyE")) { this.interact(t); ui.setPrompt(null); }
-    } else ui.setPrompt(null);
+      // only touch the prompt DOM when what it says could have changed
+      const who = t ? (t.type === "npc" ? t.npc : t.prop) : null;
+      this.promptT -= dt;
+      if (who !== this.promptFor || this.promptT <= 0) {
+        this.promptFor = who; this.promptT = 0.5;
+        if (t && t.type === "npc") {
+          const p = t.npc;
+          const known = p.mem.met;
+          ui.setPrompt(p.companion ? `Talk to ${p.name}` : known ? `Talk to ${p.name}` : `Meet ${p.name}`, p.companion ? "" : known ? p.entry.who : "someone new");
+        } else if (t && t.type === "prop") {
+          const k = t.prop.kind;
+          ui.setPrompt(k === "wayshrine" ? (this.state.attuned.has(t.prop.s) ? "Wayshrine" : "Attune wayshrine") : k === "notice_board" ? "Read notice board" : "Look at workplace", "");
+        } else ui.setPrompt(null);
+      }
+      if (t && inp.pressed("KeyE")) {
+        // copy: the target objects are reused every frame
+        const it = t.type === "npc" ? { type: "npc", npc: t.npc } : { type: "prop", prop: t.prop };
+        this.interact(it); ui.setPrompt(null); this.promptFor = undefined;
+      }
+    } else if (this.promptFor !== null) { ui.setPrompt(null); this.promptFor = null; this.target = null; }
     // where am I
     const s = this.world.settlementAt(Math.floor(P.x), Math.floor(P.z));
     if (s !== this.lastSettle) {
@@ -524,27 +798,63 @@ class Game {
     // waypoint reached
     const wp = this.state.waypoint;
     if (wp && Math.hypot(wp.x - P.x, wp.y - P.z) < 3) { this.state.waypoint = null; ui.toast("You've arrived", wp.village || "", ui.kit.icon("quest_done", 24)); }
-    // HUD
-    const biome = BIOME_NAMES[this.world.biomeAt(Math.floor(P.x), Math.floor(P.z))];
-    const night = this.clock.night;
-    ui.updateHUD({
-      day: this.clock.day, time: this.clock.label(), weather: this.weather.raining ? "rain" : night > 0.5 ? "moon" : "sun",
-      place: s ? s.name : biome, placeCat: s ? s.cat : -1, biome, found: this.state.discovered.size, total: this.entries.length,
-    });
+    // HUD: a few times a second is plenty for a clock and a place name
+    this.hudT -= dt;
+    if (this.hudT <= 0) {
+      this.hudT = 0.2;
+      const biome = BIOME_NAMES[this.world.biomeAt(Math.floor(P.x), Math.floor(P.z))];
+      const night = this.clock.night, st = this.hudState;
+      st.day = this.clock.day; st.time = this.clock.label(); st.weather = this.weather.raining ? "rain" : night > 0.5 ? "moon" : "sun";
+      st.place = s ? s.name : biome; st.placeCat = s ? s.cat : -1; st.biome = biome; st.found = this.state.discovered.size; st.total = this.entries.length;
+      ui.updateHUD(st);
+    }
+    // minimap: wait while chunks are streaming (those frames already pay for a build)
+    // and only when the player has moved a map pixel, or now and then for the villager dots
     this.miniT = (this.miniT || 0) - dt;
-    if (this.miniT <= 0 && ui.miniCtx) { this.miniT = 0.1; this.mapView.drawMini(ui.miniCtx, this.time); }
+    const mpx = Math.round(P.x), mpz = Math.round(P.z), movedPx = mpx !== this.miniX || mpz !== this.miniZ;
+    if (ui.miniCtx && ((this.miniT <= 0 && movedPx) || this.miniT <= -0.45) && (this.stream.missing === 0 || this.miniT < -0.6)) {
+      this.miniT = 0.15; this.miniX = mpx; this.miniZ = mpz;
+      this.mapView.drawMini(ui.miniCtx, this.time);
+    }
     if (ui.open === "map") this.mapView.draw(this.time);
     // autosave
     this.saveT -= dt;
     if (this.saveT <= 0) { this.saveT = 30; this.save(); }
-    // camera
-    const lead = 0.35;
-    const tx = P.x + P.vx * lead, tz = P.z + P.vz * lead;
-    const k = Math.min(1, dt * 6);
-    this.camFocus.x += (tx - this.camFocus.x) * k;
-    this.camFocus.z += (tz - this.camFocus.z) * k;
-    this.camFocus.y += (P.y - this.camFocus.y) * Math.min(1, dt * 4);
+    // camera: critically damped follow with a look-ahead that itself eases in and out, so
+    // starting, stopping and turning never jerk the view. Frame-rate independent.
+    const L = this.camLead || (this.camLead = { x: 0, z: 0 });
+    const kl = 1 - Math.exp(-dt * 3.2);
+    L.x += (P.vx * 0.42 - L.x) * kl; L.z += (P.vz * 0.32 - L.z) * kl;
+    const k = 1 - Math.exp(-dt * 7);
+    this.camFocus.x += (P.x + L.x - this.camFocus.x) * k;
+    this.camFocus.z += (P.z + L.z - this.camFocus.z) * k;
+    this.camFocus.y += (P.y - this.camFocus.y) * (1 - Math.exp(-dt * 4));
     this.ambience(dt, s);
+    this.updateMusic(dt, false, s);
+  }
+
+  // Music follows where you are and the hour: lively in towns by day, wandering tune in the
+  // wilds, the calm fireside loop after dark. Changes wait a few seconds so brushing past a
+  // village edge does not flip tracks, and every change is a slow crossfade.
+  updateMusic(dt, force, s) {
+    this.musicT -= dt;
+    if (!force && this.musicT > 0) return;
+    this.musicT = 1;
+    const P = this.player;
+    if (s === undefined) s = this.world.settlementAt(Math.floor(P.x), Math.floor(P.z));
+    const night = this.clock.night, rain = this.weather.rain;
+    let want, level;
+    if (night > 0.55) { want = "mus_village_2"; level = s ? 0.9 : 0.65; }
+    else if (s && s.camp) { want = "mus_village_2"; level = 0.85; }
+    else if (s) { want = hash(s.id, 3, 5) < 0.6 ? "mus_village_1" : "mus_village_3"; level = 1; }
+    else { want = "mus_village_3"; level = 0.7; }
+    level *= 1 - rain * 0.25;
+    if (want !== this.musicCur && !force) {
+      if (this.musicPend !== want) { this.musicPend = want; this.musicPendT = 0; return; }
+      if ((this.musicPendT += 1) < 3) return;
+    }
+    this.musicCur = want; this.musicPend = null;
+    this.audio.setMusic(want, level);
   }
 
   footstep(P) {
@@ -599,7 +909,12 @@ class Game {
       const here = new Set(this.animals.map((a) => a.s));
       for (const s of W.settlements) {
         if (Math.abs(s.x - P.x) > 40 || Math.abs(s.y - P.z) > 40 || here.has(s.id)) continue;
-        const props = W.props.filter((p) => p.s === s.id && p.e >= 0);
+        if (!this.workProps) {
+          // workplaces per settlement, indexed once instead of scanning every prop every 2 s
+          this.workProps = new Map();
+          for (const p of W.props) if (p.e >= 0) { let l = this.workProps.get(p.s); if (!l) this.workProps.set(p.s, (l = [])); l.push(p); }
+        }
+        const props = this.workProps.get(s.id) || [];
         for (const p of props) {
           const e = this.entries[p.e];
           const kinds = animalsFor(e, p.kind);
@@ -680,10 +995,13 @@ class Game {
     cu.uShadowTint.value.set(-0.015, 0.005, 0.05 + night * 0.04);
     cu.uHighTint.value.set(0.05 * (1 - night), 0.03 * (1 - night), -0.02);
     U.uWindAmt.value = 0.6 + this.weather.wind * 1.2;
-    if (this.fade > 0) { this.fade = Math.max(0, this.fade - dt * 1.5); }
+    if (this.holdFade > 0) {
+      // stay dark until the ground under the camera exists, then fade up while the rest streams
+      this.holdFade -= dt;
+      this.fade = 1;
+      if (this.nearReady(this.camFocus.x, this.camFocus.z)) this.holdFade = 0;
+    } else if (this.fade > 0) { this.fade = Math.max(0, this.fade - dt * 1.5); }
     cu.uFade.value = this.fade;
-    // stream chunks
-    this.chunks.update(this.camFocus.x, this.camFocus.z, 4);
     // point lights: nearest emitters at night
     this.updateLights(night);
     // particles + ambient life
@@ -718,39 +1036,58 @@ class Game {
     const cb = this.charBatch;
     cb.clear();
     if (this.mode === "play") this.chars.draw(cb, { anim: P.act || this.playerAnim(), animT: P.animT, flip: P.flip, x: P.x, y: P.y, z: P.z, pal: 0, hairStyle: "short", hat: "straw_hat", alpha: 1 });
-    const says = [];
-    const cam = R.camera.position;
+    // speech bubbles: pooled records, no garbage per frame
+    const says = this.says, pool = this.sayPool;
+    says.length = 0;
+    let used = 0;
+    const take = () => pool[used] || (pool[used] = { text: "", x: 0, y: 0, d: 0, plate: false, sub: "" });
     for (const p of npcs) {
       if (p.hidden) continue;
       this.chars.draw(cb, { anim: p.anim, animT: p.animT + p.i * 0.37, flip: p.flip, x: p.x, y: p.y, z: p.z, pal: p.i + 1, hairStyle: p.hairStyle, hat: p.hat, alpha: p.alpha });
       if (p.say) {
         const d = (p.x - P.x) ** 2 + (p.z - P.z) ** 2;
         if (d < 200) {
-          this.tmpV.set(p.x, p.y + 2.1, p.z);
-          R.project(this.tmpV, this.tmpP);
-          says.push({ text: p.say, x: this.tmpP.x, y: this.tmpP.y, d });
+          this.project(p.x, p.y + 2.1, p.z, this.tmpP);
+          const b = take(); used++;
+          b.text = p.say; b.x = this.tmpP.x; b.y = this.tmpP.y; b.d = d; b.plate = false; b.sub = "";
+          says.push(b);
         }
       }
     }
     // keep only the nearest few speech bubbles, and never let two overlap
-    says.sort((a, b) => a.d - b.d);
-    const kept = [];
-    for (const b of says) {
-      if (kept.length >= 4) break;
-      if (kept.some((k) => Math.abs(k.x - b.x) < 150 && Math.abs(k.y - b.y) < 34)) continue;
-      kept.push(b);
+    if (says.length > 1) says.sort(bySayDist);
+    const kept = this.kept;
+    kept.length = 0;
+    for (let i = 0; i < says.length && kept.length < 4; i++) {
+      const b = says[i];
+      let clash = false;
+      for (let j = 0; j < kept.length; j++) if (Math.abs(kept[j].x - b.x) < 150 && Math.abs(kept[j].y - b.y) < 34) { clash = true; break; }
+      if (!clash) kept.push(b);
     }
-    says.length = 0; says.push(...kept);
     // nameplate for the targeted villager
     if (this.target && this.target.type === "npc" && this.mode === "play" && !this.ui.open) {
       const p = this.target.npc;
-      this.tmpV.set(p.x, p.y + 1.85, p.z);
-      R.project(this.tmpV, this.tmpP);
-      says.push({ plate: true, text: p.name, sub: p.mem.met && p.entry ? p.entry.who : "", x: this.tmpP.x, y: this.tmpP.y });
+      this.project(p.x, p.y + 1.85, p.z, this.tmpP);
+      const b = take(); used++;
+      b.plate = true; b.text = p.name; b.sub = p.mem.met && p.entry ? p.entry.who : ""; b.x = this.tmpP.x; b.y = this.tmpP.y; b.d = 0;
+      kept.push(b);
     }
-    this.ui.bubbles(this.mode === "play" || this.mode === "title" ? says : []);
+    if (this.mode !== "play" && this.mode !== "title") kept.length = 0;
+    this.ui.bubbles(kept);
     cb.commit();
+    this.gpuBegin();
     R.render();
+    this.gpuEnd();
+  }
+
+  // world -> CSS pixels without allocating (same maths as Renderer.project)
+  project(x, y, z, out) {
+    const R = this.renderer, v = this.tmpV.set(x, y, z).project(R.camera);
+    const o = R.compMat.uniforms.uOff.value;
+    out.x = ((v.x * 0.5 + 0.5) * R.rw - R.margin - o.x) * R.scale;
+    out.y = ((-v.y * 0.5 + 0.5) * R.rh - R.margin + o.y) * R.scale;
+    out.z = v.z;
+    return out;
   }
 
   playerAnim() {
@@ -764,17 +1101,19 @@ class Game {
     const pool = R.pool;
     if (night < 0.05) { for (const l of pool) l.intensity = 0; return; }
     const tx = this.camFocus.x, tz = this.camFocus.z;
-    const cand = this.lightCand || (this.lightCand = []);
+    const cand = this.lightCand;
     cand.length = 0;
-    for (const l of this.chunks.lights) {
+    const lights = this.chunks.lights;
+    for (let i = 0; i < lights.length; i++) {
+      const l = lights[i];
       const d = (l.x - tx) ** 2 + (l.z - tz - 3) ** 2;
-      if (d < 26 * 26) cand.push([d, l]);
+      if (d < 26 * 26) { l._d = d; cand.push(l); }
     }
-    cand.sort((a, b) => a[0] - b[0]);
+    if (cand.length > 1) cand.sort(byLightDist);
+    const n = this.lightN ?? pool.length;
     for (let i = 0; i < pool.length; i++) {
-      const pl = pool[i], c = cand[i];
-      if (!c) { pl.intensity = 0; continue; }
-      const l = c[1];
+      const pl = pool[i], l = i < n ? cand[i] : null;
+      if (!l) { pl.intensity = 0; continue; }
       pl.position.set(l.x, l.y + 0.4, l.z + 0.2);
       pl.color.copy(l.color);
       const fl = l.flicker ? 0.85 + Math.sin(this.time * 13 + l.x) * 0.08 + Math.sin(this.time * 7.3 + l.z) * 0.07 : 1;
@@ -818,7 +1157,7 @@ class Game {
       <p><b>Things AI Cannot Replace</b> by eeman1113. An open world of ${this.entries.length.toLocaleString()} human practices across ${CATS.length} kinds of work and life, researched from the UNESCO Lists of Intangible Cultural Heritage, the Heritage Crafts Red List of Endangered Crafts and many other sources.</p>
       <p><b>Pixel art</b>: every tile, sprite, villager, icon and the logo were generated in code with <a href="https://github.com/mankidev/codixel" target="_blank" rel="noopener">Codixel</a> by mankidev (MIT).</p>
       <p><b>Engine</b>: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT). Built with <a href="https://vitejs.dev" target="_blank" rel="noopener">Vite</a> (MIT).</p>
-      <p><b>Font</b>: <a href="https://fonts.google.com/specimen/Pixelify+Sans" target="_blank" rel="noopener">Pixelify Sans</a> by Stefie Justprince (SIL Open Font License 1.1).</p>
+      <p><b>Fonts</b>: <a href="https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next" target="_blank" rel="noopener">Atkinson Hyperlegible Next</a> by the Braille Institute (SIL Open Font License 1.1), and <a href="https://fonts.google.com/specimen/Pixelify+Sans" target="_blank" rel="noopener">Pixelify Sans</a> by Stefie Justprince (SIL Open Font License 1.1), both via Google Fonts.</p>
       <p><b>Music and sound</b> (all CC0, thank you):<br>
       Sound effects from <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> (Impact Sounds, Interface Sounds, RPG Audio, Music Jingles).<br>
       Music by MintoDog, RandomMind and Trex0n on <a href="https://opengameart.org" target="_blank" rel="noopener">OpenGameArt</a>.<br>
@@ -828,6 +1167,9 @@ class Game {
       <p>The villagers' names, schedules and conversations are generated on your computer. Nothing you do here is sent anywhere.</p>`;
   }
 }
+
+const bySayDist = (a, b) => a.d - b.d;
+const byLightDist = (a, b) => a._d - b._d;
 
 // which animals belong with a workplace
 function animalsFor(e, kind) {
@@ -859,5 +1201,8 @@ const game = new Game();
 window.__game = game;
 game.boot().catch((e) => {
   console.error(e);
-  document.getElementById("ui").innerHTML = `<div class="nojs">Something went wrong while building the world.<br><small>${String(e && e.message || e)}</small></div>`;
+  const msg = String((e && e.message) || e).replace(/[<>&]/g, "");
+  const gl = /webgl|context/i.test(msg);
+  game.fatal(gl ? "Your graphics driver would not start the 3D view." : "Something went wrong while building the world.",
+    gl ? "Try switching on hardware acceleration in your browser settings, or another browser." : msg + "<br>Reloading the page usually helps.");
 });

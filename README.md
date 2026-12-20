@@ -15,7 +15,9 @@ An open-world pixel game in the browser. Walk a huge island where thousands of a
 | M | the live map |
 | Esc | menu and settings |
 
-Gamepads work too (left stick, A to talk, Y list, X map).
+Gamepads work too: left stick or d-pad to walk, A to talk, B (held) or a shoulder button to run and B to go back, X map, Y list, Start menu. The stick and d-pad also move through menus.
+
+On phones and tablets touch controls appear: drag anywhere on the left half to walk, and use the Talk, Run, List, Map and pause buttons on the right.
 
 ## What's in it
 
@@ -23,7 +25,7 @@ Gamepads work too (left stick, A to talk, Y list, X map).
 - **A 1536 x 1536 tile island** generated on your machine in a Web Worker: terraced terrain, meandering rivers and waterfalls, beaches, forests, jungles, deserts, snowfields, swamps, about 200 villages and wilderness camps joined by roads and bridges.
 - **About 6,000 villagers with small brains.** Each has a home, a workplace, a chronotype, sociability, diligence, needs and a memory of you. They wake, walk to work, do their craft with real tools, take breaks, gossip with neighbours, go home at dusk and notice you. Far-away villagers are simulated cheaply from their schedules, which is what you see moving on the live map.
 - **HD-2D look**: pixel sprites standing in a lit 3D world with real cast shadows, day and night, glowing windows and lamps, cloud shadows, god rays, bloom, tilt-shift depth of field, wind in the grass and trees, and a distinct light, haze and weather for every region.
-- **Built to run anywhere**: renders at a low internal resolution with integer upscaling and sub-pixel smooth scrolling, instanced sprites, chunk streaming with fixed memory, pooled particles, a 12-light pool and automatic quality scaling. It works offline after the first visit (service worker).
+- **Built to run anywhere**: renders at a low internal resolution with integer upscaling and sub-pixel smooth scrolling, instanced sprites, chunk streaming with fixed memory, pooled particles, a 12-light pool and automatic quality scaling (four levels, picked from the GPU and then adjusted from measured frame and GPU times). On 120 Hz and faster screens it does a frame of work every second or third refresh to stay cool. It works offline after the first visit (service worker, with a cache named after each build so a new deploy is never hidden behind an old one).
 
 ## Tech
 
@@ -42,7 +44,9 @@ All third-party work used here is free, and everyone is credited with thanks.
 
 - **Pixel art method and core library**: [Codixel](https://github.com/mankidev/codixel) by mankidev (MIT). Every tile, villager, animal, prop, tree, icon and the logo were generated in code with it (`tools/pixel.js`).
 - **Rendering**: [three.js](https://threejs.org) (MIT). **Build**: [Vite](https://vitejs.dev) (MIT).
-- **Font**: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) by Stefie Justprince, via Google Fonts (SIL Open Font License 1.1).
+- **Fonts**, both via Google Fonts under the [SIL Open Font License 1.1](https://openfontlicense.org):
+  - [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next) by the Braille Institute, for readable text.
+  - [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) by Stefie Justprince, for display titles.
 - **Art direction reference**: the look of [Gamma Emerald](https://undreamedpanic.itch.io/gamma-emerald-ea) by UndreamedPanic inspired the HD-2D lighting. No assets from it are used.
 - **Research sources**: UNESCO Intangible Cultural Heritage Lists, Heritage Crafts Red List of Endangered Crafts, Wikipedia lists of crafts, trades, games, dances and martial arts, Frey and Osborne's study of computerisable occupations, O*NET.
 - **Audio**: all CC0 (public domain). Thank you to Kenney, MintoDog, RandomMind, Trex0n, rubberduck, themightyglider, VishwaJai, StarNinjas, isaiah658, Wolfgang_, Kresiek The Furry, Bashar3A, PagDev and Joseph SARDIN (BigSoundBank). Per-file details:
