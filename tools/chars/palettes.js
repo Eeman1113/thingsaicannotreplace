@@ -68,7 +68,7 @@ const fixed = {
   9: R(220, 0.14, 0.28, 0.82, 20), // tool metal
   10: R(4, 0.62, 0.24, 0.64, 28), // tool cloth / accent
   11: R(215, 0.16, 0.66, 0.97, 20), // white: paper, teeth, eye-white
-  12: R(110, 0.5, 0.2, 0.58, 30), // leaf green (seedlings, crowns) - extension beyond SPEC parts 0-11
+  12: R(100, 0.4, 0.2, 0.56, 30), // leaf green (seedlings, crowns) - extension beyond SPEC parts 0-11
 };
 
 module.exports = { skin, hair, cloth, shoes, fixed, hex };

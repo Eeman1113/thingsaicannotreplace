@@ -361,10 +361,11 @@ const ORN = {
     { s: E(9.0, 3.6, 3.0, 1.7, -0.5), m: M.leaf, r: 1.2, tone: 0.6 },
     { s: S(1.6, 4.0, 5.4, 5.8, 0.2), m: M.leaf, idx: 2, line: false, only: 99 },
   ], { unit: 12 }),
-  needle: () => renderIcon(23, [
-    { s: PA([[0.6, 13], [2.4, 12.4], [4.0, 10.2], [4.6, 9.6]], 0.5), m: M.red, r: 0.4, tone: 0.6, w: 3 },
-    { s: RO(SU(S(1.6, 10, 19, 10, 1.1, 0.2), E(4, 10, 1.5, 0.4)), 10, 10, -0.42), m: M.steel, r: 0.8, tone: 0.5 },
-    { s: PA([[4.4, 10.2], [5.4, 11.6], [6.6, 12.4]], 0.5), m: M.red, r: 0.4, tone: 0.6, w: 3 },
+  needle: () => renderIcon(32, [
+    { s: PA([[0.4, 13.6], [2.2, 12.8], [3.6, 10.8], [4.2, 10.2]], 0.55), m: M.red, r: 0.4, tone: 0.6, w: 3 },
+    { s: RO(SU(S(1.0, 10, 19.4, 10, 1.45, 0.22), E(3.7, 10, 1.9, 0.5)), 10, 10, -0.42), m: M.steel, r: 0.9, tone: 0.6 },
+    { s: RO(S(6.5, 9.4, 17.0, 9.6, 0.28), 10, 10, -0.42), m: M.steel, idx: 5, line: false },
+    { s: PA([[4.0, 10.4], [5.2, 12.0], [6.8, 12.8]], 0.55), m: M.red, r: 0.4, tone: 0.6, w: 3 },
   ], { unit: 20 }),
   spark: (r = 3) => {
     const b = new P.Buf(r * 2 + 1, r * 2 + 1), c = r;
@@ -397,7 +398,7 @@ function buildLogo() {
   // knot
   top.pset(sx0 - 1, sy - 1, RAMP.outline); top.pset(sx0 - 2, sy, RAMP.outline); top.pset(sx0 - 1, sy + 1, RAMP.outline); top.pset(sx0 - 1, sy, M.red[3]);
   const nd = ORN.needle();
-  top.sprite(nd, sx1 - 1, sy - 15);
+  top.sprite(nd, sx1 - 9, sy - 22);
 
   const bigR = plate(top, big, pos.big[0], pos.big[1], { ramp: RAMP.gold, ext: RAMP.goldExt, depth: 4, outline: RAMP.outline, cap: 16 });
   // seedling growing out of the L, leaves overlapping the gold line

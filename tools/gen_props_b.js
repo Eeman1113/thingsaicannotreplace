@@ -13,6 +13,12 @@ const add = (name, W, H, ax, ay, draw, meta = {}) => DEFS.push({ name, W, H, ax,
 
 const rr = (seed) => P.rng(seed);
 const pick = (r, arr) => arr[Math.floor(r() * arr.length) % arr.length];
+// draw a part into its own layer, give it its own outline, then lay it over b (keeps overlapping parts apart)
+const layer = (b, fn) => {
+  const t = new P.Buf(b.w, b.h);
+  fn(t); outline(t);
+  for (let i = 0; i < t.px.length; i++) if (t.px[i] >>> 24) b.px[i] = t.px[i];
+};
 
 // ---------------------------------------------------------------- shared pieces
 function crate(b, x, y, w = 14, h = 10, d = 7, r = R.woodL) {
@@ -235,22 +241,53 @@ add("bonfire_big", 44, 62, 22, 56, (b) => {
 function statue(b, r, seed) {
   const cx = 13, gy = 50;
   // plinth: two steps
-  box(b, { x: 1, y: gy, w: 24, h: 4, d: 7, r: R.stone, top: 0.75, front: 0.42 });
-  box(b, { x: 4, y: gy - 4, w: 18, h: 9, d: 5, r: R.stone, top: 0.78, front: 0.48, seams: (i, j) => j === 1 || j === 7 });
-  // figure: robed person holding a lamp aloft
-  const fy = gy - 13 - 2; // feet
-  solid(b, [P.cap(cx, fy - 2, cx, fy - 15, 5, 3), P.cap(cx - 1, fy - 15, cx - 1, fy - 19, 3, 3), P.ell(cx, fy - 23, 3, 3.3),
-    P.cap(cx + 2, fy - 18, cx + 6, fy - 22, 1.6, 1.4), P.cap(cx + 6, fy - 22, cx + 7, fy - 28, 1.4, 1.3),
-    P.cap(cx - 3, fy - 17, cx - 4, fy - 10, 1.6, 1.4)], r, { k: 0.6 });
-  // torch/lamp top
-  solid(b, [P.ell(cx + 7, fy - 30, 2, 1.8)], r);
-  // robe folds
-  for (let y = fy - 12; y < fy - 1; y += 1) { b.pset(cx - 2, y, r[2]); if (y > fy - 8) b.pset(cx + 2, y, r[2]); }
+  box(b, { x: 1, y: gy, w: 24, h: 4, d: 7, r: R.stone, top: 0.78, front: 0.42 });
+  box(b, { x: 4, y: gy - 4, w: 18, h: 9, d: 5, r: R.stone, top: 0.8, front: 0.48, seams: (i, j) => j === 1 || j === 7 });
+  const fy = gy - 15; // feet on the plinth top
+  // separate parts painted back to front, each lit on its own so arm, head and robe never melt into one blob
+  const crease = (pts) => pts.forEach(([x, y]) => b.pset(x, y, r[1]));
+  // robe: flares to the hem, two feet peeking out
+  solid(b, [P.cap(cx, fy - 3, cx, fy - 14, 4.6, 3.0)], r, { k: 0.5 });
+  area(b, cx - 3, fy - 1, cx - 1, fy, null, () => r[3]); area(b, cx + 1, fy - 1, cx + 3, fy, null, () => r[2]);
+  // chest and shoulders
+  solid(b, [P.cap(cx - 3, fy - 17, cx + 3, fy - 17, 2.2, 2.2), P.cap(cx, fy - 14, cx, fy - 18, 2.8, 2.6)], r, { k: 0.5 });
+  // belt line separates torso from robe
+  for (let x = cx - 3; x <= cx + 3; x++) b.pset(x, fy - 14, r[2]);
+  // robe folds (fixed one step darker, straight from the belt to the hem)
+  crease([[cx - 2, fy - 12], [cx - 2, fy - 11], [cx - 2, fy - 10], [cx - 3, fy - 9], [cx - 3, fy - 8], [cx - 3, fy - 7], [cx - 4, fy - 6], [cx - 4, fy - 5], [cx - 4, fy - 4]]);
+  crease([[cx + 1, fy - 11], [cx + 1, fy - 10], [cx + 1, fy - 9], [cx + 2, fy - 8], [cx + 2, fy - 7], [cx + 2, fy - 6], [cx + 2, fy - 5], [cx + 3, fy - 4]]);
+  // neck + head with a hair knot, clearly apart from the shoulders
+  area(b, cx - 1, fy - 21, cx + 1, fy - 19, null, () => r[2]);
+  solid(b, [P.ell(cx, fy - 23.5, 2.6, 2.8)], r, { k: 0.6 });
+  solid(b, [P.ell(cx - 1.5, fy - 26, 1.4, 1.2)], r, { k: 0.6 });
+  b.pset(cx + 1, fy - 23, r[2]); // eye shadow on the shade side
+  if (seed === 1) {
+    // torch-bearer: right arm raised high, left arm holding a book at the hip
+    solid(b, [P.cap(cx + 3, fy - 17, cx + 6, fy - 22, 1.3, 1.2), P.cap(cx + 6, fy - 22, cx + 7, fy - 28, 1.2, 1.1)], r, { k: 0.5 });
+    area(b, cx + 6, fy - 31, cx + 9, fy - 29, null, (x) => r[x === cx + 6 ? 4 : 3]);
+    solid(b, [P.ell(cx + 7.5, fy - 32.5, 1.8, 1.6)], r, { k: 0.6 });
+    solid(b, [P.cap(cx - 3, fy - 16, cx - 4, fy - 11, 1.3, 1.2)], r, { k: 0.5 });
+    area(b, cx - 6, fy - 12, cx - 2, fy - 8, null, (x, y) => (y === fy - 12 ? r[4] : x === cx - 6 ? r[3] : r[2]));
+    crease([[cx + 4, fy - 18], [cx + 5, fy - 19]]);
+  } else if (seed === 3) {
+    // reader: both forearms raised to the chest holding an open book, head bowed toward it
+    solid(b, [P.cap(cx - 4, fy - 17, cx - 4, fy - 12, 1.3, 1.2), P.cap(cx + 4, fy - 17, cx + 3, fy - 12, 1.3, 1.2)], r, { k: 0.5 });
+    area(b, cx - 4, fy - 13, cx + 5, fy - 9, null, (x, y) => (y === fy - 10 ? r[1] : x === cx ? R.cream[2] : y === fy - 13 ? R.cream[5] : x < cx ? R.cream[4] : R.cream[3]));
+    crease([[cx - 3, fy - 16], [cx - 3, fy - 15], [cx + 3, fy - 16], [cx + 3, fy - 15]]);
+  } else {
+    // keeper with a staff: tall staff in the left hand, right hand on the chest
+    for (let y = fy - 30; y <= fy; y++) { b.pset(cx - 5, y, r[3]); b.pset(cx - 6, y, r[4]); }
+    solid(b, [P.ell(cx - 5.5, fy - 31, 1.6, 1.4)], r, { k: 0.6 });
+    solid(b, [P.cap(cx - 3, fy - 17, cx - 5, fy - 13, 1.3, 1.2)], r, { k: 0.5 });
+    solid(b, [P.cap(cx + 3, fy - 17, cx + 3, fy - 13, 1.2, 1.1), P.cap(cx + 3, fy - 13, cx, fy - 15, 1.1, 1.1)], r, { k: 0.5 });
+    crease([[cx + 2, fy - 16], [cx + 2, fy - 15]]);
+  }
   // plaque
   area(b, 9, gy - 10, 17, gy - 7, null, (x, y) => (y === gy - 9 && x > 9 && x < 16 ? R.brass[2] : R.brass[4]));
 }
-add("statue_0", 26, 56, 13, 50, (b) => statue(b, R.marble, 1), { foot: [2, 1] });
+add("statue_0", 26, 56, 13, 50, (b) => statue(b, mk(36, 0.14, 0.36, 0.94, 20), 1), { foot: [2, 1] });
 add("statue_1", 26, 56, 13, 50, (b) => statue(b, mk(168, 0.32, 0.16, 0.62, 30), 2), { foot: [2, 1] });
+add("statue_2", 26, 56, 13, 50, (b) => statue(b, mk(28, 0.42, 0.14, 0.62, 30), 3), { foot: [2, 1] });
 
 function flowerBed(b, cols, seed) {
   const r = rr(seed), gy = 20;
@@ -626,8 +663,9 @@ add("tea_table", 40, 26, 20, 23, (b) => {
   // table: low round top
   post(b, 10, 14, gy - 2, 2, R.woodDark); post(b, 28, 14, gy - 2, 2, R.woodDark);
   cyl(b, { cx: 20, y: gy - 4, rx: 14, ry: 5.5, h: 2, r: R.woodDark, topV: 0.75, rTop: R.wood, lo: 0.2, span: 0.6 });
-  // cushions sides + front
-  solid(b, [P.ell(4, 18, 4, 2.6)], R.red); solid(b, [P.ell(36, 18, 4, 2.6)], R.teal); solid(b, [P.ell(20, gy - 1, 6, 2.4)], R.yellow);
+  // floor cushions: flat square pillows with a button tuft, one each side and one in front
+  const cushion = (x, y, w, r) => { area(b, x, y - 6, x + w, y, (px, py) => !((px === x || px === x + w - 1) && (py === y - 6 || py === y - 1)), (px, py) => r[py >= y - 2 ? 2 : py === y - 6 || px === x ? 5 : 4]); b.pset(x + (w >> 1), y - 4, r[2]); };
+  cushion(0, 20, 8, R.red); cushion(32, 20, 8, R.teal); cushion(15, gy, 10, R.yellow);
   // tray, teapot, cups
   ellipse(b, 19, 9, 8, 2.6, (x, y, dx) => C(R.brass, 0.6 - 0.3 * dx, x, y));
   solid(b, [P.ell(17, 6, 3.4, 3)], R.blue); b.pset(17, 2, R.blue[4]); rod(b, 20, 6, 22, 4, R.blue, 1);
@@ -736,6 +774,7 @@ function dressForm(b, dress) {
 }
 add("dress_form_0", 18, 38, 8, 36, (b) => dressForm(b, R.blue), { foot: [1, 1] });
 add("dress_form_1", 18, 38, 8, 36, (b) => dressForm(b, R.red), { foot: [1, 1] });
+add("dress_form_2", 18, 38, 8, 36, (b) => dressForm(b, R.green2), { foot: [1, 1] });
 
 add("rope_walk", 76, 30, 38, 28, (b) => {
   const gy = 28;
@@ -747,20 +786,28 @@ add("rope_walk", 76, 30, 38, 28, (b) => {
   post(b, 67, 8, gy - 4, 3, R.wood); beam(b, 65, 72, 8, 2, R.wood);
   // stake supports in between
   for (const x of [30, 48]) { post(b, x, 12, gy, 2, R.woodL); beam(b, x - 2, x + 4, 12, 2, R.woodL); }
-  // three strands twisting into one
-  for (let x = 16; x < 66; x++) {
-    const t = (x - 16) / 50;
+  // three separate strands from the jack hooks run to the "top"; past it they are laid into one rope
+  for (let x = 16; x < 39; x++) {
+    const u = (x - 16) / 22;
     for (let k = 0; k < 3; k++) {
-      const spread = (1 - P.clamp((x - 16) / 22)) * 3.5;
-      const y = 11 + (k - 1) * spread + Math.sin(x * 0.9 + k * 2.1) * (spread > 0.5 ? 0 : 0.6);
-      b.pset(x, Math.round(y), R.rope[(x + k) % 3 === 0 ? 2 : 4]);
-      b.pset(x, Math.round(y) + 1, R.rope[3]);
+      const y = Math.round(12 + (k - 1) * 3.2 * (1 - u));
+      b.pset(x, y, R.rope[k === 0 ? 5 : 4]);
     }
+  }
+  for (let x = 42; x < 66; x++) for (let y = 11; y <= 13; y++) {
+    const g = (x + (y - 11)) % 3; // diagonal lay of the twist
+    b.pset(x, y, R.rope[g === 0 ? 2 : y === 11 ? 5 : y === 12 ? 4 : 3]);
   }
   // the "top" (grooved cone) where strands meet
   poly(b, [[38, 7], [42, 9], [42, 15], [38, 17]], (x, y) => C(R.woodPale, 0.6 - 0.3 * ((y - 7) / 10), x, y, (y % 3 === 0) ? -1 : 0));
-  // coil of rope on the ground
-  for (const [rx, ry] of [[6, 2.4], [4.5, 1.8], [3, 1.2]]) b.ring(56, 24, rx, 1.2, R.rope[rx > 5 ? 4 : 3], 1, ry / rx);
+  // coil of rope on the ground: a flat stack of loops, grooves between turns, lit top-left
+  for (let y = 20; y <= 27; y++) for (let x = 33; x <= 47; x++) {
+    const dx = (x + 0.5 - 40) / 6.6, dy = (y + 0.5 - 24) / 3, d = Math.hypot(dx, dy);
+    if (d > 1) continue;
+    if (d < 0.26) { b.pset(x, y, R.rope[1]); continue; }
+    const ring = Math.floor(d * 4), groove = (d * 4) % 1 < 0.28;
+    b.pset(x, y, R.rope[groove ? 2 : dx + dy < -0.2 ? 5 : dx + dy < 0.5 ? 4 : 3]);
+  }
 }, { foot: [4, 1] });
 
 add("mill", 44, 46, 22, 42, (b) => {
@@ -827,9 +874,16 @@ add("sign_post", 26, 36, 13, 34, (b) => {
 
 add("gym_mat", 38, 22, 19, 19, (b) => {
   const gy = 19;
-  box(b, { x: 2, y: gy, w: 32, h: 2, d: 12, r: R.blue, top: 0.6, front: 0.4, topSeams: (i) => i === 10 || i === 21 });
+  // padded mat in three folding panels: flat panel tone, a dark seam between panels, lit top-left rim
+  box(b, { x: 2, y: gy, w: 32, h: 2, d: 0, r: R.blue, front: 0.36 });
+  area(b, 2, gy - 14, 34, gy - 2, null, (x, y) => {
+    const i = x - 2, j = y - (gy - 14);
+    if (i === 10 || i === 21) return R.blue[2];
+    if (j === 0 || i === 0 || i === 11 || i === 22) return R.blue[4];
+    return R.blue[i < 10 ? 3 : 3];
+  });
   // dumbbells
-  for (const [x, y] of [[26, 10], [27, 14]]) { b.line(x, y, x + 6, y, R.iron[4]); area(b, x - 1, y - 1, x + 1, y + 2, null, () => R.black[3]); area(b, x + 6, y - 1, x + 8, y + 2, null, () => R.black[2]); }
+  for (const [x, y] of [[24, 9], [25, 13]]) { b.line(x, y, x + 6, y, R.iron[4]); area(b, x - 1, y - 1, x + 1, y + 2, null, () => R.black[3]); area(b, x + 6, y - 1, x + 8, y + 2, null, () => R.black[2]); }
   // kettlebell
   solid(b, [P.ell(7, 12, 3, 2.6)], R.black); b.ring(7, 9, 1.6, 0.9, R.black[3]);
   // rolled towel
@@ -880,18 +934,27 @@ add("tool_rack", 36, 40, 18, 38, (b) => {
   const gy = 38;
   // backboard
   post(b, 3, 4, gy, 3, R.wood); post(b, 30, 4, gy, 3, R.wood);
-  area(b, 6, 6, 30, 30, null, (x, y) => C(R.woodDark, 0.5 - 0.15 * ((x - 6) / 24), x, y, (x - 6) % 5 === 4 ? -1 : 0));
-  beam(b, 2, 34, 4, 3, R.wood); beam(b, 4, 32, 12, 2, R.woodL);
-  // shovel
-  rod(b, 9, 9, 9, 26, R.woodL, 2); poly(b, [[7, 26], [12, 26], [12, 32], [9.5, 34], [7, 32]], (x, y) => R.iron[x < 9 ? 4 : 3]);
-  // rake
-  rod(b, 15, 9, 15, 30, R.woodL, 2); beam(b, 12, 20, 30, 2, R.iron); for (let x = 12; x < 20; x += 2) b.pset(x, 32, R.iron[3]);
-  // pitchfork
-  rod(b, 21, 10, 21, 25, R.woodL, 2); for (const x of [19, 21, 23]) b.line(x, 25, x, 31, R.iron[4]); beam(b, 19, 24, 25, 1, R.iron);
-  // axe
-  rod(b, 27, 8, 27, 26, R.woodL, 2); poly(b, [[24, 8], [27, 8], [27, 13], [24, 14]], (x, y) => R.iron[x === 24 ? 5 : 3]);
-  // hooks / pegs
-  for (const x of [9, 15, 21, 27]) b.pset(x + 1, 12, R.iron[4]);
+  area(b, 6, 6, 30, 34, null, (x, y) => C(R.woodDark, 0.32 - 0.1 * ((x - 6) / 24), x, y, (x - 6) % 6 === 5 ? -1 : 0, 0));
+  beam(b, 2, 34, 4, 3, R.wood); beam(b, 4, 32, 34, 2, R.woodL);
+  // pegs along the top rail
+  beam(b, 6, 30, 8, 1, R.wood);
+  for (const x of [9, 15, 21, 27]) { b.pset(x, 9, R.iron[5]); b.pset(x, 10, R.iron[3]); }
+  // spade: D-grip, shaft, broad blade with a lit left edge and a dark socket
+  area(b, 7, 9, 12, 12, (x, y) => !(y === 10 && x > 7 && x < 11), (x, y) => R.woodPale[y === 9 ? 5 : x === 7 ? 4 : 3]);
+  rod(b, 9, 12, 9, 22, R.woodPale, 2);
+  area(b, 8, 22, 11, 24, null, () => R.iron[2]);
+  poly(b, [[6.5, 24], [12.5, 24], [12.5, 31], [9.5, 33], [6.5, 31]], (x, y) => R.iron[x < 8 ? 5 : x < 11 ? 4 : 3]);
+  // rake: shaft and a wide head with clear tines
+  rod(b, 15, 10, 15, 27, R.woodPale, 2);
+  beam(b, 12, 20, 27, 2, R.iron);
+  for (let x = 12; x < 20; x += 2) { b.pset(x, 29, R.iron[5]); b.pset(x, 30, R.iron[4]); }
+  // pitchfork: three long tines
+  rod(b, 21, 10, 21, 22, R.woodPale, 2);
+  beam(b, 18, 25, 22, 1, R.iron);
+  for (const x of [18, 21, 24]) for (let y = 23; y < 31; y++) b.pset(x, y, R.iron[y === 23 ? 5 : 4]);
+  // axe: haft and a big bearded head
+  rod(b, 27, 10, 27, 30, R.woodPale, 2);
+  poly(b, [[23, 11], [27, 11], [27, 16], [24.5, 18], [22.5, 17]], (x, y) => R.iron[x < 24 ? 5 : x < 26 ? 4 : 3]);
 }, { foot: [2, 1] });
 
 add("lantern_post", 20, 40, 6, 38, (b) => {
@@ -960,6 +1023,7 @@ function mailbox(b, r) {
 }
 add("mailbox_0", 16, 26, 6, 24, (b) => mailbox(b, R.blue), { foot: [1, 1] });
 add("mailbox_1", 16, 26, 6, 24, (b) => mailbox(b, mk(140, 0.4, 0.14, 0.56)), { foot: [1, 1] });
+add("mailbox_2", 16, 26, 6, 24, (b) => mailbox(b, R.white), { foot: [1, 1] });
 
 add("notice_board", 34, 40, 17, 38, (b) => {
   const r = rr(21), gy = 38;
@@ -979,12 +1043,23 @@ add("notice_board", 34, 40, 17, 38, (b) => {
 }, { foot: [2, 1] });
 
 add("sack_pile", 32, 24, 16, 21, (b) => {
-  const sack = (x, y, s = 1, r = R.canvas) => {
-    solid(b, [P.cap(x, y - 3 * s, x, y - 8 * s, 4.6 * s, 3.6 * s), P.ell(x, y - 9.5 * s, 2.4 * s, 1.6 * s)], r, { k: 0.7 });
-    b.line(x - 2, y - 9 * s, x + 2, y - 9 * s, R.rope[2]);
-  };
-  sack(9, 15, 1); sack(22, 15, 1, R.hide); sack(15, 21, 1.05); sack(27, 21, 0.9);
-  solid(b, [P.cap(4, 19, 9, 20, 2.5, 2.5)], R.canvas);
+  // grain sacks: plump body, cinched neck tied with twine, flared ears above the tie, one seam down the front
+  const sack = (x, y, s = 1, r = R.canvas) => layer(b, (t) => {
+    solid(t, [P.cap(x, y - 3 * s, x, y - 7.5 * s, 4.4 * s, 3.4 * s)], r, { k: 0.7 });
+    solid(t, [P.ell(x, y - 10.2 * s, 1.6 * s, 1.1 * s)], r, { k: 0.7 });
+    solid(t, [P.ell(x - 1.4, y - 12 * s, 1.5, 1.0), P.ell(x + 1.4, y - 12 * s, 1.4, 1.0)], r, { k: 0.7 });
+    const ty = Math.round(y - 11 * s);
+    for (let i = -1; i <= 1; i++) t.pset(x + i, ty, R.rope[i < 0 ? 4 : 3]);
+    for (let yy = Math.round(y - 8.5 * s); yy < y - 1; yy++) t.pset(x + 1, yy, r[3]);
+  });
+  sack(9, 15, 1); sack(22, 15, 1, R.hide);
+  // a sack lying on its side in front
+  layer(b, (t) => {
+    solid(t, [P.cap(5, 19, 10, 19.5, 3, 3)], R.canvas, { k: 0.7 });
+    solid(t, [P.ell(2.2, 18.6, 1.2, 1.6)], R.canvas, { k: 0.7 });
+    t.pset(3, 18, R.rope[4]); t.pset(3, 19, R.rope[3]);
+  });
+  sack(15.5, 21, 1.05); sack(27, 21, 0.9);
 }, { foot: [2, 1] });
 
 add("hay_bale_0", 26, 22, 13, 20, (b) => {

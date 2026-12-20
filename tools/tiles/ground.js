@@ -311,7 +311,7 @@ function wetSet() {
     const r = rnd(700 + v);
     for (let k = 0; k < (v % 2) + 1; k++) {
       const y = 3 + Math.floor(r() * 10), x0 = 2 + Math.floor(r() * 5), len = 3 + Math.floor(r() * 5);
-      for (let x = x0; x < Math.min(14, x0 + len); x++) wset(b, x, y, x === x0 || x === x0 + len - 1 ? wetR[3] : wetR[4]);
+      for (let x = x0; x < Math.min(14, x0 + len); x++) wset(b, x, y, x === x0 || x === x0 + len - 1 ? wetR[2] : wetR[3]);
     }
     if (v === 1) {
       wset(b, 9, 10, wetR[0]);

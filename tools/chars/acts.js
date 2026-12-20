@@ -57,20 +57,36 @@ function sitDown(i) {
   return B.front({ sit: 3, by: (i === 1 ? 1 : 0), arms: [{ dy: 0 }, { dy: 0 }] });
 }
 function sleep(i) {
-  // lying in a blanket, head on pillow, seen from above-front; chest rises
-  const cv = new Canvas(32, 32);
+  // lying on a bedroll under a quilt: head on a pillow at the left, the quilt draped over shoulder, hip
+  // and feet (three soft mounds), lit from the top-left; the shoulder mound lifts with each breath.
+  const cv = new Canvas(32, 32), br = i === 1 ? 1 : 0;
+  const ell = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+  // mattress / bedroll under everything
+  const mat = cv.layer();
+  mat.fill((x, y) => y >= 27 && y < 30 && x >= 2 && x < 30 && !((x < 3 || x >= 29) && y === 27), WHITE);
+  cv.draw(mat, { shade: { base: 1 } });
+  // pillow
   const pil = cv.layer();
-  B.block(pil, 9, 15, 14, 5, WHITE, [1, 1, 1, 1]);
-  cv.draw(pil, {});
-  const H = cv.layer(), hx = 11, hy = 11;
+  pil.fill((x, y) => ell(x, y, 7.2, 24.6, 6.4, 2.7), WHITE);
+  cv.draw(pil, { shade: { base: 2 }, crease: [[0, 1]], creaseAll: true, creaseTo: 0 });
+  const H = cv.layer(), hx = 4, hy = 16;
   H.ascii(B.headRows("down", { eyes: "closed" }), hx, hy, B.HEAD_LEG);
-  cv.draw(H, {});
-  const bl = cv.layer(), top = 19 - (i === 1 ? 1 : 0);
-  B.block(bl, 9, top, 14, 30 - top, EXTRA, [1, 1, 1, 1]);
-  for (let x = 10; x < 22; x++) bl.set(x, top, WHITE); // folded sheet edge
-  bl.set(11, top + 3, EXTRA, 1); bl.set(12, top + 4, EXTRA, 1); bl.set(20, top + 3, EXTRA, 1);
-  for (let y = top + 2; y < 29; y++) bl.set(16, y, EXTRA, 1); // fold between legs
-  cv.draw(bl, { crease: [[0, 1]], creaseAll: true, creaseTo: 1 });
+  cv.draw(H, { crease: [[0, 1], [1, 0]], creaseAll: true, creaseTo: 1 });
+  // quilt
+  const inQ = (x, y) => y < 29 && x >= 12 && (ell(x, y, 16.5, 25.8 - br * 0.6, 5, 5 + br * 0.6) || ell(x, y, 22.6, 26, 4, 4) || ell(x, y, 27, 26.6, 2.7, 3.1) || (y >= 26 && x < 29.5));
+  const q = cv.layer();
+  q.fill(inQ, EXTRA);
+  // tone: top rim lit, body mid, lower skirt falls into shade; crease lines between the mounds
+  for (let y = 18; y < 29; y++) for (let x = 11; x < 30; x++) {
+    if (!inQ(x + 0.5, y + 0.5)) continue;
+    const e1 = !inQ(x + 0.5, y - 0.5), e2 = !inQ(x + 0.5, y - 1.5);
+    q.set(x, y, EXTRA, y >= 28 ? 1 : e1 ? 3 : e2 && x < 26 ? 3 : 2);
+  }
+  q.line(20, 23, 20, 27, EXTRA, 1);
+  q.line(25, 24, 25, 27, EXTRA, 1);
+  // turned-down sheet at the neck
+  for (let y = 18; y < 29; y++) { if (inQ(12.5, y + 0.5)) q.set(12, y, WHITE, 3); if (inQ(13.5, y + 0.5)) q.set(13, y, WHITE, 2); }
+  cv.draw(q, { crease: [[0, 1], [1, 0]], creaseAll: true, creaseTo: 1 });
   cv.outline();
   return { cv, head: B.headAnchor(hx, hy, "down") };
 }
@@ -180,20 +196,37 @@ def("chop", 4, 8, (i) => {
     tools: [T("hand", (L) => TOOLS.axe(L, hn, a))],
   });
 });
-def("weave", 4, 8, (i) => {
-  const sx = F([0, 1.5, 3, 1.5], i), hn = [18.5 + (i < 2 ? sx : 3 - sx + 0), 21], hf = [22 - sx * 0.3, 20.5];
+def("weave", 4, 6, (i) => {
+  // upright frame loom in front: warp threads, a growing woven band, the shuttle thrown across the shed
+  // (left, middle, right) laying a red weft behind it, then the beater pressed down onto the cloth.
+  const sx = F([20, 23, 26, 26], i), beat = i === 3 ? 1 : 0;
+  const hn = [Math.min(21.5, sx + 1), 20.5], hf = [21.5, 22 + beat];
   return B.side({
-    armN: { hand: hn }, armF: { hand: hf },
-    tools: [T("body", (L) => { for (let x = 21; x <= 25; x += 2) L.line(x, 16, x, 25, ACC, x === 23 ? 2 : 1); }),
-      T("hand", (L) => { const g = grip(hn); L.rect(g[0], g[1], 4, 1, WOOD); L.set(g[0] + 1, g[1], ACC); })],
+    lean: 1, face: { eyes: "down" }, armN: { hand: hn }, armF: { hand: hf },
+    tools: [
+      T("back", (L) => { L.rect(21, 12, 1, 17, WOOD); L.rect(29, 12, 1, 17, WOOD); L.rect(21, 12, 9, 1, WOOD); L.rect(21, 25, 9, 1, WOOD); }),
+      T("body", (L) => { L.rect(22, 23, 7, 2, ACC); for (let x = 22; x < 29; x++) L.set(x, 23, ACC, x % 2 ? 3 : 2); L.rect(22, 22 + beat, 7, 1, WOOD, 1); }),
+      T("post", (L) => {
+        const g = Math.round(sx);
+        for (let x = 22; x <= 28; x += 2) for (let y = 13; y < 22 + beat; y++) L.set(x, y, WHITE, 2);
+        if (i < 3) for (let x = 22; x < g; x++) if (x % 2) L.set(x, 20, ACC, 3); else L.set(x, 20, ACC, 2);
+        L.rect(g, 20, 4, 1, WOOD, 1); L.set(g - 1, 20, WOOD, 0); L.set(g + 4, 20, WOOD, 0); L.set(g + 1, 19, WOOD, 2); L.set(g + 2, 19, WOOD, 2);
+      }),
+    ],
   });
 });
 def("spin", 4, 8, (i) => {
-  const hf = [19.5, 15], hn = F([[18.5, 19.5], [18.5, 20.5], [18.5, 19.5], [18.5, 20]], i);
+  // drop spindle: fibre held high in the far hand, near hand drafts the yarn, the spindle hangs and turns.
+  const hf = [19.5, 14], dr = F([0, 1, 2, 1], i), hn = [20.5, 17.5 + dr];
+  const sp = 25 + F([0, 0, 1, 1], i); // whorl row (spindle bobs on the yarn)
   return B.side({
-    armF: { hand: hf }, armN: { hand: hn },
-    tools: [T("body", (L) => { L.ell(19.5, 13.5, 1.8, 1.4, WHITE); }),
-      T("post", (L) => { L.line(19, 16, 19, 24, WHITE, 1); const w = F([2, 1, 2, 1], i); L.rect(19 - w, 25, w * 2 + 1, 1, WOOD); L.line(19, 25, 19, 28, WOOD, 1); })],
+    lean: 0.5, face: { eyes: "down" }, armF: { hand: hf }, armN: { hand: hn },
+    tools: [T("body", (L) => { L.ell(19.8, 12.2, 2.4, 1.9, WHITE); L.set(17, 12, WHITE); L.set(18, 10, WHITE); L.set(22, 13, WHITE); }),
+      T("front", (L) => { L.rect(21, sp, 5, 2, WOOD); L.rect(23, sp - 5, 1, 9, WOOD); }),
+      T("post", (L) => {
+        L.line(20, 14, 21, 17 + dr, WHITE, 3); L.line(22, 18 + dr, 23, sp - 6, WHITE, 3);
+        L.set(21 + (i % 4) + (i > 1 ? 0 : 0), sp, ACC, 3); L.set(25 - (i % 4), sp + 1, WOOD, 1);
+      })],
   });
 });
 def("sew", 4, 6, (i) => {
@@ -328,10 +361,21 @@ def("pull", 4, 6, (i) => {
   });
 });
 def("wheel", 4, 6, (i) => {
-  const d = F([0, 0.5, 1, 0.5], i);
+  // seated at the potter's wheel: a wide wheel head with a tick that travels round, a clay pot rising
+  // between both hands (pulling up the walls), slurry shine on the near side.
+  const d = F([0, 1, 2, 1], i), ht = 3 + d;
   return B.side(seated({
-    lean: 2, face: { eyes: "down" }, armN: { hand: [21, 23.5 - d] }, armF: { hand: [22.5, 23.5 - d] },
-    tools: [T("body", (L) => { L.ell(22, 24.5 - d * 0.5, 2.2 - d * 0.4, 1.5 + d * 0.5, ACC); L.set(21 + (i % 3), 24, ACC, 3); })],
+    lean: 2, face: { eyes: "down" }, armN: { hand: [21.2, 25.6 - ht * 0.6] }, armF: { hand: [25.6, 25.6 - ht * 0.6] },
+    tools: [
+      T("back", (L) => { L.rect(22, 27, 3, 2, WOOD); }),
+      T("body", (L) => {
+        L.ell(23.5, 26.6, 5, 1.2, METAL); for (let x = 19; x <= 28; x++) L.set(x, 27, METAL, 1);
+        L.set(F([20, 23, 27, 25], i), 26, METAL, 3);
+        const w = 2.2 - d * 0.25; for (let y = 26 - ht; y < 26; y++) for (let x = Math.round(23.5 - w - 0.4); x <= Math.round(23.5 + w - 0.6); x++) L.set(x, y, ACC);
+        L.set(Math.round(23.5 - w + 0.6), 26 - ht, WHITE, 1);
+      }),
+      T("post", (L) => { L.set(F([22, 23, 24, 23], i), 24, ACC, 3); }),
+    ],
   }));
 });
 def("cook", 4, 8, (i) => {
@@ -368,10 +412,12 @@ def("polish", 4, 8, (i) => {
   });
 });
 def("measure", 4, 4, (i) => {
-  const sp = F([1, 3, 5, 3], i), hn = [18, 20.5], hf = [18 + sp, 20];
+  // tape measure: case held at the chest, the tape pulled out to arm's length by the far hand, tick marks.
+  const sp = F([0, 2, 4, 2], i), hn = [17.5, 21], hf = [19 + sp, 20];
   return B.side({
-    armN: { hand: hn }, armF: { hand: hf },
-    tools: [T("hand", (L) => { const g = grip(hn); L.rect(g[0] - 1, g[1] - 1, 3, 3, METAL); L.line(g[0] + 1, g[1], Math.round(hf[0]), Math.round(hf[1] - 0.5), ACC, 3); })],
+    lean: 0.5 + sp * 0.25, face: { eyes: "down" }, armN: { hand: hn }, armF: { hand: hf, bend: 1 },
+    tools: [T("hand", (L) => { const g = grip(hn); L.rect(g[0] - 1, g[1] - 2, 4, 3, METAL); L.set(g[0] + 1, g[1] - 1, ACC); L.set(g[0], g[1] - 1, ACC, 1); }),
+      T("front", (L) => { const g = grip(hn), e = Math.round(hf[0]) + 2; for (let x = g[0] + 3; x <= e; x++) L.set(x, g[1] - 1, WOOD, (x - g[0]) % 2 ? 3 : 2); L.set(e, g[1] - 2, METAL, 2); L.set(e, g[1], METAL, 1); })],
   });
 });
 def("lift", 4, 4, (i) => {

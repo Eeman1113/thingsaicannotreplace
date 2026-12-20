@@ -161,19 +161,29 @@ CAT.teach = () => {
   ];
 };
 
-// stage: comedy + tragedy masks (features are filled, so they read at 16px)
+// stage: comedy + tragedy masks. Shield-shaped carved masks (broad brow, tapered chin), almond eye holes,
+// tied with a ribbon: pale lacquered comedy in front, dark tragedy behind, so it never reads as a round smiley.
 CAT.stage = () => {
-  const face = (cx, cy, rx, ry) => U(E(cx, cy - 0.5, rx, ry * 0.82), E(cx, cy + 1.3, rx * 0.72, ry * 0.78));
-  const bk = (f) => RO(f, 10.6, 6.0, 0.3), fr = (f) => RO(f, 6.2, 9.4, -0.18);
-  const dk = M.purple, gd = M.gold;
+  const mask = (cx, cy, rx, ry) => U(
+    E(cx, cy - ry * 0.28, rx, ry * 0.62),
+    Y([[cx - rx * 0.96, cy - ry * 0.3], [cx + rx * 0.96, cy - ry * 0.3], [cx + rx * 0.42, cy + ry * 0.86], [cx, cy + ry], [cx - rx * 0.42, cy + ry * 0.86]], 0.6),
+  );
+  const bx = 11.3, by = 5.2, fx = 5.6, fy = 9.9;
+  const bk = (f) => RO(f, bx, by, 0.34), fr = (f) => RO(f, fx, fy, -0.2);
   return [
-    { s: bk(face(10.6, 6.0, 4.4, 4.8)), m: M.purple, r: 3, tone: 0.2 },
-    { s: bk(U(E(8.8, 4.8, 1.2, 0.8, -0.45), E(12.4, 4.8, 1.2, 0.8, 0.45))), m: dk, idx: 0, line: false },
-    { s: bk(SU(E(10.6, 9.6, 2.2, 1.3), E(10.6, 10.5, 2.4, 1.2))), m: dk, idx: 0, line: false },
-    { s: fr(face(6.2, 9.4, 5.0, 5.3)), m: M.gold, r: 3.2, cast: true },
-    { s: fr(U(SU(E(4.1, 8.0, 1.4, 1.1), E(4.1, 8.8, 1.6, 0.95)), SU(E(8.3, 8.0, 1.4, 1.1), E(8.3, 8.8, 1.6, 0.95)))), m: gd, idx: 0, line: false },
-    { s: fr(SU(E(6.2, 11.0, 2.8, 2.0), E(6.2, 9.7, 3.1, 1.6))), m: gd, idx: 0, line: false },
-    { s: fr(U(C(2.9, 10.6, 0.8), C(9.5, 10.6, 0.8))), m: M.pink, r: 0.6, tone: 0.2, line: false, only: "big" },
+    // ribbon tails behind both masks
+    { s: S(0.9, 15.0, 2.8, 11.4, 0.6), m: M.red, r: 0.5, tone: 0.1 },
+    { s: S(15.3, 0.9, 14.8, 4.6, 0.6), m: M.red, r: 0.5, tone: 0.1 },
+    // tragedy (back): downturned almond eyes, open frown
+    { s: bk(mask(bx, by, 4.1, 4.7)), m: M.violet, r: 2.4, tone: 0.1 },
+    { s: bk(U(E(bx - 1.6, by - 1.3, 1.15, 0.6, 0.55), E(bx + 1.6, by - 1.3, 1.15, 0.6, -0.55))), m: M.ink, idx: 0, line: false },
+    { s: bk(SU(E(bx + 0.2, by + 2.6, 1.7, 1.2), E(bx + 0.2, by + 1.7, 2.1, 1.1))), m: M.ink, idx: 0, line: false },
+    // comedy (front): raised almond eyes, wide grin, gilded brow
+    { s: fr(mask(fx, fy, 4.7, 5.4)), m: M.cream, r: 2.6, tone: 0.2, cast: true },
+    { s: fr(SU(E(fx, fy - 3.1, 4.2, 1.5), E(fx, fy - 2.2, 4.4, 1.4))), m: M.gold, r: 0.6, tone: 0.2, line: false, only: "big" },
+    { s: fr(U(E(fx - 1.9, fy - 1.3, 1.3, 0.68, -0.45), E(fx + 1.9, fy - 1.3, 1.3, 0.68, 0.45))), m: M.ink, idx: 0, line: false },
+    { s: fr(SU(E(fx, fy + 1.7, 2.6, 1.8), E(fx, fy + 0.6, 2.9, 1.4))), m: M.ink, idx: 0, line: false },
+    { s: fr(U(C(fx - 3.1, fy + 1.0, 0.65), C(fx + 3.1, fy + 1.0, 0.65))), m: M.pink, r: 0.5, tone: 0.3, line: false, only: "big" },
   ];
 };
 

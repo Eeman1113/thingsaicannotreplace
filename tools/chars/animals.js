@@ -173,16 +173,26 @@ function bees(mode, i) {
   return b;
 }
 function butterfly(mode, i) {
-  const W = 12, H = 12, b = new P.Buf(W, H), n = mode === "walk" ? 4 : 2;
-  const up = mode === "walk" ? [0, 1, 2, 1][i] : i, y0 = mode === "walk" ? [6, 5, 4, 5][i] : 6;
-  const wing = C.blue, edge = C.orange;
-  const h = [3, 2, 1][up];
-  for (let k = 0; k < h; k++) { RW(b, 3, y0 - 1 - k, 3, 1, wing[3 - (k % 2)]); RW(b, 6, y0 - 1 - k, 3, 1, wing[2]); }
-  RW(b, 4, y0 - h - 1, 2, 1, edge[3]); RW(b, 7, y0 - h - 1, 2, 1, edge[2]);
-  RW(b, 4, y0 + 1, 2, 1, wing[2]); RW(b, 6, y0 + 1, 2, 1, wing[1]);
-  RW(b, 5, y0 - 1, 1, 3, C.black[1]);
-  b.pset(6, y0 - 2, C.black[1]); b.pset(7, y0 - 3, C.black[2]);
-  void n;
+  // seen from above-front: two forewings and two smaller hindwings either side of a thin dark body,
+  // antennae; the flap squeezes the wings toward the body (open, half, closed, half).
+  const W = 15, H = 14, b = new P.Buf(W, H), walk = mode === "walk";
+  const k = walk ? [1, 0.62, 0.22, 0.62][i] : [1, 0.85][i], y0 = walk ? [7, 6, 5, 6][i] : 7, cx = 7;
+  const wing = C.orange, dark = C.black;
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const dx = x + 0.5 - (cx + 0.5), side = Math.sign(dx), ax = Math.abs(dx);
+      if (ax < 0.9) continue;
+      const u = (ax - 0.5) / k; // unsquashed distance from body
+      const fore = ((u - 3.1) / 3.1) ** 2 + ((y + 0.5 - (y0 - 1.9 - u * 0.25)) / 2.5) ** 2 <= 1;
+      const hind = ((u - 2.1) / 2.2) ** 2 + ((y + 0.5 - (y0 + 1.7)) / 1.9) ** 2 <= 1;
+      if (!fore && !hind) continue;
+      let c = fore ? (u > 4.6 || y + 0.5 < y0 - 3.6 - u * 0.25 ? dark[1] : u < 1.6 ? wing[1] : wing[side < 0 ? 3 : 2]) : u > 3.4 ? dark[1] : wing[side < 0 ? 2 : 1];
+      b.pset(x, y, c);
+    }
+  // white tip spots on the forewings (only while open enough to show them)
+  if (k > 0.5) { b.pset(Math.round(cx - 4.6 * k) , y0 - 4, C.white[4]); b.pset(Math.round(cx + 4.6 * k), y0 - 4, C.white[3]); }
+  RW(b, cx, y0 - 3, 1, 6, dark[2]);
+  b.pset(cx - 1, y0 - 5, dark[2]); b.pset(cx + 1, y0 - 5, dark[2]); b.pset(cx - 2, y0 - 6, dark[3]); b.pset(cx + 2, y0 - 6, dark[3]);
   return outline(b, P.col(C.black[0]));
 }
 function crab(mode, i) {
@@ -194,8 +204,13 @@ function crab(mode, i) {
   }
   solid(b, [P.ell(7.5 + dx, G - 3.5, 4, 2.4)], cols);
   const cl = !walk && i === 1 ? -1 : 0;
-  solid(b, [P.ell(3 + dx, G - 6 + cl, 1.5, 1.3), P.ell(12 + dx, G - 6 + cl, 1.5, 1.3)], cols);
-  b.pset(6 + dx, G - 6, [20, 16, 22]); b.pset(9 + dx, G - 6, [20, 16, 22]);
+  // arms up to two pincers, each with an open notch at the top
+  b.line(5 + dx, G - 4, 4 + dx, G - 5 + cl, cols[2]); b.line(10 + dx, G - 4, 11 + dx, G - 5 + cl, cols[1]);
+  solid(b, [P.ell(3 + dx, G - 6.5 + cl, 1.9, 1.6), P.ell(12 + dx, G - 6.5 + cl, 1.9, 1.6)], cols);
+  b.pset(3 + dx, G - 8 + cl, 0); b.pset(12 + dx, G - 8 + cl, 0); b.pset(3 + dx, G - 7 + cl, 0); b.pset(12 + dx, G - 7 + cl, 0);
+  // eyes on short stalks
+  b.pset(6 + dx, G - 6, cols[3]); b.pset(9 + dx, G - 6, cols[2]);
+  b.pset(6 + dx, G - 7, [20, 16, 22]); b.pset(9 + dx, G - 7, [20, 16, 22]);
   return outline(b, P.col(cols[0]));
 }
 function fishJump(mode, i) {
@@ -210,9 +225,19 @@ function fishJump(mode, i) {
   const t = (i + 0.5) / 4, x = 4 + t * 14, y = wl - 2 - Math.sin(Math.PI * t) * 11, a = Math.atan2(-Math.cos(Math.PI * t) * 11 * Math.PI, 14);
   const fb = new P.Buf(W, H);
   const c = Math.cos(a), s = Math.sin(a);
-  const prims = [P.ell(x, y, 3.2, 1.5, a), P.cap(x - c * 3, y - s * 3, x - c * 4.6, y - s * 4.6, 0.6, 1.4)];
-  solid(fb, prims, fishC);
-  fb.pset(Math.round(x + c * 2), Math.round(y + s * 2 - 0.5), [20, 16, 22]);
+  // fish in its own frame: u along the body (head +), v across (back -). Tapered body, forked tail,
+  // dorsal fin; dark back, silver flank, pale belly.
+  for (let py = 0; py < H; py++)
+    for (let px = 0; px < W; px++) {
+      const dx = px + 0.5 - x, dy = py + 0.5 - y, u = dx * c + dy * s, v = -dx * s + dy * c;
+      let col = -1;
+      const hw = u > -4.2 && u < 4.2 ? 1.65 * Math.sqrt(1 - (u / 4.2) ** 2) * (u < 0 ? 1 + u / 9 : 1) : 0;
+      if (Math.abs(v) < hw) col = v < -0.55 ? 1 : v > 0.75 ? 4 : u > 2.2 ? 3 : 2;
+      else if (u <= -3.6 && u > -6.4 && Math.abs(v) < (-3.6 - u) * 0.85 + 0.35 && !(u < -5.4 && Math.abs(v) < 0.6)) col = 1;
+      else if (v < 0 && v > -2.4 && u > -1.4 && u < 1 && -v < 1.2 + (1 - u) * 0.5) col = 1;
+      if (col >= 0) fb.pset(px, py, fishC[col]);
+    }
+  fb.pset(Math.round(x + c * 2.6 + s * 0.4 - 0.5), Math.round(y + s * 2.6 - c * 0.4 - 0.5), [20, 16, 22]);
   outline(fb, P.col(fishC[0]));
   b.sprite(fb, 0, 0);
   // splash at take-off / entry

@@ -17,7 +17,7 @@ const C = {
   blue: R(214, { sat: 0.55, light: [0.18, 0.68] }),
   purple: R(285, { sat: 0.42, light: [0.16, 0.64] }),
   orange: R(24, { sat: 0.75, light: [0.24, 0.7] }),
-  green: R(120, { sat: 0.5, light: [0.16, 0.62] }),
+  green: R(104, { sat: 0.4, light: [0.16, 0.6] }),
   linen: R(42, { sat: 0.2, light: [0.42, 0.95], shift: 25 }),
   cream: R(42, { sat: 0.4, light: [0.4, 0.9], shift: 25 }),
   wheat: R(42, { sat: 0.72, light: [0.24, 0.72], shift: 25 }),
@@ -31,8 +31,8 @@ const C = {
   leather: R(26, { sat: 0.5, light: [0.16, 0.6] }),
   pink: R(352, { sat: 0.5, light: [0.32, 0.86], shift: 25 }),
   grape: R(280, { sat: 0.45, light: [0.12, 0.56] }),
-  grapeG: R(66, { sat: 0.7, light: [0.3, 0.78] }),
-  cabbage: R(140, { sat: 0.35, light: [0.2, 0.72] }),
+  grapeG: R(70, { sat: 0.52, light: [0.3, 0.76] }),
+  cabbage: R(124, { sat: 0.3, light: [0.2, 0.7] }),
   water: S.water,
   sandstone: R(34, { sat: 0.38, light: [0.28, 0.84], shift: 25 }),
   marble: R(215, { sat: 0.08, light: [0.4, 0.96], shift: 20 }),
@@ -363,35 +363,50 @@ def("kiln", {
 
 // ---------------- brick yard
 def("brick_yard", {
-  w: 50, h: 32, ax: 25, ay: 30, foot: [3, 2],
+  w: 54, h: 34, ax: 27, ay: 32, foot: [3, 2],
   draw(b) {
-    const stack = (t, x, y, w, rows, ramp) => {
-      // top: bricks laid in a lattice
-      rectV(t, x, y, x + w, y + 4, ramp, (X, Y) => ((X - x) % 5 === 4 ? 0.45 : (Y - y) % 2 === 1 ? 0.7 : 0.85));
-      // front: courses of bricks on edge, with air gaps
-      rectV(t, x, y + 4, x + w, y + 4 + rows * 3, ramp, (X, Y, u, v) => {
-        const r = Math.floor((Y - y - 4) / 3), iy = (Y - y - 4) % 3, ix = (X - x + (r & 1) * 3 + 60) % 6;
-        if (iy === 2) return 0.22;
-        if (ix === 5) return r & 1 ? 0.22 : 0.35;
-        return 0.55 + (0.5 - u) * 0.14 - v * 0.1 + (iy === 0 ? 0.08 : 0) + (P.hash(X - ix, r, 7) - 0.5) * 0.1;
-      });
+    // a stack of bricks drawn brick by brick: top face rows, then staggered courses with clear joints.
+    // open: a drying "hack" (green bricks with air gaps between them) instead of a tight fired stack
+    const stack = (t, x, y, w, rows, ramp, open) => {
+      const L = open ? 6 : 5;
+      for (let j = 0; j < 4; j++) for (let i = 0; i < w; i++) {
+        const X = x + i, gap = (i + (j >> 1) * 3) % L === L - 1;
+        K(t, X, y + j, ramp, gap ? (open ? 1 : 2) : j === 0 ? 5 : 4);
+      }
+      for (let r = 0; r < rows; r++) for (let iy = 0; iy < 3; iy++) for (let i = 0; i < w; i++) {
+        const X = x + i, Y = y + 4 + r * 3 + iy, ix = (i + (r & 1) * 3) % L;
+        if (iy === 2) { K(t, X, Y, ramp, open ? 0 : 1); continue; }
+        if (ix === L - 1) { K(t, X, Y, ramp, open ? 0 : 1); continue; }
+        const shade = i > w - 3 ? -1 : 0, bottom = r === rows - 1 ? -1 : 0;
+        K(t, X, Y, ramp, (ix === 0 ? 4 : iy === 0 ? 3 : 2) + shade + bottom + (P.hash(X - ix, r, 7) > 0.8 ? -1 : 0));
+      }
     };
-    part(b, (t) => stack(t, 2, 9, 20, 6, C.greenClay));
-    part(b, (t) => stack(t, 18, 15, 14, 4, S.brick));
-    // moulding table with a wooden mould
+    part(b, (t) => stack(t, 2, 8, 23, 6, C.greenClay, true));
+    part(b, (t) => stack(t, 20, 16, 15, 4, S.brick, false));
+    // moulding table with a sanded wooden mould and a freshly struck brick
     part(b, (t) => {
-      post(t, 33, 22, 30, 2, S.wood, 2);
-      post(t, 45, 22, 30, 2, S.wood, 2);
-      box(t, 31, 18, 17, 3, 2, S.wood, { top: T.planksH(18, 3, 0.75, 4) });
+      post(t, 37, 22, 31, 2, S.wood, 2);
+      post(t, 49, 22, 31, 2, S.wood, 2);
+      box(t, 35, 18, 17, 3, 2, S.wood, { top: T.planksH(18, 3, 0.75, 4) });
     });
     part(b, (t) => {
-      rectK(t, 34, 16, 45, 19, C.sandstone, 3);
-      rectK(t, 35, 16, 39, 18, C.wetClay, 3);
-      rectK(t, 40, 16, 44, 18, C.sandstone, 1);
-      rectK(t, 35, 16, 39, 17, C.wetClay, 4);
+      // mould: a two-cell frame of dark wood filled with clay
+      rectK(t, 37, 15, 46, 19, S.wood, 2);
+      rectK(t, 38, 16, 41, 18, C.wetClay, 4);
+      rectK(t, 42, 16, 45, 18, C.wetClay, 3);
+      K(t, 38, 16, C.wetClay, 5); K(t, 42, 16, C.wetClay, 4);
+      // strike stick
+      lineK(t, 46, 15, 51, 13, S.woodLight, 3);
     });
-    // clay heap
-    part(b, (t) => P.solid(t, [P.ell(41, 28, 7, 3.5), P.ell(38, 27, 4, 3)], C.wetClay, { k: 0.9 }));
+    // sand tray
+    part(b, (t) => { rectK(t, 47, 17, 52, 19, C.sandstone, 4); rectK(t, 47, 17, 52, 18, C.sandstone, 5); });
+    // green bricks laid out to dry in a row on the sanded ground
+    for (let k = 0; k < 4; k++) part(b, (t) => {
+      const x = 35 + k * 5;
+      rectK(t, x, 28, x + 4, 29, C.greenClay, 5);
+      rectK(t, x, 29, x + 4, 31, C.greenClay, 3);
+      K(t, x, 29, C.greenClay, 4); K(t, x + 3, 30, C.greenClay, 2);
+    });
   },
 });
 
@@ -461,29 +476,40 @@ variants("loom", [
       box(t, 0, 33, 8, 1, 3, S.wood, { topV: 0.7, frontV: 0.45 });
       box(t, 32, 33, 8, 1, 3, S.wood, { topV: 0.7, frontV: 0.45 });
     });
-    // warp threads (see-through)
-    for (let x = 7; x <= 33; x += 2) for (let y = 7; y < 15; y++) K(b, x, y, C.linen, y < 10 ? 4 : 3);
-    // heddle bar
-    part(b, (t) => box(t, 5, 10, 31, 0, 2, S.woodLight, { frontV: 0.6 }));
-    // woven cloth with weft stripes
+    // shuttle path: left->right on frames 0..2, back on 3..5; the shed flips at each end
+    const xs = [6, 14, 22, 28, 20, 12], pass = f < 3 ? 0 : 1;
+    const beat = f === 0 || f === 3; // beater pressed against the fell right after the shed flips
+    // warp threads: alternate threads lifted (lit, upper) or lowered (shaded) to open the shed
+    for (let x = 7; x <= 33; x += 2) {
+      const up = ((x >> 1) + pass) & 1;
+      for (let y = 6; y < 15; y++) {
+        if (y >= 11 && y <= 13) { if (up ? y === 13 : y === 11) continue; }
+        K(b, x, y, C.linen, y < 10 ? 4 : up ? 4 : 2);
+      }
+    }
+    // heddle frame (rises with the lifted set) and beater/reed bar (swings toward the cloth on the beat)
+    part(b, (t) => box(t, 5, 5 + pass, 31, 0, 1, S.woodLight, { frontV: 0.66 }));
+    part(b, (t) => box(t, 5, beat ? 15 : 14, 31, 0, 1, S.wood, { frontV: 0.5 }));
+    // woven cloth with weft stripes; grows by a row on the beat
+    const fell = beat ? 17 : 17;
     part(b, (t) => {
-      rectV(t, 6, 15, 35, 23, ca, (x, y, u, v) => {
-        const s = Math.floor((y - 15) / 2) % 3;
-        return s === 1 ? null : 0.55 + (0.5 - u) * 0.18 + ((x & 1) ^ (y & 1) ? 0.05 : -0.05);
+      rectV(t, 6, fell, 35, 23, ca, (x, y, u, v) => {
+        const s2 = Math.floor((y - 15) / 2) % 3;
+        return s2 === 1 ? null : 0.55 + (0.5 - u) * 0.18 + ((x & 1) ^ (y & 1) ? 0.05 : -0.05);
       });
-      rectV(t, 6, 15, 35, 23, cb, (x, y, u) => (Math.floor((y - 15) / 2) % 3 === 1 ? 0.6 + (0.5 - u) * 0.18 : null));
+      rectV(t, 6, fell, 35, 23, cb, (x, y, u) => (Math.floor((y - 15) / 2) % 3 === 1 ? 0.6 + (0.5 - u) * 0.18 : null));
     });
     // cloth beam
     part(b, (t) => box(t, 3, 23, 34, 1, 3, S.wood, { topV: 0.8, frontV: 0.5 }));
-    // shuttle moving across the shed
-    const xs = [8, 14, 21, 28, 21, 14];
+    // weft thread trailing back to the selvedge it left from
+    const x = xs[f], sx = pass ? 34 : 6;
+    lineK(b, sx, 12, pass ? x + 7 : x, 12, cb, 4);
+    // boat shuttle: dark pointed hull with a bright bobbin, clearly in front of the warp
     part(b, (t) => {
-      const x = xs[f];
-      polyV(t, [[x, 13], [x + 1, 12], [x + 5, 12], [x + 6, 13], [x + 5, 14], [x + 1, 14]], S.woodLight, (X, Y) => (Y < 13 ? 0.85 : 0.55));
-      K(t, x + 3, 13, cb, 4);
+      polyV(t, [[x, 12], [x + 2, 10], [x + 6, 10], [x + 8, 12], [x + 6, 14], [x + 2, 14]], S.wood, (X, Y) => (Y < 11 ? 0.78 : Y < 13 ? 0.6 : 0.36));
+      rectK(t, x + 3, 11, x + 6, 13, cb, 4);
+      K(t, x + 3, 11, cb, 5);
     });
-    // weft thread trailing from the shuttle
-    lineK(b, 6, 14, xs[f], 13, cb, 4);
   },
 }));
 
@@ -595,36 +621,55 @@ def("sawhorse", {
 
 // ---------------- lathe
 def("lathe", {
-  w: 44, h: 26, ax: 22, ay: 24, foot: [2, 1],
-  draw(b) {
+  w: 46, h: 28, ax: 23, ay: 26, foot: [2, 1], frames: 4, fps: 12,
+  draw(b, f) {
     part(b, (t) => {
-      post(t, 6, 15, 24, 2, S.wood, 2);
-      post(t, 35, 15, 24, 2, S.wood, 2);
-      lineK(t, 9, 22, 33, 20, S.wood, 2);
-      lineK(t, 9, 23, 33, 21, S.wood, 1);
+      post(t, 6, 17, 26, 2, S.wood, 2);
+      post(t, 37, 17, 26, 2, S.wood, 2);
+      lineK(t, 9, 24, 35, 22, S.wood, 2);
+      lineK(t, 9, 25, 35, 23, S.wood, 1);
     });
-    part(b, (t) => box(t, 4, 12, 35, 2, 3, S.wood, { top: T.planksH(12, 1, 0.75, 6, 0) }));
+    part(b, (t) => box(t, 4, 14, 37, 2, 3, S.wood, { top: T.planksH(14, 1, 0.75, 6, 0) }));
+    // headstock (left, with drive pulley) and tailstock (right)
     part(b, (t) => {
-      box(t, 6, 5, 7, 2, 6, S.wood, { topV: 0.85, frontV: 0.5 });
-      box(t, 31, 6, 6, 2, 5, S.wood, { topV: 0.85, frontV: 0.5 });
+      box(t, 5, 4, 7, 2, 8, S.wood, { topV: 0.85, frontV: 0.5 });
+      ellV(t, 8.5, 3.5, 2.6, 1.4, S.iron, (x, y, dx, dy) => 0.62 - dx * 0.2 - dy * 0.15);
     });
-    // workpiece (turned spindle)
+    part(b, (t) => box(t, 34, 6, 6, 2, 6, S.wood, { topV: 0.85, frontV: 0.5 }));
+    // drive belt to the treadle below
+    lineK(b, 7, 5, 7, 14, C.leather, 1);
+    // workpiece: a chair-leg spindle with beads and coves, centred on y = 9
+    const cy = 9.5, x0 = 13, x1 = 33;
+    const prof = (x) => {
+      const u = (x - x0) / (x1 - x0);
+      const beads = [0.12, 0.34, 0.5, 0.66, 0.88], cove = Math.min(...beads.map((c) => Math.abs(u - c)));
+      return u < 0.06 || u > 0.95 ? 1.4 : cove < 0.045 ? 3.6 : 1.5 + 1.1 * Math.min(1, Math.abs(u - 0.5) * 2.2);
+    };
     part(b, (t) => {
-      for (let x = 13; x < 31; x++) {
-        const r = 1.6 + 0.9 * Math.abs(Math.sin((x - 13) * 0.42)), cy = 10;
+      for (let x = x0; x < x1; x++) {
+        const r = prof(x + 0.5);
         for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) {
           const dy = (y + 0.5 - cy) / r;
           if (Math.abs(dy) > 1) continue;
-          V(t, x, y, S.woodLight, 0.3 + 0.62 * P.clamp(-dy * 0.6 + Math.sqrt(1 - dy * dy) * 0.55));
+          let v = 0.28 + 0.62 * P.clamp(-dy * 0.55 + Math.sqrt(1 - dy * dy) * 0.6);
+          // spinning grain: short streaks that slide along the turn each frame
+          const u2 = (x + 0.5 - x0) / (x1 - x0), cv = Math.min(...[0.12, 0.34, 0.5, 0.66, 0.88].map((c) => Math.abs(u2 - c)));
+          if (cv > 0.045 && cv < 0.075) v -= 0.22; // fillet shadow beside each bead
+          if (dy < -0.4 && dy > -0.8 && ((x + f) & 3) === 0) v += 0.18; // glint ticking round with the spin
+          V(t, x, y, C.sandstone, v);
         }
       }
     });
-    // tool rest + chisel
-    lineK(b, 14, 13, 29, 13, S.iron, 3);
-    lineK(b, 19, 12, 23, 15, S.iron, 4);
-    // chips
-    for (const [x, y] of [[18, 17], [21, 18], [24, 17], [16, 18]]) K(b, x, y, C.cream, 4);
-    part(b, (t) => P.solid(t, [P.ell(21, 23, 5, 1.4)], C.cream, { k: 0.7 }));
+    // centres
+    K(b, x0 - 1, 9, S.iron, 4); K(b, x1, 9, S.iron, 4);
+    // tool rest + gouge touching the work
+    part(b, (t) => { lineK(t, 15, 14, 31, 14, S.iron, 3); lineK(t, 23, 13, 27, 17, S.iron, 4); lineK(t, 27, 17, 29, 19, S.wood, 3); });
+    // shavings curling off the cut (move each frame)
+    const sh = [[22, 12], [21, 11], [20, 12], [21, 13]];
+    K(b, sh[f][0], sh[f][1] - 1, C.cream, 5);
+    K(b, sh[(f + 2) % 4][0] - 2, sh[(f + 2) % 4][1] - 2, C.cream, 4);
+    for (const [x, y] of [[18, 19], [21, 20], [25, 19], [16, 20]]) K(b, x, y, C.cream, 4);
+    part(b, (t) => P.solid(t, [P.ell(22, 25, 6, 1.4)], C.cream, { k: 0.7 }));
   },
 });
 
@@ -1934,7 +1979,7 @@ function main() {
   fs.writeFileSync(path.join(ROOT, "assets", "props_a.json"), JSON.stringify({ image: "props_a.png", w: W, h: H, sprites: sorted }, null, 1));
 
   // preview: each prop on grass next to a 24px person, all frames shown
-  const grass = P.col(P.hsl(105, 0.55, 0.45));
+  const grass = P.col(P.hsl(96, 0.4, 0.42));
   const personCol = P.col(P.hsl(230, 0.25, 0.22));
   const person = (b, x, g) => {
     b.blob(x + 4, g - 20.5, 3.2, personCol);

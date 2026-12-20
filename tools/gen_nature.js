@@ -92,21 +92,21 @@ function windFrames(draw, w, h, n = 3, density = 0.12) {
 
 // ---------------------------------------------------------------- palettes
 const LEAF = {
-  oak: reg(H(7, 108, 0.64, [0.13, 0.6], 45)),
-  oakWarm: reg(H(7, 96, 0.66, [0.14, 0.62], 45)),
-  forest: reg(H(7, 138, 0.52, [0.08, 0.44], 45)),
-  birch: reg(H(7, 88, 0.6, [0.15, 0.6], 40)),
-  willow: reg(H(7, 94, 0.52, [0.15, 0.64], 40)),
-  pine: reg(H(7, 150, 0.5, [0.11, 0.52], 40)),
-  palm: reg(H(7, 104, 0.6, [0.12, 0.56], 45)),
-  acacia: reg(H(7, 86, 0.48, [0.13, 0.54], 45)),
+  oak: reg(H(7, 100, 0.44, [0.13, 0.58], 42)),
+  oakWarm: reg(H(7, 90, 0.46, [0.14, 0.6], 42)),
+  forest: reg(H(7, 122, 0.36, [0.08, 0.44], 42)),
+  birch: reg(H(7, 82, 0.46, [0.16, 0.62], 38)),
+  willow: reg(H(7, 88, 0.4, [0.15, 0.62], 38)),
+  pine: reg(H(7, 146, 0.32, [0.11, 0.5], 40)),
+  palm: reg(H(7, 96, 0.44, [0.12, 0.56], 42)),
+  acacia: reg(H(7, 80, 0.38, [0.13, 0.54], 42)),
   olive: reg(H(6, 88, 0.24, [0.2, 0.66], 35)),
   cherry: reg(H(7, 338, 0.58, [0.36, 0.86], 35)),
-  orangeT: reg(H(7, 126, 0.56, [0.09, 0.5], 45)),
-  mangrove: reg(H(7, 118, 0.56, [0.1, 0.52], 45)),
-  bamboo: reg(H(7, 92, 0.58, [0.17, 0.64], 40)),
-  bush: reg(H(7, 112, 0.6, [0.12, 0.58], 45)),
-  hedge: reg(H(7, 122, 0.55, [0.1, 0.52], 45)),
+  orangeT: reg(H(7, 112, 0.4, [0.09, 0.5], 42)),
+  mangrove: reg(H(7, 110, 0.4, [0.1, 0.52], 42)),
+  bamboo: reg(H(7, 86, 0.44, [0.17, 0.62], 38)),
+  bush: reg(H(7, 104, 0.42, [0.12, 0.56], 42)),
+  hedge: reg(H(7, 114, 0.38, [0.1, 0.5], 42)),
 };
 const BARK = {
   oak: reg(H(5, 26, 0.4, [0.14, 0.5], 30), 2),
@@ -119,7 +119,7 @@ const BARK = {
   cherry: reg(H(5, 350, 0.26, [0.13, 0.42], 30), 2),
   olive: reg(H(5, 35, 0.16, [0.2, 0.56], 25), 2),
   mangrove: reg(H(5, 24, 0.28, [0.15, 0.48], 30), 2),
-  bamboo: reg(H(6, 72, 0.5, [0.24, 0.7], 30), 2),
+  bamboo: reg(H(6, 66, 0.38, [0.24, 0.68], 30), 2),
 };
 OUT.set(BARK.birchMark, [BARK.birch[0], BARK.birch[0]]);
 const NUT = reg(H(5, 48, 0.5, [0.16, 0.5], 25), 2);
@@ -172,7 +172,7 @@ function makeTrees() {
     broadleaf(`forest_${i}`, { W: 84, H: 100, trunk: 16 + i * 2, width: 3.4, depth: 4, spread: 0.52, up: 0.3, decay: 0.8, clumpR: [7.5, 11], tipClumps: 5, midLeaves: 2, cols: LEAF.forest, bark: BARK.pine, seed: 71 + i * 9 });
   // birch: slender pale trunk with dark marks
   for (let i = 0; i < 3; i++)
-    broadleaf(`birch_${i}`, { W: 60, H: 92, trunk: 11 + i * 2, width: 1.9, depth: 5, spread: 0.3, up: 0.45, decay: 0.8, clumpR: [3.5, 5.5], tipClumps: 3, midLeaves: 3, gaps: 0.2, cell: 1.9, cols: LEAF.birch, bark: BARK.birch, seed: 91 + i * 4 }, {
+    broadleaf(`birch_${i}`, { W: 60, H: 92, trunk: 8 + i * 2, width: 1.9, depth: 5, spread: 0.36, up: 0.4, decay: 0.8, clumpR: [3.2, 5], tipClumps: 3, midLeaves: 4, three: 0.5, hang: 9 + i * 2, hangTo: 92 - 3 - 18 - i * 2, gaps: 0.22, cell: 1.8, cols: LEAF.birch, bark: BARK.birch, seed: 91 + i * 4 }, {
       post: (f) => {
         const isB = inSet(BARK.birch);
         for (let y = 0; y < f.h; y++)
@@ -394,7 +394,7 @@ function makeSavanna() {
 
 // ---------- cacti
 function makeCacti() {
-  const G = reg(H(6, 125, 0.36, [0.16, 0.58], 35));
+  const G = reg(H(6, 116, 0.3, [0.16, 0.58], 35));
   const SP = rgba(240, 236, 200);
   const ribs = (b, x0, x1, y0, y1) => {
     const isG = idxOf(G);
@@ -427,7 +427,7 @@ function makeCacti() {
     if (i === 2) { b.pset(x - 1, base - h - 3, rgba(255, 240, 240)); b.pset(x, base - h - 4, rgba(255, 250, 250)); b.pset(x + 1, base - h - 3, rgba(240, 220, 230)); b.pset(x, base - h - 3, rgba(255, 210, 90)); }
     add(`cactus_saguaro_${i}`, b, x, base, { kind: "tree", foot: [1, 1] });
   }
-  const PAD = reg(H(6, 100, 0.42, [0.2, 0.6], 35));
+  const PAD = reg(H(6, 98, 0.36, [0.2, 0.6], 35));
   const FR = reg(H(4, 330, 0.62, [0.3, 0.62], 25));
   const pads = [
     [[0, -5, 6, 5.5, 0], [-6, -12, 4.5, 4, -0.4], [5, -13, 4.5, 4.2, 0.35], [0, -18, 3.6, 3.4, 0]],
@@ -502,10 +502,10 @@ function makeMangroves() {
 }
 
 // ================================================================ bushes & ground plants
-const GRASS = reg(H(6, 104, 0.6, [0.16, 0.6], 40));
-const GRASS_LUSH = reg(H(6, 120, 0.55, [0.12, 0.52], 40));
+const GRASS = reg(H(6, 96, 0.42, [0.16, 0.58], 36));
+const GRASS_LUSH = reg(H(6, 110, 0.38, [0.12, 0.52], 38));
 const GRASS_DRY = reg(H(6, 52, 0.5, [0.24, 0.68], 30));
-const STEM = reg(H(5, 110, 0.5, [0.16, 0.48], 35));
+const STEM = reg(H(5, 102, 0.38, [0.16, 0.48], 35));
 
 function bushClumps(r, cx, base, rx, ry, n, rr = [2.6, 4.2]) {
   const cl = [];
@@ -623,7 +623,7 @@ function makeGroundPlants() {
     add(`reeds_${i}`, frames, 13, 31, { kind: "plant", fps: 2.5 });
   }
   // ferns: pinnate fronds arching out of one crown
-  const FERN = reg(H(6, 118, 0.55, [0.14, 0.56], 40));
+  const FERN = reg(H(6, 108, 0.4, [0.14, 0.54], 38));
   for (let i = 0; i < 3; i++) {
     const W = 34, Hh = 22, cx = 17, base = 19;
     treeAdd(`fern_${i}`, W, Hh, cx, base, (b, wind) => {
@@ -687,7 +687,7 @@ function makeGroundPlants() {
     }, null, { kind: "plant", density: 0.06 });
   }
   // lily pads & lotus
-  const PAD = reg(H(6, 108, 0.52, [0.18, 0.56], 40)), LOT = reg(H(4, 335, 0.6, [0.5, 0.88], 25)), LOTW = reg(H(4, 50, 0.25, [0.66, 0.96], 20));
+  const PAD = reg(H(6, 102, 0.4, [0.18, 0.56], 38)), LOT = reg(H(4, 335, 0.6, [0.5, 0.88], 25)), LOTW = reg(H(4, 50, 0.25, [0.66, 0.96], 20));
   const pad = (b, cx, cy, rx, notch) => {
     const ry = rx * 0.6;
     for (let y = Math.floor(cy - ry - 1); y <= cy + ry + 1; y++) for (let x = Math.floor(cx - rx - 1); x <= cx + rx + 1; x++) {
@@ -749,7 +749,7 @@ function makeGroundPlants() {
 // ================================================================ rocks
 const STONE = reg(H(6, 220, 0.12, [0.2, 0.76], 25), 2);
 const STONE_W = reg(H(6, 32, 0.12, [0.2, 0.74], 30), 2);
-const MOSS = reg(H(5, 100, 0.5, [0.2, 0.56], 35));
+const MOSS = reg(H(5, 92, 0.38, [0.2, 0.54], 35));
 const SANDST = reg(H(6, 24, 0.45, [0.26, 0.78], 30), 2);
 function rockShape(cx, base, rx, ry, seed, nv = 9) {
   const r = P.rng(seed), pts = [];
@@ -1014,23 +1014,28 @@ const bmp = (rows, map, ox = 0, oy = 0, b) => {
 };
 const qa = (a, steps = 4) => Math.round(P.clamp(a) * steps) / steps;
 
-// soft see-through puff made of a few sub-puffs; alpha in a few flat steps
+// soft see-through puff: a smooth metaball cluster (one big body + two shoulder lobes) lit from the top-left,
+// three flat tone bands, alpha steps only at the rim. No lumps: lobes melt with a soft union.
 function puffFrames(n, W, Hh, cols, o) {
-  const frames = [], r = P.rng(o.seed), subs = [];
-  for (let k = 0; k < 5; k++) subs.push({ dx: (r() - 0.5) * 1.2, dy: (r() - 0.5) * 0.8 - 0.2, r: 0.55 + r() * 0.35 });
+  const frames = [], r = P.rng(o.seed);
+  const subs = [{ dx: 0, dy: -0.12, r: 1 }, { dx: -0.62, dy: 0.22, r: 0.7 }, { dx: 0.6, dy: 0.26, r: 0.66 }, { dx: (r() - 0.5) * 0.3, dy: -0.6, r: 0.55 }];
   for (let f = 0; f < n; f++) {
-    const t = f / (n - 1), b = buf(W, Hh), R = o.r0 + (o.r1 - o.r0) * P.ease.quad(t), cx = W / 2 + (o.drift || 0) * t, cy = Hh - 2 - o.r0 - (o.rise || 0) * t;
-    const fade = o.a * (1 - Math.pow(t, 1.6) * 0.85);
+    const t = f / Math.max(1, n - 1), b = buf(W, Hh), R = o.r0 + (o.r1 - o.r0) * P.ease.quad(t), fl = o.flat || 1;
+    const cx = W / 2 + (o.drift || 0) * t, cy = Hh - 2 - o.r0 * fl - (o.rise || 0) * t;
+    const fade = o.a * (1 - Math.pow(t, 1.5) * 0.8);
     for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
-      let d = 0, lit = 0;
-      for (const s of subs) {
-        const sx = cx + s.dx * R, sy = cy + s.dy * R * (o.flat || 1), rr = s.r * R, dd = 1 - Math.hypot((x + 0.5 - sx) / rr, (y + 0.5 - sy) / (rr * (o.flat || 1)));
-        if (dd > d) { d = dd; lit = -((x + 0.5 - sx) + (y + 0.5 - sy)) / rr; }
+      let v = 0;
+      for (const s2 of subs) {
+        const rr = s2.r * R * (1 + (s2.dy < -0.4 ? -0.25 * t : 0.08 * t));
+        const q = ((x + 0.5 - (cx + s2.dx * R)) / rr) ** 2 + ((y + 0.5 - (cy + s2.dy * R * fl)) / (rr * fl)) ** 2;
+        v += Math.exp(-q * 1.6);
       }
-      if (d <= 0) continue;
-      const a = qa(fade * (d > 0.45 ? 1 : d > 0.2 ? 0.7 : 0.4), 5);
-      const k = P.clamp(Math.round(1 + lit * 0.9 + (d > 0.5 ? 0.3 : 0)), 0, cols.length - 1);
-      ap(b, x, y, cols[k], a);
+      if (v < 0.2) continue;
+      const nx = (x + 0.5 - cx) / R, ny = (y + 0.5 - cy) / (R * fl);
+      const lit = -(nx * 0.7 + ny * 0.9) + (v - 0.6) * 0.6;
+      const k = lit > 0.55 ? 3 : lit > -0.05 ? 2 : lit > -0.6 ? 1 : 0;
+      const a = qa(fade * (v > 0.34 ? 1 : 0.55), 4);
+      if (a > 0) ap(b, x, y, cols[Math.min(k, cols.length - 1)], a);
     }
     frames.push(b);
   }
@@ -1087,9 +1092,9 @@ function makeFX() {
     const f = C.map((c, k) => { const b = buf(5, 10); const y = 8 - k * 2; ap(b, 2, y, c, 1); ap(b, 2, y + 1, c, 0.5); if (k < 2) ap(b, 3, y, C[k + 1], 0.8); return b; });
     fx("ember", f, 2, 9, 6, { light: { x: 2, y: 6, color: "#ff8a30", r: 0.6 } });
   }
-  fx("smoke_puff", puffFrames(6, 20, 22, [[92, 90, 104], [134, 132, 144], [176, 174, 184], [208, 206, 214]], { seed: 1, r0: 2.5, r1: 7.5, rise: 9, drift: 1.5, a: 0.85 }), 10, 21, 6);
-  fx("steam_puff", puffFrames(6, 18, 22, [[196, 210, 222], [222, 232, 240], [240, 246, 250], [255, 255, 255]], { seed: 2, r0: 2, r1: 6.5, rise: 11, drift: -1, a: 0.7 }), 9, 21, 8);
-  fx("dust_puff", puffFrames(5, 20, 12, [[150, 120, 84], [186, 158, 112], [212, 188, 142], [232, 214, 174]], { seed: 3, r0: 2, r1: 6, rise: 3, a: 0.8, flat: 0.6 }), 10, 11, 10);
+  fx("smoke_puff", puffFrames(6, 24, 24, [[92, 90, 104], [134, 132, 144], [176, 174, 184], [208, 206, 214]], { seed: 1, r0: 2.4, r1: 6.4, rise: 8, drift: 1.5, a: 0.85 }), 12, 23, 6);
+  fx("steam_puff", puffFrames(6, 22, 24, [[196, 210, 222], [222, 232, 240], [240, 246, 250], [255, 255, 255]], { seed: 2, r0: 2, r1: 5.6, rise: 10, drift: -1, a: 0.7 }), 11, 23, 8);
+  fx("dust_puff", puffFrames(5, 24, 12, [[150, 120, 84], [186, 158, 112], [212, 188, 142], [232, 214, 174]], { seed: 3, r0: 2, r1: 5.4, rise: 3, a: 0.8, flat: 0.6 }), 12, 11, 10);
   // music notes
   {
     const NOTE = reg([rgba(40, 36, 60), rgba(120, 100, 200), rgba(250, 246, 220), rgba(255, 255, 255)], 1);
@@ -1173,9 +1178,10 @@ function makeFX() {
   // butterflies
   {
     const sets = [[rgba(60, 30, 20), rgba(236, 120, 30), rgba(255, 196, 90)], [rgba(30, 40, 90), rgba(60, 130, 230), rgba(150, 210, 255)]];
-    const open = [".dd...dd.", "dlmd.dmld", "dmmmbmmmd", ".dmmbmmd.", "..dmbmd..", "...d.d..."];
-    const half = [".........", "..dd.dd..", "..lmbml..", "..mmbmm..", "..dmbmd..", "...d.d..."];
-    sets.forEach((c, i) => { reg(c, 0); const m = { d: c[0], m: c[1], l: c[2], b: rgba(30, 26, 30) }; fx(`butterfly_${i}`, [bmp(open, m), bmp(half, m)], 4, 5, 6); });
+    const open = ["...a...a...", "....a.a....", ".ddd.b.ddd.", "dllmdbdmlld", "dlmmmbmmmld", ".dmmmbmmmd.", "..ddmbmdd..", ".dlmmbmmld.", ".dmmdbdmmd.", "..dd...dd.."];
+    const half = ["...a...a...", "....a.a....", "..dd.b.dd..", "..dlmbmld..", "..dlmbmld..", "..dmmbmmd..", "...dmbmd...", "..dlmbmld..", "..dmdbdmd..", "...d...d..."];
+    const shut = ["...a...a...", "....a.a....", "....dbd....", "....lbl....", "....mbm....", "....mbm....", "....dbd....", "....lbl....", "....dbd....", "..........."];
+    sets.forEach((c, i) => { reg(c, 0); const m = { d: c[0], m: c[1], l: c[2], b: rgba(30, 26, 30), a: rgba(30, 26, 30) }; fx(`butterfly_${i}`, [bmp(open, m), bmp(half, m), bmp(shut, m), bmp(half, m)], 5, 9, 10); });
   }
   // gull, 4-frame flap
   {
@@ -1285,7 +1291,7 @@ function person(dst, x, y, shirt) {
 }
 function scene() {
   const W = 512, Hh = 288, b = buf(W, Hh);
-  const GR = H(5, 100, 0.42, [0.36, 0.52], 30), SA = H(4, 40, 0.45, [0.66, 0.8], 20), WA = H(4, 186, 0.6, [0.4, 0.6], 25), SN = H(4, 212, 0.25, [0.82, 0.95], 15), DG = H(4, 118, 0.5, [0.2, 0.36], 30);
+  const GR = H(5, 96, 0.36, [0.34, 0.5], 30), SA = H(4, 40, 0.45, [0.66, 0.8], 20), WA = H(4, 186, 0.5, [0.4, 0.6], 25), SN = H(4, 212, 0.25, [0.82, 0.95], 15), DG = H(4, 110, 0.32, [0.2, 0.36], 30);
   const shore = (y) => 300 + Math.sin(y * 0.05) * 10, sea = (y) => 382 + Math.sin(y * 0.07 + 1) * 6, snowEdge = (x) => 92 + Math.sin(x * 0.08) * 6;
   for (let y = 0; y < Hh; y++) for (let x = 0; x < W; x++) {
     const n = P.fbm(x * 0.03, y * 0.03, 3, 7), k = P.band(n, 4, x, y, 0.3);

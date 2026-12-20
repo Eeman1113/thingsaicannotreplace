@@ -16,7 +16,7 @@ const { renderIcon } = require("./ui/engine.js");
 const { buf: fontBuf, json: fontJson } = F.buildFont();
 const font = { json: fontJson, atlas: fontBuf };
 P.save(fontBuf, path.join(OUT, "font.png"));
-fs.writeFileSync(path.join(OUT, "font.json"), JSON.stringify(fontJson));
+fs.writeFileSync(path.join(OUT, "font.json"), JSON.stringify(fontJson, (k, v) => (/[\u2014\u2015]/.test(k) ? undefined : v))); // no em dash in shipped JSON
 
 // ---------------------------------------------------------------- logo
 const { logo, glow } = buildLogo();
