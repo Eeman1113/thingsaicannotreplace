@@ -238,47 +238,87 @@ export class UI {
   showTitle({ hasSave, count, onBegin, onContinue, onNew }) {
     this.hideTitle();
     this.open = "title";
-    const g = this.g, k = this.kit;
-    const logo = h("img", { src: g.assetsUrl("logo.png"), class: "px logo", alt: "Things AI Cannot Replace", draggable: "false" });
-    const glow = h("img", { src: g.assetsUrl("logo_glow.png"), class: "px glow", alt: "", "aria-hidden": "true", draggable: "false" });
-    const shine = h("div", { class: "shine", "aria-hidden": "true" });
+    const g = this.g;
+    const logo = h("img", { src: g.assetsUrl("logo.png"), class: "px t2-logo", alt: "Things AI Cannot Replace", draggable: "false" });
+    const shine = h("div", { class: "t2-shine", "aria-hidden": "true" });
     shine.style.webkitMaskImage = shine.style.maskImage = `url(${g.assetsUrl("logo_glow.png")})`;
-    const sparkles = h("div", { class: "sparkles", "aria-hidden": "true" },
-      ...[[6, 18, 0], [92, 12, 1.1], [97, 64, 2.3], [3, 70, 3.1], [50, -6, 1.7], [74, 96, 2.8], [24, 98, 0.6]].map(([x, y, d]) => h("i", { style: `left:${x}%;top:${y}%;animation-delay:${d}s` })));
-    const primary = h("div", { class: "primary" });
-    if (hasSave) {
-      primary.append(this.button("Continue", onContinue, "big"), this.button("New journey", onNew));
-    } else primary.append(this.button("Begin", onBegin, "big"));
-    const secondary = h("div", { class: "secondary" },
-      this.button("The List", () => this.openAlmanac(), "small"),
-      this.button("Settings", () => this.openMenu("settings"), "small"),
-      this.button("Credits", () => this.openMenu("credits"), "small"));
-    const kc = (keys, label) => h("span", { class: "kh" }, ...keys.map((x) => k.key(x, 22)), h("span", {}, label));
-    this.titleEl = h("div", { id: "title" },
-      h("div", { class: "title-shade", "aria-hidden": "true" }),
-      h("main", { class: "title-stage" },
-        h("h1", { class: "logo-wrap" }, glow, logo, shine, sparkles),
-        h("p", { class: "tag" }, h("strong", {}, `${fmt(count)} things only people can do.`), h("span", {}, "A whole world of them, each one alive in a villager's hands. Go and meet them.")),
-        h("nav", { class: "menu", "aria-label": "Main menu" }, primary, secondary)),
-      h("footer", { class: "foot" },
-        h("div", { class: "keys" }, kc(["W", "A", "S", "D"], "walk"), kc(["E"], "talk"), kc(["L"], "the list"), kc(["M"], "map")),
-        h("div", { class: "made" }, "Made with care, pixel by pixel.")));
+    const items = [];
+    if (hasSave) items.push(["Continue", onContinue], ["New Journey", onNew]);
+    else items.push(["Begin", onBegin]);
+    items.push(["The List", () => this.openAlmanac()], ["Settings", () => this.openMenu("settings")], ["Credits", () => this.openMenu("credits")]);
+    const menu = h("nav", { class: "t2-menu", "aria-label": "Main menu" });
+    let sel = 0;
+    const btns = items.map(([label, fn], i) => {
+      const b = h("button", { class: "t2-item", type: "button" }, h("span", { class: "t2-arrow", "aria-hidden": "true" }), h("span", { class: "t2-label" }, label));
+      b.addEventListener("mouseenter", () => setSel(i, true));
+      b.addEventListener("focus", () => setSel(i, false));
+      b.addEventListener("click", () => { g.audio.unlock(); g.audio.sfx("sfx_ui_select", 0.7); fn(); });
+      menu.append(b);
+      return b;
+    });
+    const setSel = (i, sound) => {
+      if (i === sel && btns[i].classList.contains("on")) return;
+      sel = (i + btns.length) % btns.length;
+      btns.forEach((b, k) => b.classList.toggle("on", k === sel));
+      if (sound) g.audio.sfx("sfx_ui_blip", 0.25);
+    };
+    const press = h("div", { class: "t2-press" }, "Press any key");
+    // the hook: typed out under the logo, one letter at a time
+    const HOOK = "My job is gone. Is yours?";
+    const hook = h("p", { class: "t2-hook", "aria-label": HOOK }, h("span", { class: "t2-typed" }), h("span", { class: "t2-caret", "aria-hidden": "true" }));
+    const typed = $(".t2-typed", hook);
+    let hi = 0;
+    clearInterval(this._hookT);
+    setTimeout(() => {
+      this._hookT = setInterval(() => {
+        if (!this.titleEl) { clearInterval(this._hookT); return; }
+        hi++;
+        typed.textContent = HOOK.slice(0, hi);
+        if (hi >= HOOK.length) { clearInterval(this._hookT); hook.classList.add("done"); }
+      }, HOOK[hi] === "." ? 260 : 70);
+    }, 1500);
+    const stage = h("main", { class: "t2-stage" }, h("h1", { class: "t2-logowrap" }, logo, shine), hook, press, menu);
+    this.titleEl = h("div", { id: "title2" },
+      h("div", { class: "t2-haze", "aria-hidden": "true" }),
+      stage,
+      h("div", { class: "t2-corner t2-left" }, h("b", {}, fmt(count)), " things only people can do"),
+      h("div", { class: "t2-corner t2-right" }, "eeman1113 . 2026"));
     this.root.append(this.titleEl);
+    // two beats: the world and the logo first, then the menu once you press something
+    let awake = false;
+    const wake = () => {
+      if (awake || !this.titleEl) return;
+      awake = true;
+      g.audio.unlock();
+      this.titleEl.classList.add("awake");
+      setSel(0, false);
+      setTimeout(() => btns[0]?.focus({ preventScroll: true }), 30);
+    };
+    this._titleKey = (e) => {
+      if (this.open !== "title" || !this.titleEl) return;
+      if (!awake) { if (!["Shift", "Control", "Alt", "Meta", "Tab"].includes(e.key)) { e.preventDefault(); wake(); } return; }
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { e.preventDefault(); setSel(sel + 1, true); btns[sel].focus({ preventScroll: true }); }
+      else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { e.preventDefault(); setSel(sel - 1, true); btns[sel].focus({ preventScroll: true }); }
+      else if (e.key === "Enter" || e.key === " " || e.key === "e" || e.key === "E") { e.preventDefault(); btns[sel].click(); }
+    };
+    this._titleClick = () => wake();
+    document.addEventListener("keydown", this._titleKey);
+    this.titleEl.addEventListener("pointerdown", this._titleClick);
     this.layoutTitle();
-    setTimeout(() => this.titleEl?.querySelector(".btn")?.focus({ preventScroll: true }), 60);
   }
   layoutTitle() {
     const el = this.titleEl;
     if (!el) return;
-    const k = this.kit, W = window.innerWidth, H = window.innerHeight;
-    // biggest whole device-pixel scale that leaves room for the menu
-    const sc = Math.max(2, Math.floor(Math.min((W * 0.86 * k.dpr) / 116, (H * (H < 560 ? 0.3 : 0.4) * k.dpr) / 72)));
-    const w = (116 * sc) / k.dpr, hh = (72 * sc) / k.dpr;
-    const wrap = $(".logo-wrap", el);
-    wrap.style.width = w + "px"; wrap.style.height = hh + "px";
-    k.refresh(el);
+    const k = this.kit, W = window.innerWidth, H = window.innerHeight, dpr = k.dpr || 1;
+    // biggest whole-pixel scale for the 116x72 logo that leaves room for the menu
+    const sc = Math.max(2, Math.floor(Math.min((W * 0.8 * dpr) / 116, (H * (H < 560 ? 0.34 : 0.42) * dpr) / 72)));
+    const wrap = $(".t2-logowrap", el);
+    wrap.style.width = (116 * sc) / dpr + "px"; wrap.style.height = (72 * sc) / dpr + "px";
   }
-  hideTitle() { this.titleEl?.remove(); this.titleEl = null; if (this.open === "title") this.open = null; }
+  hideTitle() {
+    if (this._titleKey) { document.removeEventListener("keydown", this._titleKey); this._titleKey = null; }
+    this.titleEl?.remove(); this.titleEl = null; if (this.open === "title") this.open = null;
+  }
 
   // ---------------- HUD ----------------
   buildHUD() {

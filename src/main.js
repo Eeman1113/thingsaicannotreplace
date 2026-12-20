@@ -377,7 +377,7 @@ class Game {
     this.ui.closeDialog(true); this.ui.closeAlmanac(); this.ui.closeMap(); this.ui.closeMenu();
     const sv = loadSave();
     this.titleT = 0;
-    this.clock.t = 17.3 / 24;
+    this.clock.t = 8.1 / 24;
     const v = this.startVillage;
     this.titleCam = { x: v.x + 0.5, z: v.y + 3 };
     this.ui.showTitle({
@@ -742,16 +742,17 @@ class Game {
     const v = this.startVillage;
     const t = this.titleT;
     // slow, gentle drift across the village
-    const fx = v.x + 0.5 + Math.sin(t * 0.045) * 14, fz = v.y + 2 + Math.sin(t * 0.031 + 1) * 6;
+    const fx = v.x + 0.5 + Math.sin(t * 0.03) * 12, fz = v.y + 3 + Math.sin(t * 0.021 + 1) * 4;
     this.camFocus.set(fx, this.world.surface(Math.floor(fx), Math.floor(fz)), fz);
-    this.clock.t = (17.3 + Math.sin(t * 0.02) * 0.4) / 24;
+    // bright, early morning: long soft sun shafts, the village waking up
+    this.clock.t = (8.1 + Math.sin(t * 0.015) * 0.25) / 24;
     this.player.x = fx; this.player.z = fz;
     this.weather.raining = false; this.weather.rain = 0;
     this.npcs.update(dt, this.player, this.clock, this.weather, this.particles);
     this.ambience(dt, null);
     if (this.ui.open === "map") this.mapView.draw(this.time);
     // petals drifting over the title
-    if (Math.random() < dt * 6) this.particles.emit(Math.random() < 0.5 ? "petal" : "leaf", fx + (Math.random() - 0.5) * 30, this.camFocus.y + 6 + Math.random() * 3, fz + (Math.random() - 0.7) * 16);
+    if (Math.random() < dt * 2.5) this.particles.emit(Math.random() < 0.5 ? "petal" : "leaf", fx + (Math.random() - 0.5) * 30, this.camFocus.y + 6 + Math.random() * 3, fz + (Math.random() - 0.7) * 16);
     const inp = this.input;
     if (inp.pressed("Escape")) { if (this.ui.alm) this.ui.closeAlmanac(); else if (this.ui.menu) this.ui.closeMenu(); else if (this.ui.mapEl) this.ui.closeMap(); }
   }
@@ -1028,6 +1029,9 @@ class Game {
       if (this.nearReady(this.camFocus.x, this.camFocus.z)) this.holdFade = 0;
     } else if (this.fade > 0) { this.fade = Math.max(0, this.fade - dt * 1.5); }
     cu.uFade.value = this.fade;
+    // title: the world sits softly out of focus behind the logo; it snaps sharp when you start
+    const blurTarget = this.mode === "title" && !this.ui?.open?.match?.(/map/) ? 0.9 : 0;
+    cu.uBlurAll.value += (blurTarget - cu.uBlurAll.value) * Math.min(1, dt * 2.5);
     // point lights: nearest emitters at night
     this.updateLights(night);
     // particles + ambient life
@@ -1100,7 +1104,7 @@ class Game {
       b.plate = true; b.text = p.name; b.sub = p.mem.met && p.entry ? p.entry.who : ""; b.x = this.tmpP.x; b.y = this.tmpP.y; b.d = 0;
       kept.push(b);
     }
-    if (this.mode !== "play" && this.mode !== "title") kept.length = 0;
+    if (this.mode !== "play") kept.length = 0;
     this.ui.bubbles(kept);
     cb.commit();
     this.gpuBegin();

@@ -111,7 +111,7 @@ export class Renderer {
     this.compMat = new THREE.ShaderMaterial({
       uniforms: {
         tSharp: { value: null }, tBlur: { value: null }, tBloom: { value: null }, tBloom2: { value: null }, tNoise: U.uCloud,
-        uDof: { value: quality.dof ? 1 : 0 }, uBloom: { value: 0.45 }, uNight: U.uNight, uVig: { value: 0.32 }, uTime: U.uTime,
+        uDof: { value: quality.dof ? 1 : 0 }, uBlurAll: { value: 0 }, uBloom: { value: 0.45 }, uNight: U.uNight, uVig: { value: 0.32 }, uTime: U.uTime,
         uLift: { value: new THREE.Vector3(0, 0, 0) }, uGain: { value: new THREE.Vector3(1, 1, 1) }, uSat: { value: 1.08 },
         uFade: { value: 0 }, uFadeCol: { value: new THREE.Color(0, 0, 0) }, uFocus: { value: 0.5 },
         uSize: { value: new THREE.Vector2(1, 1) }, uView: { value: new THREE.Vector2(1, 1) }, uOff: { value: new THREE.Vector2(0, 0) }, uMargin: { value: 2 },
@@ -123,7 +123,7 @@ export class Renderer {
       },
       vertexShader: FS_VERT,
       fragmentShader: /* glsl */ `
-        uniform sampler2D tSharp, tBlur, tBloom, tBloom2, tNoise; uniform float uDof, uBloom, uNight, uVig, uSat, uFade, uFocus, uTime, uMargin, uRays, uHazeAmt, uShimmer, uGreenDesat, uGreenDim;
+        uniform sampler2D tSharp, tBlur, tBloom, tBloom2, tNoise; uniform float uBlurAll; uniform float uDof, uBloom, uNight, uVig, uSat, uFade, uFocus, uTime, uMargin, uRays, uHazeAmt, uShimmer, uGreenDesat, uGreenDim;
         uniform vec3 uLift, uGain, uFadeCol, uRayCol, uHaze, uShadowTint, uHighTint, uTint; uniform vec2 uSize, uView, uOff, uRayDir, uRayCam; varying vec2 vUv;
         vec3 toSRGB(vec3 c){ c = max(c, 0.0); return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
         float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
@@ -137,7 +137,7 @@ export class Renderer {
           vec3 b = texture2D(tBlur, uv).rgb;
           // tilt-shift: the far band (top) blurs a little earlier than the near band
           float d = vUv.y > uFocus ? (vUv.y - uFocus) * 1.12 : (uFocus - vUv.y);
-          float t = smoothstep(0.17, 0.5, d) * uDof;
+          float t = max(smoothstep(0.17, 0.5, d) * uDof, uBlurAll);
           vec3 c = mix(s, b, t);
           float lum = dot(s, vec3(0.2126, 0.7152, 0.0722));
 
