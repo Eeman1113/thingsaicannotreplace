@@ -102,11 +102,11 @@ export class Renderer {
             float across = dot(q, pd) * 7.0;
             float along = dot(q, uRayDir);
             float sh = n1(across * 1.3 + uTime * 0.05) * 0.6 + n1(across * 3.1 - uTime * 0.08) * 0.4;
-            sh = smoothstep(0.52, 0.95, sh);
+            sh = smoothstep(0.45, 0.9, sh);
             float fade = smoothstep(1.2, -0.2, along + 0.55) * (0.55 + 0.45 * smoothstep(0.0, 0.7, vUv.y));
             float lum = dot(s, vec3(0.3, 0.59, 0.11));
             float rays = sh * fade * uRays * (0.55 + lum * 0.8);
-            c = 1.0 - (1.0 - c) * (1.0 - clamp(rays * uRayCol * 0.55, 0.0, 1.0));
+            c = 1.0 - (1.0 - c) * (1.0 - clamp(rays * uRayCol * 0.85, 0.0, 1.0));
           }
           // aerial haze toward the top (far) of the view
           c = mix(c, uHaze, uHazeAmt * smoothstep(0.35, 1.0, vUv.y));

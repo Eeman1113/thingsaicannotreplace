@@ -743,12 +743,24 @@ class Game {
     for (const p of npcs) {
       if (p.hidden) continue;
       this.chars.draw(cb, { anim: p.anim, animT: p.animT + p.i * 0.37, flip: p.flip, x: p.x, y: p.y, z: p.z, pal: p.i + 1, hairStyle: p.hairStyle, hat: p.hat, alpha: p.alpha });
-      if (p.say && says.length < 6) {
-        this.tmpV.set(p.x, p.y + 2.1, p.z);
-        R.project(this.tmpV, this.tmpP);
-        says.push({ text: p.say, x: this.tmpP.x, y: this.tmpP.y });
+      if (p.say) {
+        const d = (p.x - P.x) ** 2 + (p.z - P.z) ** 2;
+        if (d < 200) {
+          this.tmpV.set(p.x, p.y + 2.1, p.z);
+          R.project(this.tmpV, this.tmpP);
+          says.push({ text: p.say, x: this.tmpP.x, y: this.tmpP.y, d });
+        }
       }
     }
+    // keep only the nearest few speech bubbles, and never let two overlap
+    says.sort((a, b) => a.d - b.d);
+    const kept = [];
+    for (const b of says) {
+      if (kept.length >= 4) break;
+      if (kept.some((k) => Math.abs(k.x - b.x) < 150 && Math.abs(k.y - b.y) < 34)) continue;
+      kept.push(b);
+    }
+    says.length = 0; says.push(...kept);
     // nameplate for the targeted villager
     if (this.target && this.target.type === "npc" && this.mode === "play" && !this.ui.open) {
       const p = this.target.npc;

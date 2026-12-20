@@ -486,6 +486,11 @@ function generate({ seed, entries, foot, decoKinds }) {
       props.push({ kind: "street_lamp", x: s.x - 2, y: s.y + 2, s: s.id, e: -1 }); reserve(s.x - 2, s.y + 2, 1, 1, F_RESERVED | F_BLOCK);
       props.push({ kind: "street_lamp", x: s.x + 3, y: s.y + 2, s: s.id, e: -1 }); reserve(s.x + 3, s.y + 2, 1, 1, F_RESERVED | F_BLOCK);
       props.push({ kind: "bench", x: s.x - 3, y: s.y, s: s.id, e: -1, sit: true });
+      // the village's colours: banners either side of the square
+      const fl = "flag_banner_" + (s.cat % 3);
+      for (const [fx2, fy2] of [[s.x - 3, s.y - 3], [s.x + 4, s.y - 1], [s.x - 4, s.y + 3]]) {
+        if (!occupied(fx2, fy2, 1, 1)) { props.push({ kind: fl, x: fx2, y: fy2, s: s.id, e: -1 }); reserve(fx2, fy2, 1, 1, F_RESERVED | F_BLOCK); }
+      }
       // cross streets
       const streetG = biome[s.y * W + s.x] === B.DESERT || biome[s.y * W + s.x] === B.BEACH ? G.SAND : biome[s.y * W + s.x] === B.SNOW ? G.GRAVEL : G.PATH;
       for (let d = pr + 1; d <= R + 1; d++) {

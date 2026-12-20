@@ -327,7 +327,7 @@ export class NPCSystem {
       p.breakT = (p.breakT ?? 6 + Math.random() * 10) - dt;
       if (p.breakT < 0) {
         p.anim = this.animName("idle", "down");
-        if (p.breakT < -2.2) { p.breakT = 6 + Math.random() * 12 * p.dil; if (Math.random() < 0.35) this.speak(p, h, weather); }
+        if (p.breakT < -2.2) { p.breakT = 6 + Math.random() * 12 * p.dil; if (Math.random() < 0.2) this.speak(p, h, weather); }
       } else {
         p.anim = this.actAnim(p.companion ? companionAct(act) : act);
         p.flip = p.face < 0;
@@ -350,7 +350,7 @@ export class NPCSystem {
       p.anim = this.actAnim("talk");
       p.talkT -= dt;
       if (p.talkT <= 0 || !p.partner || p.partner.partner !== p) { p.mode = "idle"; p.partner = null; p.social = Math.min(1, p.social + 0.5); }
-      else if (Math.random() < dt * 0.25) this.speak(p, h, weather);
+      else if (Math.random() < dt * 0.1) this.speak(p, h, weather);
     } else if (p.mode === "sit") {
       p.anim = this.has("sit_down") ? "sit_down" : this.animName("idle", "down");
       p.dir = "down";
