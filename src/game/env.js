@@ -4,18 +4,39 @@ import * as THREE from "three";
 export const DAY_SECONDS = 14 * 60; // one in-game day = 14 real minutes
 
 const C = (h) => new THREE.Color(h);
-// key frames over the day: hour -> sun color/intensity, hemi sky/ground/intensity, grade gain/lift, fog
+// Key frames over the day. Lighting is linear (the renderer encodes to sRGB once), so intensities
+// are physical-ish: at noon the lit ground shows the art at its authored colour and shade sits near
+// 45% of that, lit by a cool sky. Low sun is warm against violet-blue shade; night is a readable
+// moonlit blue, never black.
+//   sun/si: key light colour and strength  sky/gnd/hi: hemisphere fill  gain/lift: display grade
+//   fog: distance fog and haze colour      sat: saturation multiplier
+const K = (h, sun, si, sky, gnd, hi, gain, lift, fog, sat) => ({ h, sun: C(sun), si, sky: C(sky), gnd: C(gnd), hi, gain, lift, fog: C(fog), sat });
+const NIGHT = ["#a8bcf0", 0.52, "#5a70b6", "#232c44", 0.28, [0.9, 0.97, 1.14], [0.016, 0.024, 0.055], "#1e2a4c", 0.84];
 const KEYS = [
-  { h: 0, sun: C("#6f86c8"), si: 0.6, sky: C("#3a4c88"), gnd: C("#1c2438"), hi: 0.8, gain: [0.78, 0.86, 1.12], lift: [0.0, 0.01, 0.04], fog: C("#1a2240"), sat: 0.92 },
-  { h: 4.8, sun: C("#6f86c8"), si: 0.58, sky: C("#3a4c88"), gnd: C("#1c2438"), hi: 0.8, gain: [0.8, 0.86, 1.1], lift: [0.0, 0.01, 0.04], fog: C("#1c2442"), sat: 0.92 },
-  { h: 6.0, sun: C("#ff9a6a"), si: 1.2, sky: C("#f3b8a0"), gnd: C("#5a4a50"), hi: 0.8, gain: [1.06, 0.95, 0.92], lift: [0.02, 0.0, 0.02], fog: C("#e9b6a6"), sat: 1.05 },
-  { h: 8.0, sun: C("#ffe2b8"), si: 2.0, sky: C("#cfe6ff"), gnd: C("#71894f"), hi: 1.05, gain: [1.03, 1.0, 0.98], lift: [0, 0, 0], fog: C("#b9dcec"), sat: 1.08 },
-  { h: 12.5, sun: C("#fff6e8"), si: 2.35, sky: C("#d8ecff"), gnd: C("#6f8a4c"), hi: 1.1, gain: [1.02, 1.01, 1.0], lift: [0, 0, 0], fog: C("#a8d8ea"), sat: 1.1 },
-  { h: 16.5, sun: C("#ffe0a8"), si: 2.1, sky: C("#e4e6ff"), gnd: C("#6f804a"), hi: 1.0, gain: [1.05, 1.0, 0.95], lift: [0.01, 0, 0], fog: C("#c4d8e4"), sat: 1.1 },
-  { h: 18.6, sun: C("#ff8a4a"), si: 1.55, sky: C("#ffb88a"), gnd: C("#5a4440"), hi: 0.85, gain: [1.12, 0.95, 0.86], lift: [0.03, 0.0, 0.02], fog: C("#f0a888"), sat: 1.12 },
-  { h: 19.8, sun: C("#b46aa8"), si: 0.7, sky: C("#7a5a9a"), gnd: C("#2a2236"), hi: 0.7, gain: [0.95, 0.86, 1.02], lift: [0.02, 0.0, 0.04], fog: C("#5a4a7a"), sat: 1.0 },
-  { h: 21.0, sun: C("#6f86c8"), si: 0.62, sky: C("#3c4e8a"), gnd: C("#1c2438"), hi: 0.82, gain: [0.8, 0.86, 1.1], lift: [0.0, 0.01, 0.04], fog: C("#1c2442"), sat: 0.94 },
-  { h: 24, sun: C("#6f86c8"), si: 0.6, sky: C("#3a4c88"), gnd: C("#1c2438"), hi: 0.8, gain: [0.78, 0.86, 1.12], lift: [0.0, 0.01, 0.04], fog: C("#1a2240"), sat: 0.92 },
+  K(0, ...NIGHT),
+  K(4.4, ...NIGHT),
+  // blue hour before dawn
+  K(5.3, "#a898cc", 0.36, "#6e74ae", "#2c2c44", 0.34, [0.95, 0.96, 1.1], [0.025, 0.025, 0.06], "#4c4c7c", 0.88),
+  // dawn: first pink light
+  K(6.1, "#ffa07c", 1.05, "#a6a6d2", "#4a4048", 0.42, [1.04, 0.98, 1.0], [0.03, 0.018, 0.04], "#d8a8a8", 0.98),
+  // sunrise: warm key, cool shade
+  K(7.0, "#ffc792", 1.3, "#b6c6ec", "#5a5848", 0.52, [1.03, 0.995, 0.98], [0.015, 0.008, 0.02], "#e4ccc0", 1.04),
+  // morning
+  K(9.0, "#ffefd8", 1.08, "#c8dfff", "#5f6a48", 0.62, [1.01, 1.0, 0.995], [0.004, 0.004, 0.008], "#b8d6ea", 1.05),
+  // noon: neutral and clean, softest shadows
+  K(12.5, "#fff8ee", 1.06, "#d2e6ff", "#636e4a", 0.66, [1.0, 1.0, 1.0], [0.0, 0.0, 0.004], "#a8d2e8", 1.03),
+  // afternoon
+  K(15.5, "#ffeed2", 1.04, "#d0e0fa", "#646a48", 0.6, [1.015, 1.0, 0.985], [0.004, 0.002, 0.004], "#bad4e2", 1.05),
+  // golden hour
+  K(17.4, "#ffc47e", 1.28, "#b4c0e6", "#5e5644", 0.5, [1.05, 1.0, 0.94], [0.015, 0.006, 0.01], "#e6c8a2", 1.09),
+  // sunset: amber light, violet shade
+  K(18.5, "#ffa46a", 1.22, "#9ea2d2", "#4a3c44", 0.46, [1.04, 0.985, 0.97], [0.026, 0.012, 0.035], "#d8a08c", 1.02),
+  // dusk: rose afterglow
+  K(19.3, "#e0909a", 0.78, "#7e80bc", "#2e2a3e", 0.46, [1.0, 0.95, 1.04], [0.03, 0.02, 0.055], "#6c5c8c", 0.95),
+  // blue hour after sunset
+  K(20.2, "#a4acde", 0.42, "#5e6aac", "#262a40", 0.34, [0.93, 0.97, 1.12], [0.022, 0.028, 0.065], "#30406a", 0.88),
+  K(21.4, ...NIGHT),
+  K(24, ...NIGHT),
 ];
 
 export class Clock {
@@ -40,7 +61,8 @@ export class Clock {
   }
 }
 
-const tmpC = new THREE.Color();
+const sunV = new THREE.Vector3(), moonV = new THREE.Vector3();
+const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 export function lighting(hour, out) {
   let a = KEYS[0], b = KEYS[1];
   for (let i = 0; i < KEYS.length - 1; i++) if (hour >= KEYS[i].h && hour <= KEYS[i + 1].h) { a = KEYS[i]; b = KEYS[i + 1]; break; }
@@ -54,14 +76,14 @@ export function lighting(hour, out) {
   out.fog.copy(a.fog).lerp(b.fog, s);
   out.sat = a.sat + (b.sat - a.sat) * s;
   for (let k = 0; k < 3; k++) { out.gain[k] = a.gain[k] + (b.gain[k] - a.gain[k]) * s; out.lift[k] = a.lift[k] + (b.lift[k] - a.lift[k]) * s; }
-  // sun path: rises in the east, sets in the west, always a little north so shadows fall toward the viewer
+  // sun path: rises in the east, sets in the west, always a little north so shadows fall toward
+  // the viewer. The moon hangs high in the north-west. Blend between them smoothly in the dark
+  // hours so shadows never jump.
   const day = Math.min(1, Math.max(0, (hour - 5.5) / 14));
-  if (hour > 5.2 && hour < 20.2) {
-    out.dir.set(0.95 - day * 1.9, 0.35 + Math.sin(day * Math.PI) * 1.1, -0.55).normalize();
-  } else {
-    // moonlight from high north-west
-    out.dir.set(-0.4, 1.2, -0.6).normalize();
-  }
+  sunV.set(0.95 - day * 1.9, 0.35 + Math.sin(day * Math.PI) * 1.1, -0.55).normalize();
+  moonV.set(-0.45, 1.2, -0.62).normalize();
+  const m = hour < 12 ? 1 - sstep(4.6, 5.8, hour) : sstep(19.6, 20.8, hour);
+  out.dir.copy(sunV).lerp(moonV, m).normalize();
   return out;
 }
 export const makeLightState = () => ({ sun: new THREE.Color(), si: 1, sky: new THREE.Color(), gnd: new THREE.Color(), hi: 1, fog: new THREE.Color(), sat: 1, gain: [1, 1, 1], lift: [0, 0, 0], dir: new THREE.Vector3() });

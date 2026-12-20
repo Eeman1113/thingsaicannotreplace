@@ -16,8 +16,9 @@ export const U = {
 const CLOUD_FRAG = /* glsl */ `
   #ifdef USE_CLOUDS
     float cl = texture2D(uCloud, vWorldXZ * 0.006 + uWind * uTime).r;
-    cl = smoothstep(0.42, 0.75, cl);
-    diffuseColor.rgb *= 1.0 - cl * uCloudAmt * (1.0 - uNight);
+    cl = smoothstep(0.4, 0.78, cl);
+    // cloud shade is lit by blue sky, so it takes out more warm light than cool
+    diffuseColor.rgb *= 1.0 - cl * uCloudAmt * (1.0 - uNight) * vec3(1.08, 1.0, 0.8);
   #endif
 `;
 
@@ -67,7 +68,8 @@ export function makeGroundMaterial(tilesTex) {
         diffuseColor.rgb *= 1.0 - uWet * 0.18;
         ${CLOUD_FRAG}`)
       .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
-        totalEmissiveRadiance += vEmit * smoothstep(0.35, 0.8, uNight) * ovC.a * ovC.rgb * vec3(1.5, 1.2, 0.75);`);
+        // lit windows: warm, slightly over 1 so the bloom picks them up after dark
+        totalEmissiveRadiance += vEmit * smoothstep(0.3, 0.75, uNight) * ovC.a * ovC.rgb * vec3(1.35, 1.0, 0.55);`);
   };
   m.customProgramCacheKey = () => "ground";
   return m;
