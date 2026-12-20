@@ -1,0 +1,17 @@
+{
+  "name": "thingsaicannotreplace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node tools/build_data.js && vite build && node tools/clean_dist.js && node tools/check_dash.js dist",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "three": "^0.171.0"
+  }
+}

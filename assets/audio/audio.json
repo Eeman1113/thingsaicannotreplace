@@ -1,0 +1,417 @@
+{
+  "_note": "Paths are relative to assets/audio/. Prefer .ogg; fall back to .m4a where Ogg Vorbis is unsupported (older Safari/iOS). 'volume' is a suggested 0-1 gain. Loops (amb_*, mus_*) are cut for seamless looping; use Web Audio buffer looping (or loop=true) for gapless playback.",
+  "groups": {
+    "step_grass": [
+      "sfx_step_grass_1",
+      "sfx_step_grass_2",
+      "sfx_step_grass_3"
+    ],
+    "step_wood": [
+      "sfx_step_wood_1",
+      "sfx_step_wood_2"
+    ],
+    "step_stone": [
+      "sfx_step_stone_1",
+      "sfx_step_stone_2"
+    ],
+    "anvil": [
+      "sfx_anvil_1",
+      "sfx_anvil_2"
+    ],
+    "chop": [
+      "sfx_chop_1",
+      "sfx_chop_2"
+    ],
+    "discovery": [
+      "sfx_discovery",
+      "sfx_discovery_alt"
+    ],
+    "music_village": [
+      "mus_village_1",
+      "mus_village_2",
+      "mus_village_3"
+    ]
+  },
+  "sounds": {
+    "amb_birds": {
+      "files": {
+        "ogg": "amb_birds.ogg",
+        "m4a": "amb_birds.m4a"
+      },
+      "volume": 0.5,
+      "loop": true,
+      "duration": 27.0,
+      "category": "ambience"
+    },
+    "amb_crickets": {
+      "files": {
+        "ogg": "amb_crickets.ogg",
+        "m4a": "amb_crickets.m4a"
+      },
+      "volume": 0.45,
+      "loop": true,
+      "duration": 9.5,
+      "category": "ambience"
+    },
+    "amb_fire": {
+      "files": {
+        "ogg": "amb_fire.ogg",
+        "m4a": "amb_fire.m4a"
+      },
+      "volume": 0.5,
+      "loop": true,
+      "duration": 18.0,
+      "category": "ambience"
+    },
+    "amb_market": {
+      "files": {
+        "ogg": "amb_market.ogg",
+        "m4a": "amb_market.m4a"
+      },
+      "volume": 0.4,
+      "loop": true,
+      "duration": 28.0,
+      "category": "ambience"
+    },
+    "amb_ocean": {
+      "files": {
+        "ogg": "amb_ocean.ogg",
+        "m4a": "amb_ocean.m4a"
+      },
+      "volume": 0.55,
+      "loop": true,
+      "duration": 26.0,
+      "category": "ambience"
+    },
+    "amb_rain": {
+      "files": {
+        "ogg": "amb_rain.ogg",
+        "m4a": "amb_rain.m4a"
+      },
+      "volume": 0.55,
+      "loop": true,
+      "duration": 24.0,
+      "category": "ambience"
+    },
+    "amb_river": {
+      "files": {
+        "ogg": "amb_river.ogg",
+        "m4a": "amb_river.m4a"
+      },
+      "volume": 0.5,
+      "loop": true,
+      "duration": 28.0,
+      "category": "ambience"
+    },
+    "amb_wind": {
+      "files": {
+        "ogg": "amb_wind.ogg",
+        "m4a": "amb_wind.m4a"
+      },
+      "volume": 0.35,
+      "loop": true,
+      "duration": 28.0,
+      "category": "ambience"
+    },
+    "mus_title": {
+      "files": {
+        "ogg": "mus_title.ogg",
+        "m4a": "mus_title.m4a"
+      },
+      "volume": 0.5,
+      "loop": true,
+      "duration": 60.63,
+      "category": "music"
+    },
+    "mus_village_1": {
+      "files": {
+        "ogg": "mus_village_1.ogg",
+        "m4a": "mus_village_1.m4a"
+      },
+      "volume": 0.5,
+      "loop": true,
+      "duration": 64.86,
+      "category": "music"
+    },
+    "mus_village_2": {
+      "files": {
+        "ogg": "mus_village_2.ogg",
+        "m4a": "mus_village_2.m4a"
+      },
+      "volume": 0.5,
+      "loop": true,
+      "duration": 64.0,
+      "category": "music"
+    },
+    "mus_village_3": {
+      "files": {
+        "ogg": "mus_village_3.ogg",
+        "m4a": "mus_village_3.m4a"
+      },
+      "volume": 0.5,
+      "loop": true,
+      "duration": 128.0,
+      "category": "music"
+    },
+    "sfx_anvil_1": {
+      "files": {
+        "ogg": "sfx_anvil_1.ogg",
+        "m4a": "sfx_anvil_1.m4a"
+      },
+      "volume": 0.5,
+      "loop": false,
+      "duration": 2.39,
+      "category": "sfx"
+    },
+    "sfx_anvil_2": {
+      "files": {
+        "ogg": "sfx_anvil_2.ogg",
+        "m4a": "sfx_anvil_2.m4a"
+      },
+      "volume": 0.5,
+      "loop": false,
+      "duration": 0.49,
+      "category": "sfx"
+    },
+    "sfx_chop_1": {
+      "files": {
+        "ogg": "sfx_chop_1.ogg",
+        "m4a": "sfx_chop_1.m4a"
+      },
+      "volume": 0.55,
+      "loop": false,
+      "duration": 0.24,
+      "category": "sfx"
+    },
+    "sfx_chop_2": {
+      "files": {
+        "ogg": "sfx_chop_2.ogg",
+        "m4a": "sfx_chop_2.m4a"
+      },
+      "volume": 0.55,
+      "loop": false,
+      "duration": 0.31,
+      "category": "sfx"
+    },
+    "sfx_coins": {
+      "files": {
+        "ogg": "sfx_coins.ogg",
+        "m4a": "sfx_coins.m4a"
+      },
+      "volume": 0.6,
+      "loop": false,
+      "duration": 0.72,
+      "category": "sfx"
+    },
+    "sfx_discovery": {
+      "files": {
+        "ogg": "sfx_discovery.ogg",
+        "m4a": "sfx_discovery.m4a"
+      },
+      "volume": 0.7,
+      "loop": false,
+      "duration": 1.55,
+      "category": "sfx"
+    },
+    "sfx_discovery_alt": {
+      "files": {
+        "ogg": "sfx_discovery_alt.ogg",
+        "m4a": "sfx_discovery_alt.m4a"
+      },
+      "volume": 0.7,
+      "loop": false,
+      "duration": 1.32,
+      "category": "sfx"
+    },
+    "sfx_door_close": {
+      "files": {
+        "ogg": "sfx_door_close.ogg",
+        "m4a": "sfx_door_close.m4a"
+      },
+      "volume": 0.6,
+      "loop": false,
+      "duration": 0.65,
+      "category": "sfx"
+    },
+    "sfx_door_open": {
+      "files": {
+        "ogg": "sfx_door_open.ogg",
+        "m4a": "sfx_door_open.m4a"
+      },
+      "volume": 0.6,
+      "loop": false,
+      "duration": 0.92,
+      "category": "sfx"
+    },
+    "sfx_interact_pop": {
+      "files": {
+        "ogg": "sfx_interact_pop.ogg",
+        "m4a": "sfx_interact_pop.m4a"
+      },
+      "volume": 0.5,
+      "loop": false,
+      "duration": 0.1,
+      "category": "sfx"
+    },
+    "sfx_page_close": {
+      "files": {
+        "ogg": "sfx_page_close.ogg",
+        "m4a": "sfx_page_close.m4a"
+      },
+      "volume": 0.6,
+      "loop": false,
+      "duration": 0.22,
+      "category": "sfx"
+    },
+    "sfx_page_flip": {
+      "files": {
+        "ogg": "sfx_page_flip.ogg",
+        "m4a": "sfx_page_flip.m4a"
+      },
+      "volume": 0.6,
+      "loop": false,
+      "duration": 0.65,
+      "category": "sfx"
+    },
+    "sfx_page_open": {
+      "files": {
+        "ogg": "sfx_page_open.ogg",
+        "m4a": "sfx_page_open.m4a"
+      },
+      "volume": 0.6,
+      "loop": false,
+      "duration": 0.11,
+      "category": "sfx"
+    },
+    "sfx_saw": {
+      "files": {
+        "ogg": "sfx_saw.ogg",
+        "m4a": "sfx_saw.m4a"
+      },
+      "volume": 0.45,
+      "loop": false,
+      "duration": 3.5,
+      "category": "sfx"
+    },
+    "sfx_splash": {
+      "files": {
+        "ogg": "sfx_splash.ogg",
+        "m4a": "sfx_splash.m4a"
+      },
+      "volume": 0.6,
+      "loop": false,
+      "duration": 0.58,
+      "category": "sfx"
+    },
+    "sfx_step_grass_1": {
+      "files": {
+        "ogg": "sfx_step_grass_1.ogg",
+        "m4a": "sfx_step_grass_1.m4a"
+      },
+      "volume": 0.35,
+      "loop": false,
+      "duration": 0.17,
+      "category": "sfx"
+    },
+    "sfx_step_grass_2": {
+      "files": {
+        "ogg": "sfx_step_grass_2.ogg",
+        "m4a": "sfx_step_grass_2.m4a"
+      },
+      "volume": 0.35,
+      "loop": false,
+      "duration": 0.67,
+      "category": "sfx"
+    },
+    "sfx_step_grass_3": {
+      "files": {
+        "ogg": "sfx_step_grass_3.ogg",
+        "m4a": "sfx_step_grass_3.m4a"
+      },
+      "volume": 0.35,
+      "loop": false,
+      "duration": 0.17,
+      "category": "sfx"
+    },
+    "sfx_step_stone_1": {
+      "files": {
+        "ogg": "sfx_step_stone_1.ogg",
+        "m4a": "sfx_step_stone_1.m4a"
+      },
+      "volume": 0.35,
+      "loop": false,
+      "duration": 0.1,
+      "category": "sfx"
+    },
+    "sfx_step_stone_2": {
+      "files": {
+        "ogg": "sfx_step_stone_2.ogg",
+        "m4a": "sfx_step_stone_2.m4a"
+      },
+      "volume": 0.35,
+      "loop": false,
+      "duration": 0.1,
+      "category": "sfx"
+    },
+    "sfx_step_wood_1": {
+      "files": {
+        "ogg": "sfx_step_wood_1.ogg",
+        "m4a": "sfx_step_wood_1.m4a"
+      },
+      "volume": 0.35,
+      "loop": false,
+      "duration": 0.27,
+      "category": "sfx"
+    },
+    "sfx_step_wood_2": {
+      "files": {
+        "ogg": "sfx_step_wood_2.ogg",
+        "m4a": "sfx_step_wood_2.m4a"
+      },
+      "volume": 0.35,
+      "loop": false,
+      "duration": 0.25,
+      "category": "sfx"
+    },
+    "sfx_ui_back": {
+      "files": {
+        "ogg": "sfx_ui_back.ogg",
+        "m4a": "sfx_ui_back.m4a"
+      },
+      "volume": 0.5,
+      "loop": false,
+      "duration": 0.06,
+      "category": "sfx"
+    },
+    "sfx_ui_blip": {
+      "files": {
+        "ogg": "sfx_ui_blip.ogg",
+        "m4a": "sfx_ui_blip.m4a"
+      },
+      "volume": 0.5,
+      "loop": false,
+      "duration": 0.02,
+      "category": "sfx"
+    },
+    "sfx_ui_confirm": {
+      "files": {
+        "ogg": "sfx_ui_confirm.ogg",
+        "m4a": "sfx_ui_confirm.m4a"
+      },
+      "volume": 0.5,
+      "loop": false,
+      "duration": 0.29,
+      "category": "sfx"
+    },
+    "sfx_ui_select": {
+      "files": {
+        "ogg": "sfx_ui_select.ogg",
+        "m4a": "sfx_ui_select.m4a"
+      },
+      "volume": 0.5,
+      "loop": false,
+      "duration": 0.04,
+      "category": "sfx"
+    }
+  }
+}
