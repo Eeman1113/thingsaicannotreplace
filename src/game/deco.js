@@ -49,7 +49,13 @@ export const DECO = [
   { sprite: "shell", biomes: [B.BEACH], cover: 0.012 },
   { sprite: "driftwood", biomes: [B.BEACH], cover: 0.004 },
   { sprite: "ice", biomes: [B.TUNDRA], cover: 0.006 },
+  // --- fresh-water edges and still water ---
+  { sprite: "reeds", biomes: [B.PLAINS, B.MEADOW, B.FOREST, B.JUNGLE, B.SWAMP, B.SAVANNA], cover: 0.2, shore: 1 },
+  { sprite: "lilypad", biomes: [B.LAKE, B.RIVER], cover: 0.16, water: 1 },
+  { sprite: "lotus", biomes: [B.LAKE], cover: 0.035, water: 1 },
+  // --- meadow drifts: patches of wildflowers in the open grass ---
+  { sprite: "flowers", biomes: [B.PLAINS, B.SAVANNA], cover: 0.035, cluster: 1 },
 ];
 
 // worker needs only plain data
-export const decoForWorker = () => DECO.map((d) => ({ biomes: d.biomes, density: d.density || 0, cover: d.cover || 0, cluster: !!d.cluster, tree: !!d.tree, block: !!d.block }));
+export const decoForWorker = () => DECO.map((d) => ({ biomes: d.biomes, density: d.density || 0, cover: d.cover || 0, cluster: !!d.cluster, tree: !!d.tree, block: !!d.block, water: !!d.water, shore: !!d.shore }));

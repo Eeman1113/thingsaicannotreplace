@@ -46,10 +46,12 @@ export class BuildingBuilder {
     // quad with tile texture; p = TL, TR, BR, BL; repeat = [ru, rv] tile repeats across the quad
     const quad = (p, n, t, t2, opts = {}) => {
       const [u0, v0] = uvOf(t);
-      const us = [u0 + eps, u0 + cu - eps, u0 + cu - eps, u0 + eps];
+      const ua = opts.u ? u0 + cu * opts.u[0] : u0, ub = opts.u ? u0 + cu * opts.u[1] : u0 + cu;
+      const us = [ua + eps, ub - eps, ub - eps, ua + eps];
       const vtop = opts.vcrop0 ? v0 + cv * opts.vcrop0 : v0;
-      const vs = [vtop + eps, vtop + eps, v0 + cv - eps, v0 + cv - eps];
-      if (opts.tri) { us[0] = us[1] = u0 + cu / 2; }
+      const vbot = opts.vcrop1 ? v0 + cv * opts.vcrop1 : v0 + cv;
+      const vs = [vtop + eps, vtop + eps, vbot - eps, vbot - eps];
+      if (opts.tri) { us[0] = us[1] = (ua + ub) / 2; }
       let o = [0, 0];
       if (t2) o = uvOf(t2);
       const ous = [o[0] + eps, o[0] + cu - eps, o[0] + cu - eps, o[0] + eps], ovs = [o[1] + eps, o[1] + eps, o[1] + cv - eps, o[1] + cv - eps];
@@ -118,17 +120,18 @@ export class BuildingBuilder {
         quad([x + 1, yt, z0, x, yt, z0, x, yb, z0, x + 1, yb, z0], [0, 0, -1], pickV(wallG, x, r, b.id + 3), null);
       }
       // ---- gabled roof, ridge running east-west ----
-      const ov = 0.35, rise = Math.max(1.2, b.d * 0.42);
+      // short eaves at the front so the wall, door and windows read; a little more at the gables
+      const ovS = 0.16, ovN = 0.3, ovX = 0.22, drop = 0.06, rise = Math.max(1.1, b.d * 0.38);
       const zm = (z0 + z1) / 2, ridgeY = top + rise;
-      const slopeLen = Math.hypot(zm - (z0 - ov), rise + 0.2);
+      const slopeLen = Math.hypot(zm - (z0 - ovN), rise + drop);
       const rows = Math.max(1, Math.round(slopeLen));
-      const xa = x0 - ov, xb = x1 + ov;
+      const xa = x0 - ovX, xb = x1 + ovX;
       const cols = Math.max(1, Math.round(xb - xa));
       const colW = (xb - xa) / cols;
       for (const side of [1, -1]) {
         // side 1 = south slope (faces camera), -1 = north slope
-        const zEave = side === 1 ? z1 + ov : z0 - ov;
-        const yEave = top - 0.2;
+        const zEave = side === 1 ? z1 + ovS : z0 - ovN;
+        const yEave = top - drop;
         const n = new THREE.Vector3(0, zm - zEave === 0 ? 1 : Math.abs(zEave - zm), (ridgeY - yEave) * side).normalize();
         for (let r = 0; r < rows; r++) {
           // r = 0 at ridge
@@ -150,15 +153,19 @@ export class BuildingBuilder {
       const gt = pickV(wallG, b.id, 9, 1);
       quad([x1, ridgeY, zm, x1, ridgeY, zm, x1, top, z0, x1, top, z1], [1, 0, 0], gt, null, { tri: true });
       quad([x0, ridgeY, zm, x0, ridgeY, zm, x0, top, z1, x0, top, z0], [-1, 0, 0], gt, null, { tri: true });
-      // chimney
+      // chimney: a half-tile brick stack through the back slope, cropped to the opaque part of its decal
       if (chimney && hv(b.id, 1, 2) < 0.5) {
-        const cxp = x0 + 0.6 + hv(b.id, 2, 2) * (b.w - 1.6), czp = zm + 0.2;
-        const ct = chimney[0];
-        const y0c = ridgeY - 0.6, y1c = ridgeY + 0.6;
-        quad([cxp, y1c, czp + 0.5, cxp + 0.5, y1c, czp + 0.5, cxp + 0.5, y0c, czp + 0.5, cxp, y0c, czp + 0.5], [0, 0, 1], ct, null);
-        quad([cxp + 0.5, y1c, czp + 0.5, cxp + 0.5, y1c, czp, cxp + 0.5, y0c, czp, cxp + 0.5, y0c, czp + 0.5], [1, 0, 0], ct, null);
-        quad([cxp, y1c, czp, cxp + 0.5, y1c, czp, cxp + 0.5, y1c, czp + 0.5, cxp, y1c, czp + 0.5], [0, 1, 0], ct, null);
-        b.chimney = { x: cxp + 0.25, y: y1c + 0.1, z: czp + 0.25 };
+        const cw = 0.5, cxp = x0 + 0.5 + hv(b.id, 2, 2) * Math.max(0.1, b.w - 1.5), czp = zm - 0.55;
+        const ct = chimney[0], cap = this.find("chimney_top");
+        const ySlope = ridgeY - (rise + drop) * (0.55 + cw) / (zm - (z0 - ovN)); // where the back slope meets the stack
+        const y0c = Math.min(ySlope, ridgeY - 0.3), y1c = ridgeY + 0.5;
+        const U = { u: [4 / 16, 12 / 16] };
+        quad([cxp, y1c, czp + cw, cxp + cw, y1c, czp + cw, cxp + cw, y0c, czp + cw, cxp, y0c, czp + cw], [0, 0, 1], ct, null, U);
+        quad([cxp + cw, y1c, czp + cw, cxp + cw, y1c, czp, cxp + cw, y0c, czp, cxp + cw, y0c, czp + cw], [1, 0, 0], ct, null, U);
+        quad([cxp, y1c, czp, cxp, y1c, czp + cw, cxp, y0c, czp + cw, cxp, y0c, czp], [-1, 0, 0], ct, null, U);
+        // the cap: top rows of the chimney-pot decal laid flat
+        quad([cxp, y1c, czp, cxp + cw, y1c, czp, cxp + cw, y1c, czp + cw, cxp, y1c, czp + cw], [0, 1, 0], cap ? cap[0] : ct, null, { u: [4 / 16, 12 / 16], vcrop0: 6 / 16, vcrop1: 14 / 16 });
+        b.chimney = { x: cxp + cw / 2, y: y1c + 0.1, z: czp + cw / 2 };
       }
     }
     if (!vtx) return null;

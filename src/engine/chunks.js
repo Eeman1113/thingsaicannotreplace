@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { CHUNK } from "../defs.js";
 import { SpriteBatch } from "./sprites.js";
+import { surfaceOf } from "./terrain.js";
 
 const hash = (x, y, s) => {
   let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) + Math.imul(s | 0, 2246822519);
@@ -73,7 +74,9 @@ export class ChunkManager {
     // static sprites: decorations + props
     const decoCount = [];
     const x0 = cx * CHUNK, y0 = cy * CHUNK;
-    const cap = 600;
+    const props = W.chunkProps.get(this.key(cx, cy)) || [];
+    let cap = props.length + 8;
+    for (let y = y0; y < y0 + CHUNK; y++) for (let x = x0; x < x0 + CHUNK; x++) if (W.inside(x, y) && W.deco[y * W.W + x]) cap++;
     const batch = new SpriteBatch(this.spriteMat, this.spriteDepth, cap, { dynamic: false });
     for (let y = y0; y < y0 + CHUNK; y++) for (let x = x0; x < x0 + CHUNK; x++) {
       if (!W.inside(x, y)) continue;
@@ -89,21 +92,22 @@ export class ChunkManager {
       const sc = kind.tree ? 0.9 + hash(x, y, 4) * 0.2 : 1;
       const tint = kind.tree ? 0.92 + hash(x, y, 6) * 0.1 : 1;
       // wind: px of sway at the top. grass and reeds move most, tree crowns a little, rocks not at all
-      const sway = kind.tree ? 0.05 : (kind.cover && !/rock|shell|drift|ice|mushroom/.test(kind.sprite)) ? 0.09 : /bush|hedge/.test(kind.sprite) ? 0.03 : 0;
-      batch.add(info, x + 0.5 + jx, W.surface(x, y), y + 0.62 + jz, flip, hash(x, y, 8) * 10, tint, tint, tint, 1, sc, -1, 0, sway);
-      if (info.light && kind.sprite === "crystal") chunk.lights.push(this.lightFrom(info, x + 0.5, W.surface(x, y), y + 0.6, false, sc));
+      const sway = kind.tree ? 0.05 : (kind.cover && !/rock|shell|drift|ice|mushroom|lily|lotus/.test(kind.sprite)) ? 0.09 : /bush|hedge/.test(kind.sprite) ? 0.03 : 0;
+      batch.add(info, x + 0.5 + jx, surfaceOf(W, x, y), y + 0.62 + jz, flip, hash(x, y, 8) * 10, tint, tint, tint, 1, sc, -1, 0, sway);
+      if (info.light && kind.sprite === "crystal") chunk.lights.push(this.lightFrom(info, x + 0.5, surfaceOf(W, x, y), y + 0.6, false, sc));
     }
-    const props = W.chunkProps.get(this.key(cx, cy)) || [];
     for (const p of props) {
       const info = this.propSprite(p);
       if (!info) continue;
       const fw = info.foot ? info.foot[0] : 1;
-      const ax = fw % 2 === 1 ? p.x + 0.5 : p.x + (fw > 1 ? 0 : 0.5);
+      // dx/dz let rails and fences sit on a tile edge instead of its middle
+      const ax = (fw % 2 === 1 ? p.x + 0.5 : p.x + (fw > 1 ? 0 : 0.5)) + (p.dx || 0);
       const flip = !!p.flip;
-      const gy = W.surface(p.x, p.y);
-      batch.add(info, ax, gy, p.y + 0.85, flip, hash(p.x, p.y, 1) * 10);
+      const gy = surfaceOf(W, p.x, p.y);
+      const pz = p.y + (p.dz !== undefined ? p.dz : 0.85);
+      batch.add(info, ax, gy, pz, flip, hash(p.x, p.y, 1) * 10);
       p._info = info;
-      if (info.light) chunk.lights.push(this.lightFrom(info, ax, gy, p.y + 0.85, flip, 1));
+      if (info.light) chunk.lights.push(this.lightFrom(info, ax, gy, pz, flip, 1));
       if (info.fx) chunk.emitters.push({ fx: info.fx, x: ax + ((info.light ? info.light.x : info.w / 2) - info.ax) / 16 * (flip ? -1 : 1), y: gy + (info.ay - (info.light ? info.light.y : info.h * 0.3)) / 16 * 1.1, z: p.y + 0.8, acc: 0, p });
     }
     batch.commit();
@@ -124,7 +128,7 @@ export class ChunkManager {
     const lx = x + ((L.x - info.ax) / 16) * (flip ? -1 : 1) * sc;
     const ly = y + ((info.ay - L.y) / 16) * sc * 1.05;
     const c = new THREE.Color(L.color || "#ffb060");
-    return { x: lx, y: ly + 0.1, z: z - 0.1, color: c, r: L.r || 4, flicker: /fire|forge|kiln|oven|camp|furnace|bonfire|cauldron/.test(info.name) };
+    return { x: lx, y: ly + 0.1, z: z - 0.1, gy: y, color: c, r: L.r || 4, flicker: /fire|forge|kiln|oven|camp|furnace|bonfire|cauldron/.test(info.name) };
   }
 
   collectLights() {
