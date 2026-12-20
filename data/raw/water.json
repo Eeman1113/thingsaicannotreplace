@@ -45,24 +45,11 @@
     "cat": "water",
     "desc": "Braids new fishing nets by hand from twine, using a mesh gauge and netting needle to tie each sheet bend knot.",
     "why": "Even meshes, tight knots, the right shape for each fish: hands set the pattern for the catch.",
-    "line": "The gauge keeps every mesh the same. A thousand knots and not one slips.",
+    "line": "The gauge keeps every mesh the same. A thousand knots and not one may slip.",
     "act": "weave",
     "station": "net_rack",
     "biome": "coast",
     "origin": "Worldwide"
-  },
-  {
-    "id": "coracle-making",
-    "name": "Coracle Making",
-    "who": "Coracle Maker",
-    "cat": "water",
-    "desc": "Weaves a round boat from split ash or willow laths, then stretches calico or hide over it and tars it waterproof.",
-    "why": "Each river's coracle differs in shape. The maker shapes it by eye to their own weight and water.",
-    "line": "A Teifi coracle is different from a Towy one. I build mine to fit me, like a coat.",
-    "act": "weave",
-    "station": "workbench",
-    "biome": "river",
-    "origin": "Wales & Shropshire"
   },
   {
     "id": "coracle-fishing",
@@ -91,25 +78,12 @@
     "origin": "Aran Islands, Ireland"
   },
   {
-    "id": "currach-building",
-    "name": "Currach Building",
-    "who": "Currach Builder",
-    "cat": "water",
-    "desc": "Builds a frame of steamed laths, stretches canvas over it and tars it to make a light seagoing currach.",
-    "why": "Each island and bay had its own currach pattern, kept in builders' memory rather than drawings.",
-    "line": "No plans. My father built them by eye, and so do I.",
-    "act": "sew",
-    "station": "workbench",
-    "biome": "coast",
-    "origin": "West of Ireland"
-  },
-  {
     "id": "gulf-pearl-diving",
     "name": "Pearl Diving",
     "who": "Ghawwas",
     "cat": "water",
     "desc": "Dives on a weighted rope with a nose clip to gather pearl oysters from the seabed, hauled up by a puller on deck.",
-    "why": "Breath, nerve and the trust between diver and puller made pearling. Its songs and lore are UNESCO-listed.",
+    "why": "A ghawwas dives on one breath while the puller on deck reads every tug of the rope; the trust between them is the whole safety system.",
     "line": "One breath, a basket of shells. My puller feels the rope and brings me home.",
     "act": "fish",
     "station": "boat",
@@ -117,25 +91,12 @@
     "origin": "Bahrain & the Gulf"
   },
   {
-    "id": "haenyeo-diving",
-    "name": "Haenyeo Diving",
-    "who": "Haenyeo",
-    "cat": "water",
-    "desc": "Free dives without tanks to gather abalone, sea urchins and seaweed, sharing the catch and rules among village women.",
-    "why": "Haenyeo culture is UNESCO-listed: breath, community rules and sea knowledge passed from grandmother to girl.",
-    "line": "When I come up I whistle, the sumbisori. It means I'm alive and I've got abalone.",
-    "act": "fish",
-    "station": "dock",
-    "biome": "coast",
-    "origin": "Jeju, Korea"
-  },
-  {
     "id": "ama-diving",
     "name": "Ama Diving",
     "who": "Ama Diver",
     "cat": "water",
     "desc": "Free dives in white cotton to gather abalone and turban shells, warming at a hut fire between dives.",
-    "why": "Ama knowledge of the seabed and of their own bodies is handed down in fishing villages for millennia.",
+    "why": "Ama know the seabed rock by rock and their own breath second by second; the knowledge passes between women in fishing villages.",
     "line": "Down in white, up with abalone. Then the fire in the amagoya and gossip.",
     "act": "fish",
     "station": "boat",
@@ -299,45 +260,6 @@
     "origin": "Noto Peninsula, Japan"
   },
   {
-    "id": "lighthouse-keeping",
-    "name": "Lighthouse Keeping",
-    "who": "Lighthouse Keeper",
-    "cat": "water",
-    "desc": "Lights and tends the lamp, polishes the lens, winds the clockwork and keeps the weather log through the night.",
-    "why": "The vigilance of a human keeper, alert to a ship in trouble, is about care as much as light.",
-    "line": "Polish the lens every morning, wind the clock every two hours. Ships are depending on me.",
-    "act": "polish",
-    "station": "watchtower",
-    "biome": "coast",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "fog-signal-keeping",
-    "name": "Fog Signal Keeping",
-    "who": "Fog Keeper",
-    "cat": "water",
-    "desc": "Watches for fog banks and starts the foghorn or bell, keeping it sounding in its pattern until the air clears.",
-    "why": "Spotting fog early and judging its thickness is human watchfulness, hour after hour.",
-    "line": "When I can't see the buoy, I sound the horn. Two blasts every minute till it lifts.",
-    "act": "examine",
-    "station": "watchtower",
-    "biome": "coast",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "sailmaking",
-    "name": "Sailmaking",
-    "who": "Sailmaker",
-    "cat": "water",
-    "desc": "Cuts and hand-stitches canvas sails, roping the edges and working grommets with a palm and needle.",
-    "why": "Shaping a sail's curve from flat cloth by eye and hand determines how a boat sails.",
-    "line": "Sailmaker's palm, wax the twine, stitch the bolt rope. Every sail has a shape I feel.",
-    "act": "sew",
-    "station": "sewing_table",
-    "biome": "coast",
-    "origin": "Worldwide"
-  },
-  {
     "id": "sail-barking",
     "name": "Sail Barking",
     "who": "Sail Barker",
@@ -375,19 +297,6 @@
     "station": "boat",
     "biome": "coast",
     "origin": "Polynesia"
-  },
-  {
-    "id": "marshall-stick-charts",
-    "name": "Stick Chart Navigation",
-    "who": "Ri-meto",
-    "cat": "water",
-    "desc": "Reads swell patterns around atolls learned from stick charts of palm ribs and shells, then feels them at sea.",
-    "why": "Charts were memorised, not carried. Feeling a swell bend around an island is a body-based skill.",
-    "line": "The sticks show how the waves bend. Then you leave the chart at home and feel it in your belly.",
-    "act": "examine",
-    "station": "boat",
-    "biome": "coast",
-    "origin": "Marshall Islands"
   },
   {
     "id": "cornish-pilot-gig",
@@ -442,19 +351,6 @@
     "origin": "Severn Estuary"
   },
   {
-    "id": "cormorant-fishing",
-    "name": "Cormorant Fishing",
-    "who": "Usho",
-    "cat": "water",
-    "desc": "Works trained cormorants from a boat at night by firelight, the birds catching sweetfish and bringing them back.",
-    "why": "Each bird knows its master; the partnership takes years to build. Ukai has been practised 1,300 years.",
-    "line": "Twelve birds, twelve leashes, one fire. They know my voice and I know their moods.",
-    "act": "tend_animal",
-    "station": "boat",
-    "biome": "river",
-    "origin": "Gifu, Japan & Guangxi, China"
-  },
-  {
     "id": "sri-lankan-stilt-fishing",
     "name": "Stilt Fishing",
     "who": "Stilt Fisher",
@@ -500,7 +396,7 @@
     "cat": "water",
     "desc": "Opens sluices and swings lock gates to lift boats up and down a canal or river, helping crews through.",
     "why": "Water levels, worried boaters and old gates all need a calm, knowing human beside the lock.",
-    "line": "Paddles up slowly or you'll swamp them. First time through? Don't worry, I've got you.",
+    "line": "Paddles up slowly or you'll swamp them. First time through? Throw me the rope, I've got you.",
     "act": "pull",
     "station": "dock",
     "biome": "river",
@@ -559,19 +455,6 @@
     "origin": "Severn Estuary"
   },
   {
-    "id": "shrimp-horseback-fishing",
-    "name": "Horseback Shrimp Fishing",
-    "who": "Paardenvisser",
-    "cat": "water",
-    "desc": "Rides strong Brabant horses into the surf, dragging a funnel net to catch grey shrimp.",
-    "why": "UNESCO-listed and practised by a few families. Horse, net and tide are worked by feel.",
-    "line": "My horse wades in up to her chest. The net drags behind, singing with shrimp.",
-    "act": "tend_animal",
-    "station": "stable",
-    "biome": "coast",
-    "origin": "Oostduinkerke, Belgium"
-  },
-  {
     "id": "kochi-chinese-nets",
     "name": "Chinese Net Fishing",
     "who": "Cheena Vala Crew",
@@ -590,7 +473,7 @@
     "who": "Charfia Fisher",
     "cat": "water",
     "desc": "Builds fixed traps of palm fronds set in the shallows, using currents to lead fish into capture chambers.",
-    "why": "UNESCO-listed; requires knowledge of seabed and currents passed between island families.",
+    "why": "Each charfia is set along the seabed's own currents; island families know where fish run and rebuild the palm-frond walls every season.",
     "line": "Palm fronds and the current do the work. My family's charfia stands where it always has.",
     "act": "fish",
     "station": "net_rack",
@@ -655,7 +538,7 @@
     "who": "Pot Maker",
     "cat": "water",
     "desc": "Weaves traditional lobster and crab pots from willow withies around a wooden form, with a funnel entrance.",
-    "why": "On the Heritage Crafts Red List; few still weave willow pots by hand.",
+    "why": "The funnel entrance must let a lobster in and baffle it out; the maker shapes the willow throat by hand and eye around a wooden form.",
     "line": "Start at the mouth, weave down. Willow pots fish better; the crabs like natural.",
     "act": "weave",
     "station": "workbench",
@@ -877,7 +760,7 @@
     "cat": "water",
     "desc": "Beats, washes and trims raw sea sponges by hand into smooth shapes for sale.",
     "why": "Grading sponges by touch and trimming them without waste is an island workshop craft.",
-    "line": "Squeeze, rinse, trim. A good sponge feels like a cloud.",
+    "line": "Squeeze, rinse, trim. A good sponge springs back like a sigh.",
     "act": "chop",
     "station": "workbench",
     "biome": "coast",
@@ -962,19 +845,6 @@
     "origin": "Tweed, Scotland"
   },
   {
-    "id": "argungu-hand-fishing",
-    "name": "Argungu Hand Fishing",
-    "who": "Argungu Fisher",
-    "cat": "water",
-    "desc": "Plunges into the river with thousands of others with a gourd and hand net to catch the biggest fish.",
-    "why": "The festival's communal fishing is UNESCO-listed and alive with tradition and friendly rivalry.",
-    "line": "A gourd to float, a net in my hand. The biggest fish wins, and I've seen him.",
-    "act": "fish",
-    "station": "dock",
-    "biome": "river",
-    "origin": "Kebbi, Nigeria"
-  },
-  {
     "id": "pirarucu-management",
     "name": "Pirarucu Fishing",
     "who": "Pirarucu Fisher",
@@ -1046,7 +916,7 @@
     "cat": "water",
     "desc": "Binds bundles of totora reed into boats and floating islands, renewing them constantly as the reeds rot.",
     "why": "The Uros build their whole world from reed; the knowledge is life itself.",
-    "line": "We live on the reeds, we sail on the reeds. Every month we add fresh ones.",
+    "line": "We live on the reeds, we sail on the reeds. Every month the island gets a fresh layer.",
     "act": "weave",
     "station": "dock",
     "biome": "river",
@@ -1064,19 +934,6 @@
     "station": "boat",
     "biome": "river",
     "origin": "Iraqi Marshes"
-  },
-  {
-    "id": "birchbark-canoe",
-    "name": "Birchbark Canoe Building",
-    "who": "Canoe Builder",
-    "cat": "water",
-    "desc": "Sews birchbark over cedar ribs with spruce root and seals the seams with spruce gum and fat.",
-    "why": "Every material gathered from the forest; the method passed by elders, nearly lost and revived.",
-    "line": "Spruce root to sew, pine pitch to seal. The forest gives me the canoe.",
-    "act": "sew",
-    "station": "workbench",
-    "biome": "forest",
-    "origin": "Algonquian & Anishinaabe"
   },
   {
     "id": "greenland-kayak-building",
@@ -1111,7 +968,7 @@
     "cat": "water",
     "desc": "Spins and paddles a round woven bamboo basket boat, sealed with resin, to fish close to shore.",
     "why": "Paddling a round boat in surf takes a twist of the body and lifetime practice.",
-    "line": "Spin, spin, forward. Round boats are tricky, but they never sink.",
+    "line": "Spin, spin, forward. A round boat is tricky in the surf, but she rides over it.",
     "act": "row",
     "station": "boat",
     "biome": "coast",
@@ -1123,7 +980,7 @@
     "who": "Rafter",
     "cat": "water",
     "desc": "Binds felled logs into rafts and steers them downriver with long sweeps to the sawmills.",
-    "why": "UNESCO-listed; reading rapids and building the raft is passed between rafting families.",
+    "why": "Rafters lash the logs by hand and steer with long sweeps, reading every bend, weir and rapid from the river's surface.",
     "line": "Logs lashed tight, and the river is the road. Watch the bend, here she goes.",
     "act": "row",
     "station": "boat",
@@ -1241,7 +1098,7 @@
     "cat": "water",
     "desc": "Sets strings of clay or plastic pots on the seabed where octopus hide, hauling them up later.",
     "why": "Simple, ancient and selective; knowing the ground and seasons is local knowledge.",
-    "line": "They think the pot is a cave. I just lift the cave.",
+    "line": "They think the pot is a cave. I just lift the cave, very slowly.",
     "act": "fish",
     "station": "boat",
     "biome": "coast",
@@ -1274,82 +1131,17 @@
     "origin": "Worldwide"
   },
   {
-    "id": "split-cane-rod-building",
-    "name": "Split Cane Rod Building",
-    "who": "Rod Builder",
-    "cat": "water",
-    "desc": "Splits Tonkin cane, planes six strips into precise tapers and glues them into a hexagonal fly rod.",
-    "why": "Tapers measured to a thousandth by hand; feel and action decided by the builder's experience.",
-    "line": "Six strips planed to a thou. A rod that's alive in your hand.",
-    "act": "plane",
-    "station": "workbench",
-    "biome": "river",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "clinker-boatbuilding",
-    "name": "Clinker Boatbuilding",
-    "who": "Boatbuilder",
-    "cat": "water",
-    "desc": "Builds wooden boats with overlapping planks riveted together over frames, shaped by eye.",
-    "why": "UNESCO-listed Nordic clinker boats are built by tradition and eye more than drawings.",
-    "line": "Every plank overlaps the last, riveted with copper. She'll last if you love her.",
-    "act": "hammer",
-    "station": "sawhorse",
-    "biome": "coast",
-    "origin": "Nordic Countries"
-  },
-  {
-    "id": "dhow-building",
-    "name": "Dhow Building",
-    "who": "Dhow Builder",
-    "cat": "water",
-    "desc": "Builds ocean-going dhows from teak with traditional tools, shaping the hull plank by plank without plans.",
-    "why": "Master builders hold the plans in their heads. The craft is passed by apprenticeship.",
-    "line": "No drawings, just my eye and my father's voice in my head.",
-    "act": "hammer",
-    "station": "sawhorse",
-    "biome": "coast",
-    "origin": "Sur, Oman & Gujarat"
-  },
-  {
-    "id": "pinisi-boatbuilding",
-    "name": "Pinisi Boatbuilding",
-    "who": "Pinisi Builder",
-    "cat": "water",
-    "desc": "Builds pinisi schooners on the beach with rituals at each stage, planking the hull before the frames.",
-    "why": "UNESCO-listed; the Bugis and Konjo builders follow ancestral rituals and techniques.",
-    "line": "Planks first, ribs after. My grandfather blessed the keel just like I do.",
-    "act": "hammer",
-    "station": "sawhorse",
-    "biome": "coast",
-    "origin": "South Sulawesi, Indonesia"
-  },
-  {
     "id": "junk-bulkhead-building",
     "name": "Watertight Junk Building",
     "who": "Junk Builder",
     "cat": "water",
     "desc": "Builds wooden junks with watertight bulkhead compartments caulked with hemp and tung oil.",
-    "why": "UNESCO-listed craft; caulking and joinery are taught master to apprentice.",
+    "why": "Builders fit and caulk each bulkhead with hemp, lime and tung oil by feel; a single weeping seam is found by eye before launch.",
     "line": "Each compartment tight like a drum. If one floods, the junk still floats.",
     "act": "hammer",
     "station": "sawhorse",
     "biome": "coast",
     "origin": "Fujian, China"
-  },
-  {
-    "id": "venetian-squero",
-    "name": "Gondola Building",
-    "who": "Squerariol",
-    "cat": "water",
-    "desc": "Builds gondolas from eight woods in an asymmetrical hull that makes the single oar steer straight.",
-    "why": "Few squeri remain; the asymmetry is shaped by eye and tradition passed through generations.",
-    "line": "She's crooked on purpose, so the gondolier rows straight. Eight woods, one boat.",
-    "act": "plane",
-    "station": "sawhorse",
-    "biome": "river",
-    "origin": "Venice, Italy"
   },
   {
     "id": "gondolier-rowing",
@@ -1376,32 +1168,6 @@
     "station": "workbench",
     "biome": "river",
     "origin": "Venice, Italy"
-  },
-  {
-    "id": "caulking-oakum",
-    "name": "Boat Caulking",
-    "who": "Caulker",
-    "cat": "water",
-    "desc": "Drives oakum and cotton into the seams of a wooden hull with a caulking iron and mallet, then pays it with pitch.",
-    "why": "A caulker listens to the ring of the mallet to know when the seam is tight.",
-    "line": "Listen to the mallet. When it rings, the seam is full. When it thuds, keep going.",
-    "act": "hammer",
-    "station": "sawhorse",
-    "biome": "coast",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "mast-spar-making",
-    "name": "Mast & Spar Making",
-    "who": "Sparmaker",
-    "cat": "water",
-    "desc": "Shapes masts, booms and oars from long timbers, rounding them from square to eight to sixteen sides.",
-    "why": "On the Heritage Crafts list; judging the grain and the taper is done by eye along the length.",
-    "line": "Square, then eight sides, sixteen, then round. Sight down her length.",
-    "act": "plane",
-    "station": "sawhorse",
-    "biome": "coast",
-    "origin": "Worldwide"
   },
   {
     "id": "block-making",
@@ -1495,19 +1261,6 @@
     "origin": "China"
   },
   {
-    "id": "punting",
-    "name": "Punting",
-    "who": "Punter",
-    "cat": "water",
-    "desc": "Pushes a flat-bottomed punt along a river with a long pole, letting it trail as a rudder.",
-    "why": "Balance and the pole-throw are learned by many duckings. Each river bed is different.",
-    "line": "Throw the pole, let it slide through your hands, trail it to steer. Mind the bridge.",
-    "act": "row",
-    "station": "boat",
-    "biome": "river",
-    "origin": "Cambridge & Oxford"
-  },
-  {
     "id": "thames-waterman",
     "name": "Thames Waterman",
     "who": "Waterman",
@@ -1527,7 +1280,7 @@
     "cat": "water",
     "desc": "Guides vessels along shifting river channels, reading sandbars, current and ripples that change every season.",
     "why": "A pilot holds a living map of the river in memory, updated by the eye each trip.",
-    "line": "That ripple's a sandbar since last flood. Mark Twain called it reading the river's face.",
+    "line": "That ripple's a new sandbar since the last flood. You read the river's face fresh every trip.",
     "act": "examine",
     "station": "boat",
     "biome": "river",
@@ -1539,7 +1292,7 @@
     "who": "Harbour Pilot",
     "cat": "water",
     "desc": "Climbs a rope ladder from a launch onto a moving ship at sea and guides it safely into a crowded port.",
-    "why": "Local knowledge, judgement in weather and the nerve of that ladder can't be automated.",
+    "why": "The pilot times a jump onto a swinging ladder, then reads tide, wind and the ship's handling to bring her through a narrow channel.",
     "line": "Time the swell, grab the ladder, climb. Then bring a hundred thousand tonnes in gently.",
     "act": "lift",
     "station": "boat",
@@ -1584,19 +1337,6 @@
     "station": "boat",
     "biome": "river",
     "origin": "English Canals"
-  },
-  {
-    "id": "water-bailiff",
-    "name": "Water Bailiff",
-    "who": "Water Bailiff",
-    "cat": "water",
-    "desc": "Patrols rivers and estuaries by night to protect salmon from poachers and check licences.",
-    "why": "Knowing the river's hidden spots and the people on it takes years and a great deal of nerve.",
-    "line": "I know every pool they'll try. A torch at two a.m. and they know I know.",
-    "act": "examine",
-    "station": "dock",
-    "biome": "river",
-    "origin": "Britain & Ireland"
   },
   {
     "id": "ghillie",
@@ -1755,19 +1495,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "compass-adjusting",
-    "name": "Compass Adjusting",
-    "who": "Compass Adjuster",
-    "cat": "water",
-    "desc": "Swings a ship through every heading and places correcting magnets so its compass reads true.",
-    "why": "Each ship's magnetism is unique; the adjuster works by eye, sightings and judgement.",
-    "line": "Swing her round to east. Two degrees out; a little magnet here will fix it.",
-    "act": "measure",
-    "station": "boat",
-    "biome": "coast",
-    "origin": "Worldwide"
-  },
-  {
     "id": "luzzu-painting",
     "name": "Luzzu Painting",
     "who": "Luzzu Painter",
@@ -1792,19 +1519,6 @@
     "station": "boat",
     "biome": "river",
     "origin": "Nile, Egypt"
-  },
-  {
-    "id": "vaa-outrigger",
-    "name": "Outrigger Canoe Paddling",
-    "who": "Va'a Paddler",
-    "cat": "water",
-    "desc": "Paddles a narrow outrigger canoe in a crew, steering through ocean swells with the ama balancing.",
-    "why": "Va'a is ancestral sea culture; crews learn swells, steering and teamwork together.",
-    "line": "Six hearts, one canoe. The ama sings across the swell.",
-    "act": "row",
-    "station": "boat",
-    "biome": "coast",
-    "origin": "Polynesia"
   },
   {
     "id": "kattumaram-fishing",
@@ -1885,19 +1599,6 @@
     "origin": "Cornwall, England"
   },
   {
-    "id": "swan-upping",
-    "name": "Swan Upping",
-    "who": "Swan Upper",
-    "cat": "water",
-    "desc": "Rows skiffs upriver each July to catch, weigh and check mute swans and cygnets on the Thames.",
-    "why": "An ancient ceremony that is now practical conservation, by rowers who know swans.",
-    "line": "All up! Catch the cygnets gently, check them, let them go. Rowed by hand since 1100s.",
-    "act": "row",
-    "station": "boat",
-    "biome": "river",
-    "origin": "Thames, England"
-  },
-  {
     "id": "mud-horse-fishing",
     "name": "Mud Horse Fishing",
     "who": "Mud Horse Fisher",
@@ -1976,19 +1677,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "dragon-boat-drumming",
-    "name": "Dragon Boat Drumming",
-    "who": "Boat Drummer",
-    "cat": "water",
-    "desc": "Sits in the bow of a dragon boat beating the rhythm that keeps twenty paddlers in time.",
-    "why": "The drummer feels the boat and the crew's breath and pushes them by beat.",
-    "line": "When my drum speeds up, they push harder. I'm the heart of the dragon.",
-    "act": "play_drum",
-    "station": "boat",
-    "biome": "river",
-    "origin": "Southern China"
-  },
-  {
     "id": "coble-building",
     "name": "Coble Building",
     "who": "Coble Builder",
@@ -2000,19 +1688,6 @@
     "station": "sawhorse",
     "biome": "coast",
     "origin": "Northeast England"
-  },
-  {
-    "id": "dugout-canoe-carving",
-    "name": "Dugout Canoe Carving",
-    "who": "Dugout Carver",
-    "cat": "water",
-    "desc": "Hollows a single tree trunk into a canoe with adze and fire, thinning the hull by tapping it.",
-    "why": "The hull is thinned until it rings right; knowledge passed by community.",
-    "line": "Tap the hull and listen. When she sings, she's thin enough.",
-    "act": "chop",
-    "station": "sawhorse",
-    "biome": "forest",
-    "origin": "Worldwide"
   },
   {
     "id": "local-tide-reading",
@@ -2255,8 +1930,8 @@
     "cat": "water",
     "desc": "Shakes a coconut-shell rattle in the water from a canoe, singing to call sharks, then noosing one by hand.",
     "why": "A ritual practice with songs and taboos held by a few elders of Kontu village.",
-    "line": "I sing to the shark and shake the rattle. He comes because the ancestors call him.",
-    "act": "pray",
+    "line": "My grandfather taught me the songs. I shake the coconut rattle in the water and wait.",
+    "act": "sing",
     "station": "boat",
     "biome": "coast",
     "origin": "New Ireland, Papua New Guinea"
@@ -2351,19 +2026,6 @@
     "station": "boat",
     "biome": "river",
     "origin": "Aveiro, Portugal"
-  },
-  {
-    "id": "wadlopen-guide",
-    "name": "Mudflat Walking",
-    "who": "Wadloopgids",
-    "cat": "water",
-    "desc": "Leads groups across the mudflats at low tide between islands, reading channels and timing the return tide.",
-    "why": "Only certified guides who know the shifting channels can cross; the sea rewrites the route each time.",
-    "line": "The channel moved again since spring. Follow my footsteps, we've two hours.",
-    "act": "teach",
-    "station": "dock",
-    "biome": "coast",
-    "origin": "Wadden Sea, Netherlands"
   },
   {
     "id": "bank-dory-fishing",

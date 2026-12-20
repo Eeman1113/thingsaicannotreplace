@@ -52,19 +52,6 @@
     "origin": "Italy"
   },
   {
-    "id": "icon-painter",
-    "name": "Icon Painting",
-    "who": "Iconographer",
-    "cat": "art",
-    "desc": "Writes an Orthodox icon in egg tempera and gold, following ancient canons with prayer.",
-    "why": "Iconography is prayer as much as painting; the painter fasts and prays while painting the saint's face.",
-    "line": "I paint the eyes last, after I've prayed. They must look back at you.",
-    "act": "paint",
-    "station": "shrine",
-    "biome": "mountain",
-    "origin": "Byzantine and Orthodox"
-  },
-  {
     "id": "ethiopian-church-painting",
     "name": "Ethiopian Church Painting",
     "who": "Church Painter",
@@ -83,7 +70,7 @@
     "who": "Hataalii Sandpainter",
     "cat": "art",
     "desc": "Trickles coloured sands, pollen and charcoal into sacred images for a healing ceremony.",
-    "why": "Sandpaintings are part of healing ceremonies, made for one patient and erased at the end.",
+    "why": "Sandpaintings belong to healing ceremonies led by a hataałii; each is made for one patient, by prescribed form, and erased afterwards.",
     "line": "The painting is made for her healing. Then it goes back to the earth.",
     "act": "pour",
     "station": "shrine",
@@ -130,19 +117,6 @@
     "origin": "Rajasthan, India"
   },
   {
-    "id": "madhubani",
-    "name": "Mithila Painting",
-    "who": "Mithila Painter",
-    "cat": "art",
-    "desc": "Fills the page with double-line borders, fish and gods in vivid colour, a tradition once painted on walls.",
-    "why": "Mithila painting is passed among women of a region; each artist's line has her own voice.",
-    "line": "My mother painted on our walls. I paint on paper. The fish still swim the same way.",
-    "act": "paint",
-    "station": "desk",
-    "biome": "river",
-    "origin": "Bihar, India"
-  },
-  {
     "id": "warli",
     "name": "Warli Painting",
     "who": "Warli Painter",
@@ -167,19 +141,6 @@
     "station": "easel",
     "biome": "forest",
     "origin": "Madhya Pradesh, India"
-  },
-  {
-    "id": "pattachitra",
-    "name": "Pattachitra",
-    "who": "Chitrakar",
-    "cat": "art",
-    "desc": "Paints mythological scrolls on cloth with natural colours and fine brushes of mouse hair.",
-    "why": "Chitrakar families in Raghurajpur pass the craft down; pigments are ground from stones and shells.",
-    "line": "I make my white from conch shells. My father's colours, my brush.",
-    "act": "paint",
-    "station": "desk",
-    "biome": "coast",
-    "origin": "Odisha, India"
   },
   {
     "id": "patua-scroll",
@@ -240,7 +201,7 @@
     "cat": "art",
     "desc": "Paints delicate deities with fine gesso work and gold leaf in the soft Mysore palace style.",
     "why": "Mysore painters grind their own colours and gild by hand in a palace-trained lineage.",
-    "line": "Gold leaf breathes when I lay it down. I hold my breath.",
+    "line": "Gold leaf on the gesso, a soft brush to press it. One draught from the door and it's gone.",
     "act": "paint",
     "station": "easel",
     "biome": "town",
@@ -284,19 +245,6 @@
     "station": "easel",
     "biome": "desert",
     "origin": "Nathdwara, India"
-  },
-  {
-    "id": "rogan-art",
-    "name": "Rogan Art",
-    "who": "Rogan Artist",
-    "cat": "art",
-    "desc": "Draws thick castor-oil paint into tree-of-life motifs on cloth with a metal stylus, folding to mirror.",
-    "why": "Rogan is kept alive by one family in Nirona; the paint is drawn by hand in the air.",
-    "line": "The paint hangs from my stylus like honey. My family has done this for three hundred years.",
-    "act": "paint",
-    "station": "sewing_table",
-    "biome": "desert",
-    "origin": "Kutch, India"
   },
   {
     "id": "pithora",
@@ -351,19 +299,6 @@
     "origin": "Himachal Pradesh, India"
   },
   {
-    "id": "persian-miniature",
-    "name": "Persian Miniature",
-    "who": "Negargar",
-    "cat": "art",
-    "desc": "Paints jewel-like Persian miniatures for poems, gold-edged gardens and lovers.",
-    "why": "Persian miniature is taught ostad to shagerd; the poetry and the painting are married.",
-    "line": "Hafez wrote this line. I paint the garden he meant.",
-    "act": "paint",
-    "station": "desk",
-    "biome": "town",
-    "origin": "Iran"
-  },
-  {
     "id": "ottoman-miniature",
     "name": "Ottoman Miniature",
     "who": "Nakkas",
@@ -416,19 +351,6 @@
     "origin": "Ireland"
   },
   {
-    "id": "arabic-calligraphy",
-    "name": "Arabic Calligraphy",
-    "who": "Khattat",
-    "cat": "art",
-    "desc": "Writes Arabic scripts like thuluth and naskh with a reed qalam, letters measured in rhombic dots.",
-    "why": "Calligraphers earn an ijaza from a master after years; the qalam's cut and breath shape every letter.",
-    "line": "My teacher signed my ijaza after nine years. My alif finally stands straight.",
-    "act": "write",
-    "station": "desk",
-    "biome": "town",
-    "origin": "Arab world"
-  },
-  {
     "id": "persian-nastaliq",
     "name": "Nastaliq Calligraphy",
     "who": "Nastaliq Calligrapher",
@@ -468,19 +390,6 @@
     "origin": "Ottoman Turkey"
   },
   {
-    "id": "chinese-calligraphy",
-    "name": "Chinese Calligraphy",
-    "who": "Shufa Calligrapher",
-    "cat": "art",
-    "desc": "Writes characters with a soft brush on xuan paper, each stroke's weight showing the writer's mood.",
-    "why": "In shufa, the brush records the writer's breath and heart; it's said the writing reveals the person.",
-    "line": "My hand shook today. The character shows it. I'll keep it anyway.",
-    "act": "write",
-    "station": "desk",
-    "biome": "town",
-    "origin": "China"
-  },
-  {
     "id": "shodo",
     "name": "Shodo",
     "who": "Shodo Master",
@@ -505,19 +414,6 @@
     "station": "desk",
     "biome": "town",
     "origin": "Korea"
-  },
-  {
-    "id": "mongolian-script",
-    "name": "Mongolian Calligraphy",
-    "who": "Mongol Calligrapher",
-    "cat": "art",
-    "desc": "Writes vertical traditional Mongolian script with brush or bamboo pen in flowing columns.",
-    "why": "Mongolian calligraphers keep an old script alive by hand, passed teacher to student.",
-    "line": "The letters hang down like a horse's mane. I write top to bottom.",
-    "act": "write",
-    "station": "desk",
-    "biome": "plains",
-    "origin": "Mongolia"
   },
   {
     "id": "tibetan-calligraphy",
@@ -651,7 +547,7 @@
   },
   {
     "id": "fileteado",
-    "name": "Fileteado Porteno",
+    "name": "Fileteado Porteño",
     "who": "Fileteador",
     "cat": "art",
     "desc": "Paints swirling acanthus scrolls, ribbons and lettering on signs and trucks in Buenos Aires style.",
@@ -674,19 +570,6 @@
     "station": "wagon",
     "biome": "plains",
     "origin": "Pakistan"
-  },
-  {
-    "id": "rickshaw-art",
-    "name": "Rickshaw Painting",
-    "who": "Rickshaw Painter",
-    "cat": "art",
-    "desc": "Paints rickshaw panels with film stars, birds and village scenes in bright enamel.",
-    "why": "Rickshaw painters work fast by eye and memory; each rickshaw gets its own story.",
-    "line": "This rickshaw has a tiger and a movie star. The owner chose both.",
-    "act": "paint",
-    "station": "wagon",
-    "biome": "town",
-    "origin": "Dhaka, Bangladesh"
   },
   {
     "id": "matatu-art",
@@ -1085,7 +968,7 @@
     "cat": "art",
     "desc": "Scratches white lines through black ink on clay board, carving light from darkness.",
     "why": "Each scratch reveals white permanently; the image is built by hand light-first.",
-    "line": "I carve the fur strand by strand. The fox comes out of the dark.",
+    "line": "I scratch the fur strand by strand and the fox steps out of the dark.",
     "act": "chisel",
     "station": "desk",
     "biome": "town",
@@ -1136,7 +1019,7 @@
     "who": "Flip-Book Artist",
     "cat": "art",
     "desc": "Draws a short animation on the corners of a small pad, flipping to test the motion.",
-    "why": "A flip book is personal animation in your hand; it's play with timing.",
+    "why": "Timing is felt by flipping the pages under the thumb; the maker redraws a frame until the jump lands with the right bounce.",
     "line": "Flip, flip, flip. The little man jumps. My nephew wants a dog next.",
     "act": "paint",
     "station": "desk",
@@ -1211,7 +1094,7 @@
   {
     "id": "cordel-woodcut",
     "name": "Cordel Woodcut",
-    "who": "Cordel Xilografo",
+    "who": "Cordel Xilógrafo",
     "cat": "art",
     "desc": "Carves woodcuts for the covers of cordel chapbooks, folk poems sold on strings in markets.",
     "why": "Cordel prints illustrate poems by local poets; the carver and poet tell the town's stories.",
@@ -1318,7 +1201,7 @@
     "who": "Lithographer",
     "cat": "art",
     "desc": "Draws with greasy crayon on Bavarian limestone, etches it and prints from the damp stone.",
-    "why": "Litho stones are grained and processed by hand; the chemistry is felt, not computed.",
+    "why": "Litho stones are grained by hand and etched by feel; the printer reads the stone's dampness and the ink's tack with every pass.",
     "line": "I grain the stone with sand and water for an hour. It feels like a beach.",
     "act": "polish",
     "station": "printing_press",
@@ -1344,7 +1227,7 @@
     "who": "Monotype Artist",
     "cat": "art",
     "desc": "Paints directly on a plate and prints a single unrepeatable impression.",
-    "why": "Monotype is a single print, a moment of paint transferred once.",
+    "why": "Paint is pushed around a plate and printed once; the artist judges how wet the ink is and how hard to press, with no second chance.",
     "line": "There is only one. The plate gives it once, then it's gone.",
     "act": "paint",
     "station": "printing_press",
@@ -1357,7 +1240,7 @@
     "who": "Collagraph Printmaker",
     "cat": "art",
     "desc": "Builds a plate from glued textures, string and leaves, then inks and prints it.",
-    "why": "Collagraph plates are collages of found textures arranged by hand.",
+    "why": "Every glued leaf and string prints its own texture; the printmaker learns by wiping each plate by hand how much ink each will hold.",
     "line": "A leaf from my garden is in this plate. Now it's in every print.",
     "act": "sew",
     "station": "printing_press",
@@ -1443,19 +1326,6 @@
     "origin": "England"
   },
   {
-    "id": "seal-carving",
-    "name": "Seal Carving",
-    "who": "Seal Carver",
-    "cat": "art",
-    "desc": "Carves name seals into soapstone, cutting reversed characters with a tiny knife.",
-    "why": "Seal carving is calligraphy in stone, reversed and miniaturised; the knife carries the hand.",
-    "line": "Your name, backwards, in stone. Your grandson will press it someday.",
-    "act": "chisel",
-    "station": "jeweler_bench",
-    "biome": "town",
-    "origin": "China"
-  },
-  {
     "id": "hanko-carver",
     "name": "Hanko Carving",
     "who": "Hanko Carver",
@@ -1487,7 +1357,7 @@
     "who": "Japanese Binder",
     "cat": "art",
     "desc": "Binds books with stitched patterns through the spine edge, like the tortoiseshell pattern.",
-    "why": "Each stitch pattern is chosen and sewn by hand.",
+    "why": "The binder pierces and sews by hand, choosing a stitch pattern and thread tension that suit the paper's weight and the book's use.",
     "line": "Tortoiseshell stitch. My thread goes round and round like a turtle's back.",
     "act": "sew",
     "station": "desk",
@@ -1521,19 +1391,6 @@
     "origin": "Europe"
   },
   {
-    "id": "ebru",
-    "name": "Ebru",
-    "who": "Ebru Artist",
-    "cat": "art",
-    "desc": "Sprinkles colours onto gum tragacanth size with horsehair brushes and draws tulips on water.",
-    "why": "Ebru masters drop colour with a flick learned over years; flowers are drawn with a stylus on water.",
-    "line": "A tulip on water, drawn with a needle. Then I lay the paper and it's caught.",
-    "act": "stir",
-    "station": "dye_vats",
-    "biome": "town",
-    "origin": "Turkey"
-  },
-  {
     "id": "suminagashi",
     "name": "Suminagashi",
     "who": "Suminagashi Artist",
@@ -1547,26 +1404,13 @@
     "origin": "Japan"
   },
   {
-    "id": "paper-cutting-china",
-    "name": "Chinese Paper Cutting",
-    "who": "Jianzhi Artist",
-    "cat": "art",
-    "desc": "Cuts red paper into intricate designs of animals and characters for windows at Spring Festival.",
-    "why": "Jianzhi is often made freehand by women with scissors, designs passed between generations.",
-    "line": "No drawing. I fold and cut. The phoenix comes out whole.",
-    "act": "sew",
-    "station": "desk",
-    "biome": "town",
-    "origin": "China"
-  },
-  {
     "id": "wycinanki",
     "name": "Wycinanki",
     "who": "Wycinanki Cutter",
     "cat": "art",
     "desc": "Cuts symmetrical folk designs of roosters and flowers from coloured paper with sheep shears.",
     "why": "Wycinanki is cut freehand, designs particular to each region of Poland.",
-    "line": "My grandmother used sheep shears. I use sheep shears. The rooster agrees.",
+    "line": "Sheep shears, coloured paper, no drawing. The rooster comes out in one go.",
     "act": "sew",
     "station": "desk",
     "biome": "meadow",
@@ -1617,7 +1461,7 @@
     "who": "Kirigami Artist",
     "cat": "art",
     "desc": "Cuts and folds paper into pop-up architecture and three-dimensional cards.",
-    "why": "Kirigami designs are engineered by hand and eye through repeated folding trials.",
+    "why": "Pop-up structures are engineered by cutting and folding test after test until the paper stands and closes flat without tearing.",
     "line": "The cathedral stands up when you open the card. Took me a month.",
     "act": "sew",
     "station": "desk",
@@ -1643,7 +1487,7 @@
     "who": "Quiller",
     "cat": "art",
     "desc": "Rolls thin paper strips into coils and scrolls, shaping them into flowers and filigree.",
-    "why": "Each coil is rolled by fingertip; tension and pinch are handcraft.",
+    "why": "Each coil's tightness is set by the fingertips, and a flower holds its shape only if hundreds of coils are pinched alike.",
     "line": "Three hundred coils for one flower. Each one rolled between my fingers.",
     "act": "spin",
     "station": "desk",
@@ -1656,7 +1500,7 @@
     "who": "Papier-Mache Artist",
     "cat": "art",
     "desc": "Layers pasted paper over a form to build masks and figures, then paints them brightly.",
-    "why": "Papier-mache is layered by hand, each piece pressed into shape and painted.",
+    "why": "Layers are pressed by hand into shape and judged for dryness by touch; too wet and the mask slumps, too dry and the paint cracks.",
     "line": "Ten layers of newspaper. Then a dragon. My kids helped with the teeth.",
     "act": "knead",
     "station": "workbench",
@@ -1729,38 +1573,12 @@
     "origin": "Kerala, India"
   },
   {
-    "id": "tatau",
-    "name": "Samoan Tatau",
-    "who": "Tufuga Ta Tatau",
-    "cat": "art",
-    "desc": "Taps a bone comb into skin with a mallet to create the full-body pe'a over days.",
-    "why": "Tatau is a rite of passage carried by master families; the endurance is shared by family.",
-    "line": "The family sings while I tap. He'll wear his ancestors on his skin.",
-    "act": "hammer",
-    "station": "barber_chair",
-    "biome": "coast",
-    "origin": "Samoa"
-  },
-  {
-    "id": "tebori",
-    "name": "Tebori Tattoo",
-    "who": "Tebori Master",
-    "cat": "art",
-    "desc": "Tattoos traditional Japanese irezumi by hand with bundled needles on a bamboo rod.",
-    "why": "Tebori is a hand rhythm learned in long apprenticeship; shading is felt by sound.",
-    "line": "I hear the needle. It tells me when the colour is in.",
-    "act": "sew",
-    "station": "barber_chair",
-    "biome": "town",
-    "origin": "Japan"
-  },
-  {
     "id": "body-painting",
     "name": "Body Painting",
     "who": "Body Painter",
     "cat": "art",
     "desc": "Paints full bodies for festivals and performance, the human form becoming canvas.",
-    "why": "Body painting adapts to each body's shape and movement.",
+    "why": "The painter works on a living, breathing surface, adjusting every line as muscles shift so the image still reads when the body moves.",
     "line": "Her shoulder is a mountain now. When she moves, the sun rises.",
     "act": "paint",
     "station": "dress_form",
@@ -1781,19 +1599,6 @@
     "origin": "Igbo, Nigeria"
   },
   {
-    "id": "ndebele-painting",
-    "name": "Ndebele House Painting",
-    "who": "Ndebele Painter",
-    "cat": "art",
-    "desc": "Paints bold geometric designs on homestead walls in bright colour, a women's tradition.",
-    "why": "Ndebele walls are painted by women for their family; the patterns are personal and cultural.",
-    "line": "My mother painted these walls. Now my daughter paints them with me.",
-    "act": "paint",
-    "station": "flower_bed",
-    "biome": "plains",
-    "origin": "South Africa"
-  },
-  {
     "id": "litema",
     "name": "Litema",
     "who": "Litema Artist",
@@ -1812,7 +1617,7 @@
     "who": "Tingatinga Painter",
     "cat": "art",
     "desc": "Paints vivid animals in glossy enamel on board in the Tingatinga style of Dar es Salaam.",
-    "why": "Tingatinga workshops pass style from master to apprentice.",
+    "why": "Tingatinga workshops pass the style from master to apprentice in Dar es Salaam; each painter's animals carry their own humour and palette.",
     "line": "My giraffe has a blue neck. The tourists ask why. Because it's mine.",
     "act": "paint",
     "station": "easel",
@@ -1826,7 +1631,7 @@
     "cat": "art",
     "desc": "Paints kurbits gourd-flower motifs and Bible scenes on walls and Dala horses.",
     "why": "Dalarna painters each had their own style; the art is regional and passed in families.",
-    "line": "I paint the Dala horse's saddle. My father taught me this flower.",
+    "line": "I paint the kurbits flower the Rättvik way, the way it was shown to me, quick and loose.",
     "act": "paint",
     "station": "workbench",
     "biome": "forest",
@@ -1852,7 +1657,7 @@
     "cat": "art",
     "desc": "Paints furniture with flowing tendrils and birds in the style of the Frisian town of Hindeloopen.",
     "why": "The style survives through a few local painters who teach the curls by hand.",
-    "line": "Red, green, blue curls. The style of my town for three hundred years.",
+    "line": "Red, green, blue curls and a bird in the middle. Every bride in town wants one on her chest.",
     "act": "paint",
     "station": "workbench",
     "biome": "coast",
@@ -1872,32 +1677,6 @@
     "origin": "Russia"
   },
   {
-    "id": "khokhloma",
-    "name": "Khokhloma",
-    "who": "Khokhloma Painter",
-    "cat": "art",
-    "desc": "Paints red and black berries and leaves on wooden bowls that turn gold after oven firing.",
-    "why": "Khokhloma's gold without gold is a process of tin, linseed and heat, judged by eye.",
-    "line": "The bowl is silver when I paint it. The oven turns it gold.",
-    "act": "paint",
-    "station": "workbench",
-    "biome": "forest",
-    "origin": "Russia"
-  },
-  {
-    "id": "palekh",
-    "name": "Palekh Miniature",
-    "who": "Palekh Painter",
-    "cat": "art",
-    "desc": "Paints fairy tales in egg tempera on black papier-mache boxes with fine gold detail.",
-    "why": "Palekh descends from icon painters; its fine work is taught by masters.",
-    "line": "The Firebird, smaller than a stamp. My brush has three hairs.",
-    "act": "paint",
-    "station": "desk",
-    "biome": "town",
-    "origin": "Russia"
-  },
-  {
     "id": "matryoshka-painter",
     "name": "Matryoshka Painting",
     "who": "Matryoshka Painter",
@@ -1909,32 +1688,6 @@
     "station": "workbench",
     "biome": "forest",
     "origin": "Russia"
-  },
-  {
-    "id": "petrykivka",
-    "name": "Petrykivka Painting",
-    "who": "Petrykivka Painter",
-    "cat": "art",
-    "desc": "Paints swirling flowers with fingertip and cat-hair brushes in the Petrykivka style.",
-    "why": "Some strokes are made with the finger itself; the style lives in village painters.",
-    "line": "I paint petals with my fingertip. My finger is a better brush than any I own.",
-    "act": "paint",
-    "station": "desk",
-    "biome": "plains",
-    "origin": "Ukraine"
-  },
-  {
-    "id": "pysanky",
-    "name": "Pysanky",
-    "who": "Pysanka Writer",
-    "cat": "art",
-    "desc": "Writes wax lines on eggs with a kistka, dyeing in stages to build intricate Easter designs.",
-    "why": "Each egg is made in layers of wax and dye; symbols carry blessings for the receiver.",
-    "line": "Wheat for harvest, a stag for health. I write blessings in wax.",
-    "act": "paint",
-    "station": "desk",
-    "biome": "plains",
-    "origin": "Ukraine"
   },
   {
     "id": "egg-decorating",
@@ -2015,19 +1768,6 @@
     "origin": "Peru"
   },
   {
-    "id": "retablo-peru",
-    "name": "Retablo Ayacuchano",
-    "who": "Retablista",
-    "cat": "art",
-    "desc": "Builds wooden box retablos filled with tiny painted figures of saints and daily life.",
-    "why": "Each retablo is a small world shaped from plaster and paint by hand.",
-    "line": "Inside the box, the whole market. The lady selling potatoes is my mother.",
-    "act": "paint",
-    "station": "workbench",
-    "biome": "mountain",
-    "origin": "Ayacucho, Peru"
-  },
-  {
     "id": "ex-voto",
     "name": "Ex-Voto Painting",
     "who": "Retablo Painter",
@@ -2067,30 +1807,17 @@
     "origin": "Mexico"
   },
   {
-    "id": "huichol-yarn",
-    "name": "Huichol Yarn Painting",
-    "who": "Nierika Maker",
-    "cat": "art",
-    "desc": "Presses coloured yarn into beeswax on board to make visionary nierika images.",
-    "why": "Yarn paintings carry the visions and stories of the Wixarika people.",
-    "line": "The deer is pressed into wax thread by thread. It's my vision.",
-    "act": "sew",
-    "station": "desk",
-    "biome": "mountain",
-    "origin": "Wixarika, Mexico"
-  },
-  {
     "id": "huichol-beadwork",
     "name": "Huichol Bead Art",
     "who": "Bead Artist",
     "cat": "art",
     "desc": "Presses tiny glass beads into wax over carved figures, covering jaguars and skulls.",
-    "why": "Every bead is placed by hand following Wixarika symbols.",
+    "why": "Each bead is pressed into wax by hand following Wixárika symbols of deer, maize and peyote that the artist's family has always used.",
     "line": "Thirty thousand beads on one jaguar. I counted once, then stopped.",
     "act": "sew",
     "station": "desk",
     "biome": "mountain",
-    "origin": "Wixarika, Mexico"
+    "origin": "Wixárika, Mexico"
   },
   {
     "id": "haida-formline",
@@ -2132,19 +1859,6 @@
     "origin": "Arnhem Land, Australia"
   },
   {
-    "id": "aboriginal-dot",
-    "name": "Desert Dot Painting",
-    "who": "Desert Painter",
-    "cat": "art",
-    "desc": "Paints Tjukurpa stories with dots of acrylic on canvas, showing country from above.",
-    "why": "The stories belong to the painter's family and country; designs carry ancestral rights.",
-    "line": "This is my grandmother's country. Each dot is a step she took.",
-    "act": "paint",
-    "station": "campfire",
-    "biome": "desert",
-    "origin": "Central Australia"
-  },
-  {
     "id": "kowhaiwhai",
     "name": "Kowhaiwhai",
     "who": "Kowhaiwhai Painter",
@@ -2182,19 +1896,6 @@
     "station": "desk",
     "biome": "coast",
     "origin": "Bali, Indonesia"
-  },
-  {
-    "id": "urushi-maki-e",
-    "name": "Maki-e",
-    "who": "Maki-e Artist",
-    "cat": "art",
-    "desc": "Sprinkles gold powder on wet lacquer drawings to make shimmering boxes and combs.",
-    "why": "Maki-e takes years to master; humidity and dust demand constant judgement.",
-    "line": "I sprinkle gold through a bamboo tube. One breath can ruin it.",
-    "act": "polish",
-    "station": "workbench",
-    "biome": "town",
-    "origin": "Japan"
   },
   {
     "id": "sumi-e",
@@ -2652,32 +2353,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "washi-making",
-    "name": "Washi Making",
-    "who": "Washi Maker",
-    "cat": "art",
-    "desc": "Makes washi paper from kozo bark in winter, sloshing the mould back and forth in cold water.",
-    "why": "Washi makers work in cold winter water; their rhythm is passed down by hand.",
-    "line": "My hands are red from the cold water. The paper is perfect in winter.",
-    "act": "pull",
-    "station": "dye_vats",
-    "biome": "snow",
-    "origin": "Japan"
-  },
-  {
-    "id": "hanji-making",
-    "name": "Hanji Making",
-    "who": "Hanji Maker",
-    "cat": "art",
-    "desc": "Makes hanji paper from mulberry bark, swinging the screen side to side to layer fibres.",
-    "why": "The swinging method makes hanji strong; it's taught master to apprentice.",
-    "line": "Swing left, swing right. This paper will last a thousand years.",
-    "act": "pull",
-    "station": "dye_vats",
-    "biome": "river",
-    "origin": "Korea"
-  },
-  {
     "id": "amate-paper",
     "name": "Amate Papermaking",
     "who": "Amate Maker",
@@ -2709,7 +2384,7 @@
     "who": "Pressed Flower Artist",
     "cat": "art",
     "desc": "Presses flowers and leaves and composes them into pictures and cards.",
-    "why": "Each pressed flower is chosen and placed by hand from a real garden.",
+    "why": "Each petal is pressed and placed with tweezers from a real garden or bouquet; the colours that survive drying decide the picture.",
     "line": "Petals from her wedding bouquet, pressed into a picture of her garden.",
     "act": "plant",
     "station": "desk",
@@ -2728,19 +2403,6 @@
     "station": "tea_table",
     "biome": "town",
     "origin": "Japan"
-  },
-  {
-    "id": "alfombra",
-    "name": "Sawdust Carpets",
-    "who": "Alfombra Maker",
-    "cat": "art",
-    "desc": "Lays dyed sawdust and flowers in stencilled carpets on the street for Holy Week processions.",
-    "why": "Families work all night; the procession walks over it in the morning.",
-    "line": "All night on our knees. In the morning, the procession walks over it. That's the gift.",
-    "act": "pour",
-    "station": "fountain",
-    "biome": "town",
-    "origin": "Antigua, Guatemala"
   },
   {
     "id": "infiorata",
@@ -2818,7 +2480,7 @@
     "act": "paint",
     "station": "easel",
     "biome": "town",
-    "origin": "Ancient Egypt and worldwide"
+    "origin": "Worldwide"
   },
   {
     "id": "oil-portrait",
@@ -2839,7 +2501,7 @@
     "who": "Still-Life Painter",
     "cat": "art",
     "desc": "Paints arranged flowers, fruit and objects in oils, rendering light on each surface.",
-    "why": "Still life is slow looking at real objects in real light.",
+    "why": "Still life is slow looking: the painter watches the real light move across one lemon over weeks and chooses which moment to keep.",
     "line": "The lemon has been sitting for three weeks. It's not happy, but it's beautiful.",
     "act": "paint",
     "station": "easel",
@@ -2878,7 +2540,7 @@
     "who": "Chalkboard Artist",
     "cat": "art",
     "desc": "Letters and illustrates chalkboard menus for cafes and markets.",
-    "why": "Chalk menus change daily and are lettered by hand for that shop.",
+    "why": "A chalk menu is lettered fresh each day for one shop; the letterer judges spacing on the board by eye, standing back to check.",
     "line": "Today's soup is pumpkin. I drew a little pumpkin with a hat.",
     "act": "write",
     "station": "chalkboard",
@@ -2943,7 +2605,7 @@
     "who": "Sanjhi Artist",
     "cat": "art",
     "desc": "Cuts paper stencils of Krishna's life with scissors to make coloured powder pictures.",
-    "why": "Sanjhi is temple art made by hand for devotion.",
+    "why": "Sanjhi stencils of Krishna's life are cut freehand with fine scissors as temple devotion; one slip tears a design days in the making.",
     "line": "I cut Krishna and the cows. Then the powder goes through.",
     "act": "sew",
     "station": "shrine",
@@ -2956,7 +2618,7 @@
     "who": "Lantern Painter",
     "cat": "art",
     "desc": "Stretches silk over bamboo frames and paints lanterns for Mid-Autumn and Hoi An's streets.",
-    "why": "Lantern painters make each by hand for festival nights.",
+    "why": "The painter stretches silk over a bamboo frame and paints the curve by eye so the pattern reads true when lit from inside.",
     "line": "Tonight the whole street glows with lanterns I painted.",
     "act": "paint",
     "station": "workbench",
@@ -3021,7 +2683,7 @@
     "who": "Wire Artist",
     "cat": "art",
     "desc": "Bends and twists wire into bicycles, animals and radios at a roadside stall.",
-    "why": "Wire art grew from children's toys; it's made by hand with pliers and imagination.",
+    "why": "Wire toys began as children's play; makers bend each wheel and frame by eye with pliers, testing until it actually rolls.",
     "line": "A bicycle out of wire. The wheels even turn.",
     "act": "pull",
     "station": "market_stall",

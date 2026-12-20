@@ -31,7 +31,7 @@
     "who": "Stand-Up Comic",
     "cat": "stage",
     "desc": "Works a microphone alone, telling honed material and riffing with the front row until the room is theirs.",
-    "why": "Comedy lives in timing tuned to one room, and in a person admitting something true about their own life. A machine has no bad Tuesday to tell.",
+    "why": "Comedy lives in timing tuned to one room and in a person admitting something true about their own life. The room decides, every night.",
     "line": "The joke about my dad dies in Leeds and kills in Cork. I still don't know why, and I love that.",
     "act": "talk",
     "station": "stage",
@@ -65,45 +65,6 @@
     "origin": "Spain"
   },
   {
-    "id": "peking-opera",
-    "name": "Peking Opera",
-    "who": "Jingju Performer",
-    "cat": "stage",
-    "desc": "Sings, recites, mimes and tumbles in painted face and water sleeves, each gesture fixed by centuries of convention.",
-    "why": "Jingju is learned from a master in years of daily drills; the flick of a sleeve carries meaning only trained bodies can hold.",
-    "line": "Twelve years to walk like a general. My teacher still says my boots are lazy.",
-    "act": "sing",
-    "station": "stage",
-    "biome": "town",
-    "origin": "China"
-  },
-  {
-    "id": "kunqu-performer",
-    "name": "Kunqu Opera",
-    "who": "Kunqu Performer",
-    "cat": "stage",
-    "desc": "Sings China's oldest living opera form, slow and lyrical, accompanied by the dizi flute and delicate fan work.",
-    "why": "Kunqu's sung poetry is passed mouth to ear; the bend of each tone and fan stroke belongs to a lineage, not a dataset.",
-    "line": "One line of the Peony Pavilion can take a full minute. I spend it like a gift.",
-    "act": "sing",
-    "station": "stage",
-    "biome": "town",
-    "origin": "China"
-  },
-  {
-    "id": "cantonese-opera",
-    "name": "Cantonese Opera",
-    "who": "Yueju Performer",
-    "cat": "stage",
-    "desc": "Performs Cantonese opera on bamboo festival stages, singing in tonal Cantonese with gong, drum and erhu.",
-    "why": "The bamboo theatre is built for one festival and one village; the performance is woven into that crowd's gods and gossip.",
-    "line": "The stage is bamboo and rope, gone in a week. The aunties in row one have come for forty years.",
-    "act": "sing",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Hong Kong"
-  },
-  {
     "id": "face-changing",
     "name": "Sichuan Face-Changing",
     "who": "Bian Lian Artist",
@@ -117,19 +78,6 @@
     "origin": "Sichuan, China"
   },
   {
-    "id": "noh-actor",
-    "name": "Noh Theatre",
-    "who": "Noh Actor",
-    "cat": "stage",
-    "desc": "Moves in a carved mask on a cypress stage, a gliding step and the tilt of the head bringing a ghost to life.",
-    "why": "A Noh mask only lives through the angle a trained body gives it. Masters say the art is learned over a lifetime, from parent to child.",
-    "line": "Tilt the mask down a finger's width and it weeps. Up, and it smiles. My whole life is that finger.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Japan"
-  },
-  {
     "id": "kyogen-actor",
     "name": "Kyogen Comedy",
     "who": "Kyogen Actor",
@@ -138,19 +86,6 @@
     "why": "Kyogen's laugh, the long stylised ha-ha-ha, is drilled from childhood in family schools. It is comedy as inheritance.",
     "line": "My father taught me the laugh at four. I have been laughing his laugh for fifty years.",
     "act": "talk",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Japan"
-  },
-  {
-    "id": "kabuki-actor",
-    "name": "Kabuki",
-    "who": "Kabuki Actor",
-    "cat": "stage",
-    "desc": "Performs bold kabuki roles, striking a frozen mie pose to the clack of wooden clappers while fans shout his house name.",
-    "why": "Kabuki lives on the bond between stars and the regulars who shout their names at the exact beat. That call and pose belong to people.",
-    "line": "Someone in the third tier shouted my family's name. Four generations heard it in that one cry.",
-    "act": "dance",
     "station": "stage",
     "biome": "town",
     "origin": "Japan"
@@ -169,19 +104,6 @@
     "origin": "Japan"
   },
   {
-    "id": "bunraku-puppeteer",
-    "name": "Bunraku Puppetry",
-    "who": "Bunraku Puppeteer",
-    "cat": "stage",
-    "desc": "One of three puppeteers moving a single half-life-size doll in full view, feet first, then left hand, then head.",
-    "why": "Three people breathing as one to move a doll takes thirty years of apprenticeship, ten on the feet alone. Shared breath can't be coded.",
-    "line": "Ten years I held only her feet. Now I hold her left hand, and she still teaches me.",
-    "act": "pull",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Osaka, Japan"
-  },
-  {
     "id": "gidayu-chanter",
     "name": "Gidayu Chanting",
     "who": "Tayu Chanter",
@@ -193,19 +115,6 @@
     "station": "stage",
     "biome": "town",
     "origin": "Osaka, Japan"
-  },
-  {
-    "id": "kathakali",
-    "name": "Kathakali",
-    "who": "Kathakali Actor",
-    "cat": "stage",
-    "desc": "Enacts epic tales in towering costume and green face paint, speaking only through mudras, eyes and drumbeat.",
-    "why": "A Kathakali actor trains eye muscles for years; the story lives in a flicker of the eyebrow under lamp light.",
-    "line": "My eyes do the talking. The oil lamp does the rest. Six hours of makeup for a single night.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Kerala, India"
   },
   {
     "id": "koodiyattam",
@@ -232,32 +141,6 @@
     "station": "stage",
     "biome": "coast",
     "origin": "Karnataka, India"
-  },
-  {
-    "id": "chhau-dancer",
-    "name": "Chhau Dance",
-    "who": "Chhau Dancer",
-    "cat": "stage",
-    "desc": "Performs martial, masked dance from Purulia and Seraikela, leaping in papier-mache masks to drums and shehnai.",
-    "why": "Chhau grew from village warrior drills and festival. Its leaps and masks belong to particular villages and their seasons.",
-    "line": "The mask is heavy and blinds my sides. I know the ground by the drum.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "hills",
-    "origin": "Eastern India"
-  },
-  {
-    "id": "ramlila",
-    "name": "Ramlila",
-    "who": "Ramlila Performer",
-    "cat": "stage",
-    "desc": "Joins a town's season-long open-air staging of the Ramayana, ending as the effigy of Ravana burns.",
-    "why": "Ramlila turns a whole town into the stage; neighbours play gods and demons, and everyone knows the lines.",
-    "line": "I was a monkey at nine and Ravana at thirty. Next year my son plays Lakshman.",
-    "act": "talk",
-    "station": "stage",
-    "biome": "town",
-    "origin": "North India"
   },
   {
     "id": "jatra-actor",
@@ -364,58 +247,6 @@
     "origin": "South India"
   },
   {
-    "id": "pansori",
-    "name": "Pansori",
-    "who": "Sorikkun",
-    "cat": "stage",
-    "desc": "Sings a long epic story alone for hours with a fan, while a drummer on the buk calls out encouragement.",
-    "why": "Pansori's rough, rich voice is forged by years of singing at waterfalls; the drummer's chuimsae shouts answer only a living singer.",
-    "line": "I trained by a waterfall until my throat bled. Now the drummer shouts eolssigu and I fly.",
-    "act": "sing",
-    "station": "stage",
-    "biome": "hills",
-    "origin": "Korea"
-  },
-  {
-    "id": "talchum",
-    "name": "Talchum Mask Dance",
-    "who": "Talchum Dancer",
-    "cat": "stage",
-    "desc": "Dances satirical masked drama mocking aristocrats and monks, dragging the village crowd into the play.",
-    "why": "Talchum's jokes land because they are aimed at real local power, and the audience joins the dance at the end.",
-    "line": "The yangban mask is a fool. Everyone knows who he's meant to be.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "hills",
-    "origin": "Korea"
-  },
-  {
-    "id": "namsadang",
-    "name": "Namsadang Troupe",
-    "who": "Namsadang Performer",
-    "cat": "stage",
-    "desc": "Performs the wandering troupe arts: tightrope, plate-spinning, puppetry and pungmul drumming in one show.",
-    "why": "Namsadang was a life of travelling families teaching each other; the tightrope jokester talks to the crowd mid-wire.",
-    "line": "I tell jokes on the rope. If they laugh too hard, I have to wobble for them.",
-    "act": "juggle",
-    "station": "stage",
-    "biome": "farmland",
-    "origin": "Korea"
-  },
-  {
-    "id": "pungmul",
-    "name": "Pungmul Drumming",
-    "who": "Pungmul Drummer",
-    "cat": "stage",
-    "desc": "Drums and dances with a farm band, the leader's sangmo ribbon hat spinning in great loops above the field.",
-    "why": "Pungmul grew from field work and village rites; the ribbon spin comes from the neck and decades of festival days.",
-    "line": "The ribbon on my hat draws circles in the sky. My neck remembers my uncle.",
-    "act": "play_drum",
-    "station": "crop_field",
-    "biome": "farmland",
-    "origin": "Korea"
-  },
-  {
     "id": "samulnori",
     "name": "Samulnori",
     "who": "Samulnori Drummer",
@@ -435,24 +266,11 @@
     "cat": "stage",
     "desc": "Works the comic puppets of Korea's last traditional puppet play, mocking monks and nobles from behind a screen.",
     "why": "The puppet's cheek rests on a voice that talks back to the crowd; its satire changes with each village.",
-    "line": "The bald puppet has been insulting nobles for three hundred years. Today he insulted the mayor.",
+    "line": "The bald puppet has mocked nobles for centuries. Today he mocked the mayor, who was sitting in front.",
     "act": "pull",
     "station": "stage",
     "biome": "farmland",
     "origin": "Korea"
-  },
-  {
-    "id": "wayang-kulit",
-    "name": "Wayang Kulit",
-    "who": "Dalang",
-    "cat": "stage",
-    "desc": "Performs all-night shadow plays with carved leather puppets, voicing every character and cueing the gamelan.",
-    "why": "A dalang improvises jokes, philosophy and music cues alone for nine hours. He is the whole theatre in one tired, brilliant body.",
-    "line": "Dusk to dawn, two hundred puppets, every voice mine. The clowns come at midnight to wake you up.",
-    "act": "pull",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Java, Indonesia"
   },
   {
     "id": "wayang-golek",
@@ -481,19 +299,6 @@
     "origin": "Java, Indonesia"
   },
   {
-    "id": "gamelan",
-    "name": "Gamelan Playing",
-    "who": "Gamelan Player",
-    "cat": "stage",
-    "desc": "Plays bronze gongs and metallophones in an orchestra that breathes together, led by the kendang drum.",
-    "why": "In gamelan there is no star; the music lives in interlocking parts, learned by ear and felt as one shared pulse.",
-    "line": "My part makes no sense alone. With the others it shimmers. That is the point.",
-    "act": "play_drum",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Java and Bali, Indonesia"
-  },
-  {
     "id": "kecak",
     "name": "Kecak",
     "who": "Kecak Chanter",
@@ -504,19 +309,6 @@
     "act": "sing",
     "station": "stage",
     "biome": "coast",
-    "origin": "Bali, Indonesia"
-  },
-  {
-    "id": "legong",
-    "name": "Legong",
-    "who": "Legong Dancer",
-    "cat": "stage",
-    "desc": "Dances intricate Balinese legong with flickering fingers and darting eyes, trained from early childhood.",
-    "why": "Legong's eye movements and finger tremors are taught by a teacher physically shaping the child's hands. It's touch-taught.",
-    "line": "My teacher pressed my fingers back every day for years. Now they bend like her own.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
     "origin": "Bali, Indonesia"
   },
   {
@@ -533,19 +325,6 @@
     "origin": "Bali, Indonesia"
   },
   {
-    "id": "khon",
-    "name": "Khon",
-    "who": "Khon Dancer",
-    "cat": "stage",
-    "desc": "Performs masked Thai dance-drama of the Ramakien, monkeys and demons leaping to piphat ensemble.",
-    "why": "Khon roles are trained by type from childhood; a monkey's restless shoulders take a decade to learn.",
-    "line": "I have played Hanuman since I was eleven. My shoulders forgot how to be still.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Thailand"
-  },
-  {
     "id": "nang-yai",
     "name": "Nang Yai Shadow Play",
     "who": "Nang Yai Performer",
@@ -557,19 +336,6 @@
     "station": "stage",
     "biome": "town",
     "origin": "Thailand"
-  },
-  {
-    "id": "cambodian-royal-ballet",
-    "name": "Cambodian Royal Ballet",
-    "who": "Apsara Dancer",
-    "cat": "stage",
-    "desc": "Dances the Khmer classical repertoire in gilded costume, sewn into her clothes before each performance.",
-    "why": "This art nearly vanished in the 1970s and was rebuilt by survivors teaching from memory. Its continuity is human devotion.",
-    "line": "My teacher's teacher survived and remembered. Every gesture I make is her remembering.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Cambodia"
   },
   {
     "id": "yoke-the",
@@ -598,32 +364,6 @@
     "origin": "Vietnam"
   },
   {
-    "id": "ca-tru",
-    "name": "Ca Tru",
-    "who": "Ca Tru Singer",
-    "cat": "stage",
-    "desc": "Sings Vietnamese chamber poetry while tapping a bamboo clapper, accompanied by lute and a listener's drum.",
-    "why": "Ca tru's ornate vocal technique was nearly lost; it survives in a few elders teaching voice by voice.",
-    "line": "The listener's drum tells me when I've sung a line well. Tonight it spoke often.",
-    "act": "sing",
-    "station": "tea_table",
-    "biome": "river",
-    "origin": "Vietnam"
-  },
-  {
-    "id": "chinese-shadow-play",
-    "name": "Chinese Shadow Puppetry",
-    "who": "Piying Puppeteer",
-    "cat": "stage",
-    "desc": "Works translucent donkey-hide figures behind a paper screen, singing the roles to fiddle and gong.",
-    "why": "A shadow troupe of a few people plays a whole epic; the puppet's walk is the operator's wrist and breath.",
-    "line": "Five of us, one screen, a hundred characters. My father carved half of them.",
-    "act": "pull",
-    "station": "stage",
-    "biome": "town",
-    "origin": "China"
-  },
-  {
     "id": "budaixi",
     "name": "Glove Puppetry",
     "who": "Budaixi Puppeteer",
@@ -635,45 +375,6 @@
     "station": "stage",
     "biome": "town",
     "origin": "Fujian and Taiwan"
-  },
-  {
-    "id": "karagoz",
-    "name": "Karagoz Shadow Theatre",
-    "who": "Karagoz Master",
-    "cat": "stage",
-    "desc": "Voices the bickering pair Karagoz and Hacivat behind a lit screen, improvising jokes on the day's news.",
-    "why": "The Hayalî speaks every part and tailors puns to his crowd. The comedy is in the clash of two living accents.",
-    "line": "Karagoz still doesn't understand Hacivat's fancy words. Four hundred years of misunderstanding.",
-    "act": "pull",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Turkey"
-  },
-  {
-    "id": "taziyeh",
-    "name": "Ta'zieh",
-    "who": "Ta'zieh Performer",
-    "cat": "stage",
-    "desc": "Takes part in Iranian passion plays of the martyrs, heroes singing and villains speaking, staged in the round.",
-    "why": "Ta'zieh draws grief from a community that has gathered for generations; the tears are participation, not effect.",
-    "line": "I play the villain. The crowd hates me. Afterward, they bring me tea.",
-    "act": "sing",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Iran"
-  },
-  {
-    "id": "naqqali",
-    "name": "Naqqali",
-    "who": "Naqqal",
-    "cat": "stage",
-    "desc": "Recites the Shahnameh epic in coffeehouses, pacing and gesturing with a stick before a painted canvas.",
-    "why": "A naqqal holds a coffeehouse with voice, gesture and memory; few masters remain to pass the art on in person.",
-    "line": "Rostam fights his own son tonight. I've told it a thousand times and still I slow down.",
-    "act": "talk",
-    "station": "tea_table",
-    "biome": "town",
-    "origin": "Iran"
   },
   {
     "id": "hakawati",
@@ -713,32 +414,6 @@
     "station": "tent",
     "biome": "coast",
     "origin": "England"
-  },
-  {
-    "id": "opera-dei-pupi",
-    "name": "Opera dei Pupi",
-    "who": "Puparo",
-    "cat": "stage",
-    "desc": "Works heavy armoured rod marionettes of Charlemagne's knights, stamping their clanking battles on stage.",
-    "why": "Family companies build, paint and voice the pupi. Making a tin knight fight like a man is a learned strength.",
-    "line": "Orlando weighs thirty kilos. My grandfather made him and my arms learned his sword from him.",
-    "act": "pull",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Sicily, Italy"
-  },
-  {
-    "id": "czech-marionettes",
-    "name": "Czech Marionette Theatre",
-    "who": "Marionettist",
-    "cat": "stage",
-    "desc": "Works wooden string marionettes in a travelling-style theatre, the comic Kasparek winking at the children.",
-    "why": "Czech puppetry carried language and spirit through hard times. A puppet's wink is still the puppeteer's wink.",
-    "line": "Kasparek said something cheeky in the old dialect. The grandparents laughed first.",
-    "act": "pull",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Czechia"
   },
   {
     "id": "kathputli",
@@ -923,19 +598,6 @@
     "origin": "Georgia"
   },
   {
-    "id": "cantu-a-tenore",
-    "name": "Cantu a Tenore",
-    "who": "Tenore Singer",
-    "cat": "stage",
-    "desc": "Sings in a Sardinian quartet of four men in a tight circle, two guttural voices droning under the lead.",
-    "why": "The throaty bassu and contra imitate sheep and wind, learned by ear in a village bar, not from notes.",
-    "line": "My bassu sounds like a ewe at dusk. My grandfather sounded the same.",
-    "act": "sing",
-    "station": "campfire",
-    "biome": "hills",
-    "origin": "Sardinia, Italy"
-  },
-  {
     "id": "paghjella",
     "name": "Paghjella",
     "who": "Paghjella Singer",
@@ -947,45 +609,6 @@
     "station": "shrine",
     "biome": "mountain",
     "origin": "Corsica, France"
-  },
-  {
-    "id": "iso-polyphony",
-    "name": "Albanian Iso-Polyphony",
-    "who": "Iso Singer",
-    "cat": "stage",
-    "desc": "Sings southern Albanian polyphony, soloists weaving above a drone of men sustaining the iso.",
-    "why": "The drone holds the group together; its pitch and breath are shared among many, passed on at weddings.",
-    "line": "We pass the drone around the circle like bread, so it never runs out of breath.",
-    "act": "sing",
-    "station": "campfire",
-    "biome": "mountain",
-    "origin": "Albania"
-  },
-  {
-    "id": "sutartines",
-    "name": "Sutartines",
-    "who": "Sutartines Singer",
-    "cat": "stage",
-    "desc": "Sings Lithuanian multipart rounds in two or three short repeated lines that rub in deliberate seconds.",
-    "why": "The clashing seconds are tuned by women singing face to face; it's ancient listening, not composition.",
-    "line": "The notes rub like two sticks. My grandmother said that's what makes them warm.",
-    "act": "sing",
-    "station": "flower_bed",
-    "biome": "meadow",
-    "origin": "Lithuania"
-  },
-  {
-    "id": "seto-leelo",
-    "name": "Seto Leelo",
-    "who": "Leelo Singer",
-    "cat": "stage",
-    "desc": "Leads Seto polyphonic song as the lead singer, improvising lines that the choir repeats and harmonises.",
-    "why": "The lead improvises verses about the people present; it's singing about this wedding, this family.",
-    "line": "I sang about the bride's grandfather and his cows. The choir echoed and everyone cried.",
-    "act": "sing",
-    "station": "campfire",
-    "biome": "meadow",
-    "origin": "Estonia"
   },
   {
     "id": "bulgarian-choir",
@@ -1014,45 +637,6 @@
     "origin": "Tuva"
   },
   {
-    "id": "katajjaq",
-    "name": "Katajjaq",
-    "who": "Inuit Throat Singer",
-    "cat": "stage",
-    "desc": "Plays a face-to-face throat singing game with a partner, rapid breathy rhythms until one laughs.",
-    "why": "Katajjaq is play between two women; it ends in a laugh, and the laugh is the whole point.",
-    "line": "We stand nose to nose. She always laughs first. Well, nearly always.",
-    "act": "sing",
-    "station": "tent",
-    "biome": "snow",
-    "origin": "Inuit, Canada"
-  },
-  {
-    "id": "mongolian-long-song",
-    "name": "Mongolian Long Song",
-    "who": "Urtiin Duu Singer",
-    "cat": "stage",
-    "desc": "Sings urtiin duu, long-held vowels stretched across vast melodic ranges over the steppe.",
-    "why": "A single syllable can last a minute; its ornament comes from breath and open landscape, learned from elders.",
-    "line": "One word can take as long as a horse needs to cross the valley.",
-    "act": "sing",
-    "station": "tent",
-    "biome": "plains",
-    "origin": "Mongolia"
-  },
-  {
-    "id": "yodelling",
-    "name": "Yodelling",
-    "who": "Yodeller",
-    "cat": "stage",
-    "desc": "Flips between chest and head voice in fast leaps, the call echoing off the alpine valleys.",
-    "why": "Yodel grew as a call across peaks. The crack between registers is a body skill learned by ear.",
-    "line": "I yodel and the cliffs answer. Some evenings so does the neighbour.",
-    "act": "sing",
-    "station": "animal_pen",
-    "biome": "mountain",
-    "origin": "Alps"
-  },
-  {
     "id": "sami-joik",
     "name": "Sami Joik",
     "who": "Joiker",
@@ -1063,7 +647,7 @@
     "act": "sing",
     "station": "tent",
     "biome": "snow",
-    "origin": "Sapmi"
+    "origin": "Sápmi"
   },
   {
     "id": "runo-singing",
@@ -1092,19 +676,6 @@
     "origin": "Ireland"
   },
   {
-    "id": "fado",
-    "name": "Fado",
-    "who": "Fadista",
-    "cat": "stage",
-    "desc": "Sings mournful fado in a small Lisbon house, a Portuguese guitar weeping beside her.",
-    "why": "Fado's saudade is a lived longing. Audiences fall silent because a real person is grieving in front of them.",
-    "line": "Lights go low, the guitarist nods. I sing about a sailor and everyone thinks of someone.",
-    "act": "sing",
-    "station": "tea_table",
-    "biome": "town",
-    "origin": "Lisbon, Portugal"
-  },
-  {
     "id": "cante-flamenco",
     "name": "Cante Flamenco",
     "who": "Cantaor",
@@ -1113,19 +684,6 @@
     "why": "Cante jondo is called the deep song. Its duende is a moment the singer cannot plan and the crowd can feel.",
     "line": "Some nights the duende never comes. Tonight it came, and I don't know what I sang.",
     "act": "sing",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Andalusia, Spain"
-  },
-  {
-    "id": "baile-flamenco",
-    "name": "Flamenco Dance",
-    "who": "Bailaora",
-    "cat": "stage",
-    "desc": "Dances flamenco with stamping zapateado, sharp arms and a proud gaze, answering the singer's every phrase.",
-    "why": "Flamenco is a live conversation: the dancer signals breaks, the guitar and singer follow. Nothing is fixed.",
-    "line": "I lift my chin and the guitar knows to stop. Then my heels speak.",
-    "act": "dance",
     "station": "stage",
     "biome": "town",
     "origin": "Andalusia, Spain"
@@ -1209,19 +767,6 @@
     "origin": "Basque Country"
   },
   {
-    "id": "tango-dance",
-    "name": "Argentine Tango",
-    "who": "Tanguero",
-    "cat": "stage",
-    "desc": "Improvises tango at a milonga, leading and following close embrace through the beat of the bandoneon.",
-    "why": "Tango is unchoreographed; a couple listens through their chests and invents each step together.",
-    "line": "We had never met. Three songs later we were telling each other our lives without a word.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Buenos Aires, Argentina"
-  },
-  {
     "id": "bandoneon",
     "name": "Bandoneon Playing",
     "who": "Bandoneonista",
@@ -1235,19 +780,6 @@
     "origin": "Argentina"
   },
   {
-    "id": "mariachi",
-    "name": "Mariachi",
-    "who": "Mariachi",
-    "cat": "stage",
-    "desc": "Plays violin, vihuela, guitarron and trumpet in a charro suit, serenading at weddings and in Plaza Garibaldi.",
-    "why": "Mariachi is music for this birthday, this lover, this grief; the grito comes from someone who means it.",
-    "line": "He hired us to sing to her window at midnight. She came down crying. We played two more.",
-    "act": "play_string",
-    "station": "fountain",
-    "biome": "town",
-    "origin": "Jalisco, Mexico"
-  },
-  {
     "id": "son-jarocho",
     "name": "Son Jarocho",
     "who": "Jaranero",
@@ -1259,45 +791,6 @@
     "station": "stage",
     "biome": "coast",
     "origin": "Veracruz, Mexico"
-  },
-  {
-    "id": "voladores",
-    "name": "Danza de los Voladores",
-    "who": "Volador",
-    "cat": "stage",
-    "desc": "Climbs a thirty-metre pole and descends upside down on ropes, spinning thirteen times as the caporal plays flute.",
-    "why": "This Totonac rite is prayer, courage and trust in roped brothers; it is lived devotion, not a stunt.",
-    "line": "Thirteen turns each, four of us, fifty-two years. The caporal plays above us on a plate of wood.",
-    "act": "dance",
-    "station": "scaffold",
-    "biome": "forest",
-    "origin": "Veracruz, Mexico"
-  },
-  {
-    "id": "danza-tijeras",
-    "name": "Scissors Dance",
-    "who": "Danzaq",
-    "cat": "stage",
-    "desc": "Dances acrobatic challenges in Andean Peru clicking iron blades in one hand to harp and violin.",
-    "why": "Danzaq compete through feats and endurance, and the dance is tied to Quechua spiritual tradition.",
-    "line": "The scissors ring with every leap. My rival leapt higher, so I lay down and spun.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "mountain",
-    "origin": "Andes, Peru"
-  },
-  {
-    "id": "diablada",
-    "name": "Diablada",
-    "who": "Diablada Dancer",
-    "cat": "stage",
-    "desc": "Dances in a horned devil mask and jewelled costume through the streets of the Oruro carnival.",
-    "why": "The dance is a vow made by families to the Virgin; dancers return year after year at great cost and effort.",
-    "line": "The mask weighs as much as a child. I promised my mother I'd dance it seven years.",
-    "act": "dance",
-    "station": "fountain",
-    "biome": "mountain",
-    "origin": "Oruro, Bolivia"
   },
   {
     "id": "marinera",
@@ -1339,32 +832,6 @@
     "origin": "Colombia"
   },
   {
-    "id": "joropo",
-    "name": "Joropo",
-    "who": "Joropo Musician",
-    "cat": "stage",
-    "desc": "Plays llanero harp and cuatro to the stamping joropo, a singer belting cattle-plain verses.",
-    "why": "Joropo grew among cowhands of the plains; its singers improvise about horses, rivers and lovers.",
-    "line": "I sang about the river crossing my grandfather swam. Everyone had a cousin in the story.",
-    "act": "play_string",
-    "station": "campfire",
-    "biome": "plains",
-    "origin": "Venezuela and Colombia"
-  },
-  {
-    "id": "vallenato",
-    "name": "Vallenato",
-    "who": "Vallenato Accordionist",
-    "cat": "stage",
-    "desc": "Plays fast accordion with caja drum and guacharaca scraper, telling stories of the Caribbean plains in song.",
-    "why": "Vallenato began as musical news between villages; players still duel in improvised piquerias.",
-    "line": "In the piqueria he insulted my hat. I answered with a verse about his cows. We're friends.",
-    "act": "play_wind",
-    "station": "stage",
-    "biome": "plains",
-    "origin": "Colombia"
-  },
-  {
     "id": "bomba",
     "name": "Bomba",
     "who": "Bomba Dancer",
@@ -1376,32 +843,6 @@
     "station": "drums",
     "biome": "coast",
     "origin": "Puerto Rico"
-  },
-  {
-    "id": "rumba-cubana",
-    "name": "Cuban Rumba",
-    "who": "Rumbero",
-    "cat": "stage",
-    "desc": "Plays congas and claves in a backyard rumba, the singer calling and dancers flirting in guaguanco.",
-    "why": "Rumba is born in neighbourhood patios; the singer calls names of people present and the drums answer.",
-    "line": "The singer named my cousin, and she had to dance. The drums wouldn't let her sit.",
-    "act": "play_drum",
-    "station": "drums",
-    "biome": "town",
-    "origin": "Cuba"
-  },
-  {
-    "id": "son-cubano",
-    "name": "Son Cubano",
-    "who": "Sonero",
-    "cat": "stage",
-    "desc": "Sings son with tres guitar and bongo, improvising soneos against the choir's repeated chorus.",
-    "why": "The sonero improvises lines live over the montuno, playing off dancers and friends in the crowd.",
-    "line": "The chorus repeats and I make up something about the bartender. He sends over rum.",
-    "act": "sing",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Cuba"
   },
   {
     "id": "salsa-dancer",
@@ -1625,19 +1066,6 @@
     "origin": "Scotland"
   },
   {
-    "id": "uilleann-piper",
-    "name": "Uilleann Pipes",
-    "who": "Uilleann Piper",
-    "cat": "stage",
-    "desc": "Plays the bellows-blown uilleann pipes seated, elbow pumping, ornaments rolling through a slow air.",
-    "why": "Its reeds react to every room's damp and warmth, and the player tunes the instrument and phrasing live.",
-    "line": "The reeds are moody in this weather. So am I. We make it work.",
-    "act": "play_wind",
-    "station": "bench",
-    "biome": "coast",
-    "origin": "Ireland"
-  },
-  {
     "id": "rapper-sword",
     "name": "Rapper Sword Dance",
     "who": "Rapper Dancer",
@@ -1703,19 +1131,6 @@
     "origin": "Ukraine"
   },
   {
-    "id": "kolo-dance",
-    "name": "Kolo",
-    "who": "Kolo Dancer",
-    "cat": "stage",
-    "desc": "Links arms in a long Balkan kolo line, the leader waving a kerchief and calling the changing steps.",
-    "why": "The line holds everyone at a wedding, young and old; the leader reads the crowd and shifts tempo.",
-    "line": "I lead the line and look back. Grandpa is still in it, three hours in.",
-    "act": "dance",
-    "station": "fountain",
-    "biome": "hills",
-    "origin": "Balkans"
-  },
-  {
     "id": "horo-dance",
     "name": "Horo",
     "who": "Horo Dancer",
@@ -1727,19 +1142,6 @@
     "station": "fountain",
     "biome": "mountain",
     "origin": "Bulgaria"
-  },
-  {
-    "id": "calusari",
-    "name": "Calus",
-    "who": "Calusar",
-    "cat": "stage",
-    "desc": "Dances the ritual Calus in a men's group, leaping with sticks and bells to bring health at Whitsun.",
-    "why": "Calus dancers are bound by oath to their group and leader; the rite heals and blesses a specific village.",
-    "line": "We swore the oath under the flag. For nine days we dance for every house.",
-    "act": "dance",
-    "station": "fountain",
-    "biome": "plains",
-    "origin": "Romania"
   },
   {
     "id": "schuhplattler",
@@ -1885,19 +1287,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "hula-kahiko",
-    "name": "Hula Kahiko",
-    "who": "Hula Dancer",
-    "cat": "stage",
-    "desc": "Dances ancient hula to chant and ipu gourd drum, each gesture telling a story of land and ancestors.",
-    "why": "Hula is taught by a kumu in a halau; the chant and motions carry genealogy and place.",
-    "line": "My kumu says my hands are telling of rain on our valley. I learned that rain by standing in it.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "coast",
-    "origin": "Hawaii"
-  },
-  {
     "id": "slack-key-guitar",
     "name": "Slack-Key Guitar",
     "who": "Ki Ho'alu Player",
@@ -1915,8 +1304,8 @@
     "name": "Haka",
     "who": "Kapa Haka Performer",
     "cat": "stage",
-    "desc": "Performs Maori haka in a kapa haka group, stamping, slapping chest and widening the eyes in challenge.",
-    "why": "Haka expresses a group's mana and ancestry. It is performed by and for a people.",
+    "desc": "Performs Māori haka in a kapa haka group, stamping, slapping the chest and widening the eyes in challenge.",
+    "why": "Haka carries a group's mana and whakapapa; it is performed by and for a people, each line tied to their own ancestors.",
     "line": "We stamp so the ground knows us. My grandfather stood in this line once.",
     "act": "dance",
     "station": "stage",
@@ -1963,25 +1352,12 @@
     "origin": "Tahiti"
   },
   {
-    "id": "lakalaka",
-    "name": "Lakalaka",
-    "who": "Lakalaka Dancer",
-    "cat": "stage",
-    "desc": "Sings and dances in long lines, men and women gesturing poetry that honours chiefs and history.",
-    "why": "Lakalaka is community poetry and genealogy performed by whole villages together.",
-    "line": "Two hundred of us in a line. My cousin wrote the poem. My hands tell it.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "coast",
-    "origin": "Tonga"
-  },
-  {
     "id": "didgeridoo",
     "name": "Yidaki Playing",
     "who": "Yidaki Player",
     "cat": "stage",
     "desc": "Plays the yidaki with circular breathing, drone and calls underpinning song and dance.",
-    "why": "Yolngu players learn from elders, and the instrument holds deep cultural meaning beyond the sound.",
+    "why": "Yolngu players learn the yidaki from elders; its patterns belong with particular songs, clans and Country, not just the sound.",
     "line": "My uncle taught me to breathe in while I play out. Never stops, like the land.",
     "act": "play_wind",
     "station": "campfire",
@@ -2000,19 +1376,6 @@
     "station": "fountain",
     "biome": "hills",
     "origin": "Levant"
-  },
-  {
-    "id": "sufi-whirling",
-    "name": "Sema",
-    "who": "Semazen",
-    "cat": "stage",
-    "desc": "Whirls in the Mevlevi sema ceremony, right palm up to heaven, left palm down to earth, white skirt spreading.",
-    "why": "Sema is prayer in motion, learned under a sheikh. The dizziness passes through devotion, not physics.",
-    "line": "One palm takes from heaven, the other gives to earth. I am only the turning.",
-    "act": "dance",
-    "station": "shrine",
-    "biome": "town",
-    "origin": "Konya, Turkey"
   },
   {
     "id": "tanoura",
@@ -2041,32 +1404,6 @@
     "origin": "Egypt"
   },
   {
-    "id": "gnawa",
-    "name": "Gnawa Music",
-    "who": "Maalem",
-    "cat": "stage",
-    "desc": "Leads an all-night Gnawa lila on the guembri bass lute as qraqeb castanets clatter around him.",
-    "why": "The lila is a healing ritual; the maalem reads the trance of participants and chooses each song.",
-    "line": "I see her start to sway and I change the song. The qraqeb follows.",
-    "act": "play_string",
-    "station": "shrine",
-    "biome": "desert",
-    "origin": "Morocco"
-  },
-  {
-    "id": "jali-griot",
-    "name": "Griot Storytelling",
-    "who": "Jali",
-    "cat": "stage",
-    "desc": "Sings family genealogies and the epic of Sundiata with the kora, as a jali has for eight centuries.",
-    "why": "A jali is a living archive, knowing who descends from whom and singing it for the right family at the right moment.",
-    "line": "I sang your great-great-grandfather's name, and your mother stood up to dance.",
-    "act": "play_string",
-    "station": "campfire",
-    "biome": "plains",
-    "origin": "Mali and Senegal"
-  },
-  {
     "id": "kora",
     "name": "Kora Playing",
     "who": "Kora Player",
@@ -2085,7 +1422,7 @@
     "who": "Balafon Player",
     "cat": "stage",
     "desc": "Strikes a wooden-keyed balafon over gourd resonators, buzzing membranes adding a rasp to each note.",
-    "why": "The balafon carries ancient Mande music; the Sosso Bala itself is guarded by a family to this day.",
+    "why": "Mande balafon music is learned by ear inside families; the player shapes each buzzing note and answers dancers and singers live.",
     "line": "The gourds hum under the keys. I strike, and the whole yard nods.",
     "act": "play_drum",
     "station": "bench",
@@ -2124,25 +1461,12 @@
     "who": "Mbira Player",
     "cat": "stage",
     "desc": "Plucks the metal tines of the mbira inside a gourd, playing interlocking parts for a bira ceremony.",
-    "why": "Mbira music calls ancestors at night-long ceremonies; two players interlock by ear for hours.",
+    "why": "Mbira music calls ancestors at night-long bira ceremonies; two players interlock kushaura and kutsinhira by ear for hours.",
     "line": "My kushaura, his kutsinhira. Two hands that met forty years ago.",
     "act": "play_string",
     "station": "campfire",
     "biome": "plains",
     "origin": "Zimbabwe"
-  },
-  {
-    "id": "timbila",
-    "name": "Chopi Timbila",
-    "who": "Timbila Player",
-    "cat": "stage",
-    "desc": "Plays a Chopi xylophone in a large orchestra, performing long suites with dancers and poet-composers.",
-    "why": "Timbila ensembles perform new compositions about village life; the music is local news and satire.",
-    "line": "Our new song mocks the tax man. The whole village helped write it.",
-    "act": "play_drum",
-    "station": "stage",
-    "biome": "coast",
-    "origin": "Mozambique"
   },
   {
     "id": "isicathamiya",
@@ -2163,7 +1487,7 @@
     "who": "Gumboot Dancer",
     "cat": "stage",
     "desc": "Slaps and stamps on rubber gumboots in tight rhythmic teams, a dance born in the mines.",
-    "why": "Gumboot came from miners who could not speak during work; the rhythm is coded solidarity.",
+    "why": "Gumboot grew among miners on the Witwatersrand who were forbidden to talk at work; its slaps and stamps are solidarity in rhythm.",
     "line": "Slap, stamp, slap. Our grandfathers sent messages this way in the dark.",
     "act": "dance",
     "station": "stage",
@@ -2242,7 +1566,7 @@
     "cat": "stage",
     "desc": "Leads the capoeira roda on the berimbau, its rhythm deciding how the two players in the circle play.",
     "why": "The berimbau player reads the game and changes tempo; the roda's mood is set by a person's ear.",
-    "line": "I change to Sao Bento Grande and the two in the roda speed up. The bow is the boss.",
+    "line": "I switch to São Bento Grande and the two in the roda speed up. The bow is the boss.",
     "act": "play_string",
     "station": "stage",
     "biome": "coast",
@@ -2262,25 +1586,12 @@
     "origin": "Rio de Janeiro, Brazil"
   },
   {
-    "id": "frevo",
-    "name": "Frevo",
-    "who": "Frevo Dancer",
-    "cat": "stage",
-    "desc": "Dances frevo with a tiny umbrella, kicking, squatting and leaping to fast brass at carnival.",
-    "why": "Frevo's moves grew from capoeira and street rivalry; carnival crowds dance it together in the streets.",
-    "line": "The brass gets faster, the umbrella spins. My legs remember every carnival.",
-    "act": "dance",
-    "station": "fountain",
-    "biome": "coast",
-    "origin": "Recife, Brazil"
-  },
-  {
     "id": "forro",
-    "name": "Forro",
-    "who": "Forro Musician",
+    "name": "Forró",
+    "who": "Forró Musician",
     "cat": "stage",
-    "desc": "Plays accordion, zabumba drum and triangle for couples dancing forro close at June festivals.",
-    "why": "Forro is the sound of the sertao's harvest festivals; trios play to a dancing crowd they know.",
+    "desc": "Plays accordion, zabumba drum and triangle for couples dancing forró close at June festivals.",
+    "why": "Forró is the sound of the sertão's São João festivals; trios play to a dancing crowd they know by name.",
     "line": "The triangle player is my brother. We play São João every year, same square.",
     "act": "play_wind",
     "station": "stage",
@@ -2385,7 +1696,7 @@
     "cat": "stage",
     "desc": "Blows the bamboo shakuhachi in long honkyoku pieces, each breath shaped as meditation.",
     "why": "Honkyoku is breath practice; pitch bends come from tilting the head, felt inside, not read.",
-    "line": "One breath is one note. One note is one life. My teacher said that, and I believe him now.",
+    "line": "Tilt the head a hair and the note bends. My teacher could make the bamboo sigh.",
     "act": "play_wind",
     "station": "shrine",
     "biome": "forest",
@@ -2574,19 +1885,6 @@
     "origin": "South India"
   },
   {
-    "id": "qawwali",
-    "name": "Qawwali",
-    "who": "Qawwal",
-    "cat": "stage",
-    "desc": "Leads a qawwali party at a Sufi shrine, harmonium and handclaps building repetitions toward ecstasy.",
-    "why": "Qawwals extend lines as long as the listeners are moved; the music answers the trance of the room.",
-    "line": "An old man stood and swayed. We repeated that line twenty times. For him.",
-    "act": "sing",
-    "station": "shrine",
-    "biome": "plains",
-    "origin": "Punjab and Sindh"
-  },
-  {
     "id": "ghazal",
     "name": "Ghazal Singing",
     "who": "Ghazal Singer",
@@ -2637,19 +1935,6 @@
     "station": "drums",
     "biome": "farmland",
     "origin": "Punjab"
-  },
-  {
-    "id": "garba",
-    "name": "Garba",
-    "who": "Garba Dancer",
-    "cat": "stage",
-    "desc": "Dances garba and dandiya for Navratri, clapping and striking sticks in huge circles around a lamp.",
-    "why": "Garba is nine nights of a community circling the goddess's lamp; the joy is shared and devotional.",
-    "line": "Ten thousand people, one circle, and I danced with my neighbour for the first time.",
-    "act": "dance",
-    "station": "shrine",
-    "biome": "town",
-    "origin": "Gujarat, India"
   },
   {
     "id": "bharatanatyam",
@@ -2743,19 +2028,6 @@
     "origin": "Assam, India"
   },
   {
-    "id": "theyyam",
-    "name": "Theyyam",
-    "who": "Theyyam Performer",
-    "cat": "stage",
-    "desc": "Becomes a deity in a night-long ritual, face painted and wearing a vast headdress, blessing the villagers.",
-    "why": "In theyyam the performer is believed to become the god; villagers speak to him with their troubles.",
-    "line": "For one night I am the goddess. A woman told me about her sick son. I blessed him.",
-    "act": "dance",
-    "station": "shrine",
-    "biome": "forest",
-    "origin": "Kerala, India"
-  },
-  {
     "id": "erhu",
     "name": "Erhu",
     "who": "Erhu Player",
@@ -2782,32 +2054,6 @@
     "origin": "China"
   },
   {
-    "id": "guqin",
-    "name": "Guqin",
-    "who": "Guqin Player",
-    "cat": "stage",
-    "desc": "Plays the seven-string guqin, scholar's zither, its quiet sliding tones meant for one listener.",
-    "why": "The guqin is music for self-cultivation, played to a friend, not a stadium. Its scores leave room for the player.",
-    "line": "The qin is too quiet for a crowd. It's for one friend and the pine trees.",
-    "act": "play_string",
-    "station": "tea_table",
-    "biome": "mountain",
-    "origin": "China"
-  },
-  {
-    "id": "uyghur-muqam",
-    "name": "Uyghur Muqam",
-    "who": "Muqam Performer",
-    "cat": "stage",
-    "desc": "Performs the great muqam suites with satar, dutar and dap, singing and dancing in long cycles.",
-    "why": "The twelve muqam are enormous and remembered by master musicians who teach in person.",
-    "line": "There are twelve muqam and I know four. My teacher knows all twelve and still practises.",
-    "act": "play_string",
-    "station": "stage",
-    "biome": "desert",
-    "origin": "Xinjiang"
-  },
-  {
     "id": "ashiq",
     "name": "Ashiq Bard",
     "who": "Ashiq",
@@ -2819,19 +2065,6 @@
     "station": "tea_table",
     "biome": "mountain",
     "origin": "Azerbaijan"
-  },
-  {
-    "id": "manaschi",
-    "name": "Manas Recitation",
-    "who": "Manaschi",
-    "cat": "stage",
-    "desc": "Recites the vast Manas epic from memory in a trance-like chant, sometimes for days.",
-    "why": "Manaschi often describe receiving the epic in a dream; their version is unique and alive.",
-    "line": "Manas is half a million lines. I don't remember it. It comes when I start.",
-    "act": "talk",
-    "station": "tent",
-    "biome": "mountain",
-    "origin": "Kyrgyzstan"
   },
   {
     "id": "aitys",
@@ -2860,32 +2093,6 @@
     "origin": "Kazakhstan"
   },
   {
-    "id": "gusle",
-    "name": "Gusle Epic Singing",
-    "who": "Guslar",
-    "cat": "stage",
-    "desc": "Sings long heroic epics in decasyllable verse, bowing the one-string gusle on his knee.",
-    "why": "Guslars compose in performance from formulas; each telling varies, the basis of oral-formulaic theory.",
-    "line": "I never sing it the same twice. Milman Parry would have liked my uncle.",
-    "act": "play_string",
-    "station": "bench",
-    "biome": "mountain",
-    "origin": "Serbia and Montenegro"
-  },
-  {
-    "id": "rebetiko",
-    "name": "Rebetiko",
-    "who": "Rebetis",
-    "cat": "stage",
-    "desc": "Plays bouzouki and sings rebetiko in a taverna, songs of the port and hardship, a zeibekiko dancer rising.",
-    "why": "A lone dancer's zeibekiko is personal; no one claps along, out of respect for their grief.",
-    "line": "A man stood and danced alone. Nobody clapped. That's respect.",
-    "act": "play_string",
-    "station": "tea_table",
-    "biome": "coast",
-    "origin": "Greece"
-  },
-  {
     "id": "klezmer",
     "name": "Klezmer Clarinet",
     "who": "Klezmer Clarinettist",
@@ -2912,7 +2119,7 @@
     "origin": "Serbia"
   },
   {
-    "id": "hardanger-fiddle",
+    "id": "hardingfele-playing",
     "name": "Hardanger Fiddle",
     "who": "Hardingfele Player",
     "cat": "stage",
@@ -2944,7 +2151,7 @@
     "cat": "stage",
     "desc": "Plucks the Finnish kantele on the lap, its bright strings accompanying runo song and dance.",
     "why": "The kantele is tied to Kalevala tradition; players learn melodies by ear and improvise.",
-    "line": "Vainamoinen made the first one from a fish. Mine is birch. Close enough.",
+    "line": "Väinämöinen made the first one from a pike's jaw. Mine is birch. Close enough.",
     "act": "play_string",
     "station": "bench",
     "biome": "forest",
@@ -3159,19 +2366,6 @@
     "origin": "Britain"
   },
   {
-    "id": "mummers",
-    "name": "Mummers Play",
-    "who": "Mummer",
-    "cat": "stage",
-    "desc": "Performs a rough folk play door to door at Christmas, St George slain and revived by the doctor.",
-    "why": "Mummers go house to house; the play is for the neighbours who open the door.",
-    "line": "We did the play in Mrs Doyle's kitchen. The doctor revived St George and she fed us.",
-    "act": "talk",
-    "station": "stage",
-    "biome": "snow",
-    "origin": "England and Ireland"
-  },
-  {
     "id": "passion-play",
     "name": "Passion Play",
     "who": "Passion Play Actor",
@@ -3294,7 +2488,7 @@
     "who": "Contortionist",
     "cat": "stage",
     "desc": "Bends the body into impossible shapes on a pedestal, trained from childhood in Mongolian tradition.",
-    "why": "Contortion is a lifetime of daily training under a teacher; it's a human body astonishing itself.",
+    "why": "Mongolian contortion is a lifetime of daily training under one teacher, each new pose earned in the body over years.",
     "line": "My teacher stretched me every day from age six. Now I teach her granddaughter.",
     "act": "dance",
     "station": "tent",
@@ -3562,19 +2756,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "shadowgraphy",
-    "name": "Hand Shadows",
-    "who": "Shadowgraphist",
-    "cat": "stage",
-    "desc": "Makes animals and characters in a lamp's beam using only hands and fingers.",
-    "why": "Hand shadows are pure human dexterity; a rabbit becomes funny when it twitches its nose just so.",
-    "line": "Two hands, one lamp. The rabbit sniffs, and the whole room laughs.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Worldwide"
-  },
-  {
     "id": "beatboxer",
     "name": "Beatboxing",
     "who": "Beatboxer",
@@ -3822,19 +3003,6 @@
     "origin": "Ghana"
   },
   {
-    "id": "highlife",
-    "name": "Highlife Guitar",
-    "who": "Highlife Guitarist",
-    "cat": "stage",
-    "desc": "Plays bright, interlocking highlife guitar lines at a dance, horns and percussion swinging behind.",
-    "why": "Highlife grew from palm-wine bars to dance halls; players learn grooves from older bandleaders.",
-    "line": "The palm-wine bar is small and hot. Everyone knows the chorus. I play it again.",
-    "act": "play_string",
-    "station": "stage",
-    "biome": "coast",
-    "origin": "Ghana"
-  },
-  {
     "id": "palm-wine-guitar",
     "name": "Palm-Wine Music",
     "who": "Palm-Wine Guitarist",
@@ -3859,19 +3027,6 @@
     "station": "stage",
     "biome": "coast",
     "origin": "Nova Scotia, Canada"
-  },
-  {
-    "id": "inuit-drum-dance",
-    "name": "Inuit Drum Dance",
-    "who": "Qilaut Drummer",
-    "cat": "stage",
-    "desc": "Dances while striking the rim of a large frame drum, singing ajaaja songs of personal stories.",
-    "why": "Drum songs belong to people and families; they recount their own hunts and lives.",
-    "line": "This song was my grandfather's. I drum it at the feast so he's there with us.",
-    "act": "play_drum",
-    "station": "tent",
-    "biome": "snow",
-    "origin": "Inuit, Arctic"
   },
   {
     "id": "powwow-singer",
@@ -3905,7 +3060,7 @@
     "who": "Jingle Dancer",
     "cat": "stage",
     "desc": "Dances in a dress hung with rows of metal cones, its jingling a healing prayer.",
-    "why": "The jingle dress began as a healing dance given in a dream; it is danced for others' health.",
+    "why": "The jingle dress came to the Ojibwe as a healing dance received in a dream; it is still danced for the health of others.",
     "line": "I danced for my aunt in the hospital. The cones sang for her.",
     "act": "dance",
     "station": "drums",
@@ -3924,58 +3079,6 @@
     "station": "shrine",
     "biome": "town",
     "origin": "Mexico"
-  },
-  {
-    "id": "mbende-jerusarema",
-    "name": "Mbende Jerusarema",
-    "who": "Jerusarema Dancer",
-    "cat": "stage",
-    "desc": "Dances Mbende Jerusarema, a fast acrobatic dance with drums and whistles, inscribed by UNESCO.",
-    "why": "The dance is a community celebration and fertility rite, passed in villages.",
-    "line": "The drum goes and the women whistle. The men leap like moles. It's fun.",
-    "act": "dance",
-    "station": "drums",
-    "biome": "plains",
-    "origin": "Zimbabwe"
-  },
-  {
-    "id": "vimbuza",
-    "name": "Vimbuza",
-    "who": "Vimbuza Dancer",
-    "cat": "stage",
-    "desc": "Takes part in Vimbuza, a Tumbuka healing dance where drumming and dance treat spirit illness.",
-    "why": "Vimbuza is healing through community drumming and trance, shaped by healer and patient.",
-    "line": "The drums grow louder and the woman stands. The healer nods. She's getting better.",
-    "act": "dance",
-    "station": "shrine",
-    "biome": "plains",
-    "origin": "Malawi"
-  },
-  {
-    "id": "gule-wamkulu",
-    "name": "Gule Wamkulu",
-    "who": "Nyau Dancer",
-    "cat": "stage",
-    "desc": "Dances masked as an ancestral spirit in the Chewa Nyau society, at funerals and initiations.",
-    "why": "Nyau dancers belong to a secret society; their masks connect the living to the dead.",
-    "line": "Under the mask, I am an ancestor. The children run and laugh and are scared.",
-    "act": "dance",
-    "station": "shrine",
-    "biome": "plains",
-    "origin": "Malawi"
-  },
-  {
-    "id": "silbo-gomero",
-    "name": "Silbo Gomero",
-    "who": "Silbo Whistler",
-    "cat": "stage",
-    "desc": "Whistles Spanish words across ravines in Silbo Gomero, a whistled language taught in island schools.",
-    "why": "The whistled language belongs to its island; it's taught face to face and its echoes depend on valleys.",
-    "line": "I whistled to my cousin across the barranco. She whistled back that dinner was ready.",
-    "act": "play_wind",
-    "station": "sign_post",
-    "biome": "mountain",
-    "origin": "La Gomera, Spain"
   },
   {
     "id": "auctioneer-chant",
@@ -4074,7 +3177,7 @@
     "who": "Morin Khuur Player",
     "cat": "stage",
     "desc": "Plays the horsehead fiddle, its horsehair strings singing laments of the steppe.",
-    "why": "Legend and tradition shape morin khuur music; it's even played to soothe camels that reject calves.",
+    "why": "The horsehead fiddle's tunes imitate horses and wind; players learn by ear, and herders still play it to coax a camel to accept her calf.",
     "line": "I played to the camel and she let her calf drink. We both cried.",
     "act": "play_string",
     "station": "tent",
@@ -4368,19 +3471,6 @@
     "origin": "Northern England"
   },
   {
-    "id": "second-line",
-    "name": "Second Line",
-    "who": "Brass Band Musician",
-    "cat": "stage",
-    "desc": "Plays tuba or trumpet leading a New Orleans second line parade through neighbourhoods.",
-    "why": "Second lines move with the crowd that joins; the band responds to the dancers on the street.",
-    "line": "The neighbourhood followed us for two miles. Umbrellas up, handkerchiefs waving.",
-    "act": "play_wind",
-    "station": "fountain",
-    "biome": "town",
-    "origin": "New Orleans, United States"
-  },
-  {
     "id": "drum-major",
     "name": "Drum Major",
     "who": "Drum Major",
@@ -4448,9 +3538,9 @@
   {
     "id": "tango-orquesta",
     "name": "Tango Orchestra",
-    "who": "Tipica Pianist",
+    "who": "Típica Pianist",
     "cat": "stage",
-    "desc": "Plays piano in a tango orquesta tipica, marking the beat for dancers at a milonga.",
+    "desc": "Plays piano in a tango orquesta típica, marking the beat for dancers at a milonga.",
     "why": "Tango musicians watch the dance floor and swing the tempo for dancers.",
     "line": "The floor is packed. I mark the beat a little harder.",
     "act": "play_string",
@@ -4490,7 +3580,7 @@
     "who": "Egungun Masquerader",
     "cat": "stage",
     "desc": "Dances in layered cloth as an Egungun ancestral spirit, whirling to drums through the streets.",
-    "why": "Egungun masquerades embody lineage ancestors; the community recognises them.",
+    "why": "Egungun masquerades embody lineage ancestors returning; the family and drummers know the masquerader's steps and honour them.",
     "line": "Under the cloth I am an ancestor. The drummers know my steps.",
     "act": "dance",
     "station": "shrine",
@@ -4498,43 +3588,17 @@
     "origin": "Yoruba, Nigeria"
   },
   {
-    "id": "gelede",
-    "name": "Gelede",
-    "who": "Gelede Dancer",
-    "cat": "stage",
-    "desc": "Dances in carved Gelede masks honouring mothers, satirical songs commenting on the community.",
-    "why": "Gelede songs critique local behaviour; the masks honour mothers in a specific town.",
-    "line": "Our songs teased the lazy husbands. The mothers laughed loudest.",
-    "act": "dance",
-    "station": "shrine",
-    "biome": "town",
-    "origin": "Yoruba, Benin and Nigeria"
-  },
-  {
     "id": "ijele",
     "name": "Ijele Masquerade",
     "who": "Ijele Masquerader",
     "cat": "stage",
     "desc": "Dances the towering Ijele mask, several metres tall, the king of Igbo masquerades.",
-    "why": "Ijele appears only at major events, carried by one trained dancer with community support.",
+    "why": "Ijele appears only at the greatest occasions; one trained masquerader carries it, supported by a whole community's preparation.",
     "line": "The mask is taller than a house. I dance slowly. The village holds its breath.",
     "act": "dance",
     "station": "shrine",
     "biome": "town",
     "origin": "Igbo, Nigeria"
-  },
-  {
-    "id": "kankurang",
-    "name": "Kankurang",
-    "who": "Kankurang",
-    "cat": "stage",
-    "desc": "Appears as the bark-clad Kankurang, protecting initiates and keeping order in Mandinka villages.",
-    "why": "The Kankurang is a community guardian; its performance enforces local traditions.",
-    "line": "When I come out, children run. Then they giggle from the trees.",
-    "act": "dance",
-    "station": "shrine",
-    "biome": "forest",
-    "origin": "Senegal and Gambia"
   },
   {
     "id": "sega",
@@ -4548,19 +3612,6 @@
     "station": "campfire",
     "biome": "coast",
     "origin": "Mauritius"
-  },
-  {
-    "id": "maloya",
-    "name": "Maloya",
-    "who": "Maloya Singer",
-    "cat": "stage",
-    "desc": "Sings call-and-response maloya to kayamb rattles and roulèr drums at a kabar gathering.",
-    "why": "Maloya was once banned; it's a song of resistance kept alive by communities.",
-    "line": "My grandmother sang it in secret. I sing it at the kabar loud.",
-    "act": "sing",
-    "station": "campfire",
-    "biome": "coast",
-    "origin": "Reunion"
   },
   {
     "id": "maculele",

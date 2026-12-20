@@ -19,7 +19,7 @@
     "cat": "teach",
     "desc": "Takes on an apprentice for years, passing on a trade by letting them watch, try, fail and try again.",
     "why": "Tacit skill moves from hand to hand over years of shared work. The master also shapes character, not only technique.",
-    "line": "Not like that. Watch my wrist, not the tool. Again.",
+    "line": "Not like that. Watch my wrist, not the tool. Again, slower.",
     "act": "teach",
     "station": "workbench",
     "biome": "town",
@@ -83,7 +83,7 @@
     "who": "Suzuki Teacher",
     "cat": "teach",
     "desc": "Teaches toddlers violin by ear and imitation, with the parent learning alongside, as in a mother tongue.",
-    "why": "Shinichi Suzuki's method is built on the triangle of child, parent and teacher. Its core is love and imitation.",
+    "why": "Shinichi Suzuki's method rests on child, parent and teacher together; the teacher shapes the bow hold by hand and the ear by example.",
     "line": "Twinkle, twinkle, bow on the string. Mummy's turn. Now yours.",
     "act": "play_string",
     "station": "music_stand",
@@ -117,19 +117,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "scout-leader",
-    "name": "Scout Leadership",
-    "who": "Scout Leader",
-    "cat": "teach",
-    "desc": "Runs weekly meetings and camps, teaching knots, fire, first aid and responsibility to young people.",
-    "why": "Leaders give their weekends so children can try, fail and grow outdoors. Trust and example teach most.",
-    "line": "Tent pegs at forty-five degrees. Who's on washing-up? Yes, you again.",
-    "act": "teach",
-    "station": "campfire",
-    "biome": "forest",
-    "origin": "Worldwide"
-  },
-  {
     "id": "adult-literacy-tutor",
     "name": "Adult Literacy Tutoring",
     "who": "Literacy Tutor",
@@ -156,25 +143,12 @@
     "origin": "Worldwide"
   },
   {
-    "id": "griot",
-    "name": "Griot Oral History",
-    "who": "Griot",
-    "cat": "teach",
-    "desc": "Keeps family genealogies, history and praise songs from memory and passes them to the next generation.",
-    "why": "Griot lineages carry centuries of history by voice. The teaching is lifelong, inside a family.",
-    "line": "My father taught me your grandfather's name, and his father's. Listen.",
-    "act": "sing",
-    "station": "campfire",
-    "biome": "plains",
-    "origin": "West Africa"
-  },
-  {
     "id": "guild-master",
     "name": "Masterpiece Judging",
     "who": "Guild Master",
     "cat": "teach",
     "desc": "Judges a journeyman's masterpiece and admits new masters to the craft, upholding standards for the trade.",
-    "why": "Guild judgement is peer recognition by those who have spent lives in a craft. It cannot be awarded by a machine.",
+    "why": "Only people who have spent their lives in a craft can judge whether a masterpiece hides a fault; their verdict carries the trade's trust.",
     "line": "Square joints, true lines, and you hid nothing. Welcome, master.",
     "act": "examine",
     "station": "workbench",
@@ -304,7 +278,7 @@
     "who": "Reading Recovery Teacher",
     "cat": "teach",
     "desc": "Works one to one with six-year-olds who are falling behind, daily, to catch them up in reading.",
-    "why": "Marie Clay's method relies on close observation of each child's reading errors in the moment.",
+    "why": "The teacher records every slip a child makes while reading and decides, minute by minute, which cue to teach next.",
     "line": "You stopped and looked at the picture. Good detective. What word starts like that?",
     "act": "read",
     "station": "desk",
@@ -390,38 +364,12 @@
     "origin": "Muslim world"
   },
   {
-    "id": "bar-mitzvah-tutor",
-    "name": "Bar Mitzvah Tutoring",
-    "who": "Bar Mitzvah Tutor",
-    "cat": "teach",
-    "desc": "Teaches young people to chant their Torah portion for their coming-of-age ceremony.",
-    "why": "The tutor helps a nervous teenager find their voice and their place in a tradition.",
-    "line": "Just the trope, no words yet. Da-da-dum. You sound like your grandfather.",
-    "act": "sing",
-    "station": "lectern",
-    "biome": "town",
-    "origin": "Jewish diaspora"
-  },
-  {
-    "id": "vedic-chanting",
-    "name": "Vedic Chanting Teaching",
-    "who": "Vedic Teacher",
-    "cat": "teach",
-    "desc": "Teaches Vedic chants syllable by syllable, with hand gestures marking pitch, an oral tradition of millennia.",
-    "why": "UNESCO-recognised Vedic recitation survives through face-to-face repetition, teacher to student.",
-    "line": "Hand up for the high note. Repeat after me, three times each.",
-    "act": "sing",
-    "station": "shrine",
-    "biome": "town",
-    "origin": "India"
-  },
-  {
     "id": "hindustani-guru",
     "name": "Guru-Shishya Music",
     "who": "Music Guru",
     "cat": "teach",
     "desc": "Teaches raga music by daily close imitation over years, the student often living with the guru.",
-    "why": "The guru-shishya parampara passes taste, ornament and devotion. It cannot be downloaded.",
+    "why": "In the guru-shishya parampara, taste, ornament and devotion pass by daily imitation, the student absorbing how the guru approaches each note.",
     "line": "Not the note. The way into the note. Again, from Sa.",
     "act": "sing",
     "station": "music_stand",
@@ -440,19 +388,6 @@
     "station": "drums",
     "biome": "town",
     "origin": "Bali, Java"
-  },
-  {
-    "id": "tabla-teacher",
-    "name": "Tabla Teaching",
-    "who": "Tabla Teacher",
-    "cat": "teach",
-    "desc": "Teaches tabla through spoken bols and endless practice of strokes, building rhythm into the hands.",
-    "why": "Bols are recited then played. The teacher shapes the hand position and the sound by ear and touch.",
-    "line": "Say it first: dha dhin dhin dha. Now your hands say it.",
-    "act": "play_drum",
-    "station": "drums",
-    "biome": "town",
-    "origin": "India"
   },
   {
     "id": "djembe-teacher",
@@ -508,8 +443,8 @@
   },
   {
     "id": "kodaly-teacher",
-    "name": "Kodaly Music Teaching",
-    "who": "Kodaly Teacher",
+    "name": "Kodály Music Teaching",
+    "who": "Kodály Teacher",
     "cat": "teach",
     "desc": "Teaches children to read and sing music through hand signs, folk songs and movement games.",
     "why": "The method puts voice and folk song first. It is joyful, social and taught face to face.",
@@ -570,19 +505,6 @@
     "station": "stage",
     "biome": "meadow",
     "origin": "Worldwide"
-  },
-  {
-    "id": "bharatanatyam-guru",
-    "name": "Bharatanatyam Teaching",
-    "who": "Dance Guru",
-    "cat": "teach",
-    "desc": "Teaches classical dance, its rhythms, mudras and expressive storytelling, over many years.",
-    "why": "Abhinaya, the expression, is shaped by a guru demonstrating each glance and gesture.",
-    "line": "Your eyes follow your hand. Every finger tells the story. Again.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "town",
-    "origin": "Tamil Nadu, India"
   },
   {
     "id": "flamenco-teacher",
@@ -650,45 +572,6 @@
     "origin": "Japan"
   },
   {
-    "id": "capoeira-mestre",
-    "name": "Capoeira Teaching",
-    "who": "Capoeira Mestre",
-    "cat": "teach",
-    "desc": "Leads the roda, teaching the Afro-Brazilian art of movement, music and play passed down from mestres.",
-    "why": "Capoeira lineage is passed mestre to student, in the roda with berimbau and song.",
-    "line": "Ginga, keep moving. The berimbau is talking to you. Listen.",
-    "act": "dance",
-    "station": "gym_mat",
-    "biome": "coast",
-    "origin": "Brazil"
-  },
-  {
-    "id": "tai-chi-teacher",
-    "name": "Tai Chi Teaching",
-    "who": "Tai Chi Teacher",
-    "cat": "teach",
-    "desc": "Leads slow tai chi forms in parks, adjusting posture and breath for students of every age.",
-    "why": "Tai chi is shaped by a teacher's hand adjusting your weight, again and again.",
-    "line": "Sink into your heels. Your arms are moving through water. Slower.",
-    "act": "dance",
-    "station": "bench",
-    "biome": "plains",
-    "origin": "China"
-  },
-  {
-    "id": "boxing-coach",
-    "name": "Boxing Coaching",
-    "who": "Boxing Coach",
-    "cat": "teach",
-    "desc": "Trains fighters on pads and in the ring, often in community gyms that keep youth off the streets.",
-    "why": "The coach holds pads, reads fear, and is often a father figure. Gyms run on trust.",
-    "line": "Jab, jab, cross. Hands up! I see you dropping your guard.",
-    "act": "teach",
-    "station": "gym_mat",
-    "biome": "town",
-    "origin": "Worldwide"
-  },
-  {
     "id": "kalari-teacher",
     "name": "Kalaripayattu Teaching",
     "who": "Gurukkal",
@@ -700,19 +583,6 @@
     "station": "gym_mat",
     "biome": "town",
     "origin": "Kerala, India"
-  },
-  {
-    "id": "gymnastics-coach",
-    "name": "Gymnastics Coaching",
-    "who": "Gymnastics Coach",
-    "cat": "teach",
-    "desc": "Spots children through flips and handsprings, physically supporting them until they can do it alone.",
-    "why": "Spotting is literally holding a child mid-air. Trust and timing are everything.",
-    "line": "My hand is on your back. Jump, tuck, land. Yes! Now with just my fingertips.",
-    "act": "lift",
-    "station": "gym_mat",
-    "biome": "town",
-    "origin": "Worldwide"
   },
   {
     "id": "climbing-instructor",
@@ -845,19 +715,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "tennis-coach",
-    "name": "Tennis Coaching",
-    "who": "Tennis Coach",
-    "cat": "teach",
-    "desc": "Feeds balls, corrects grips and footwork, and builds tennis players from tiny tots to juniors.",
-    "why": "Spotting a wrong grip and keeping a child keen through failure is personal coaching.",
-    "line": "Racket back early. Watch the ball. Great hit! Ten more just like that.",
-    "act": "teach",
-    "station": "gym_mat",
-    "biome": "town",
-    "origin": "Worldwide"
-  },
-  {
     "id": "cricket-coach",
     "name": "Cricket Coaching",
     "who": "Cricket Coach",
@@ -968,7 +825,7 @@
     "cat": "teach",
     "desc": "Teaches throwing on the wheel, centring clay with students' hands under their own.",
     "why": "Centring is felt, not explained. The teacher's hands over the student's show the pressure.",
-    "line": "Elbows locked on your thighs. Lean in. Feel it stop wobbling? Centred.",
+    "line": "Elbows locked on your thighs. Lean in. Feel it stop wobbling? That's centred.",
     "act": "teach",
     "station": "pottery_wheel",
     "biome": "river",
@@ -1482,19 +1339,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "water-safety",
-    "name": "Water Safety Teaching",
-    "who": "Water Safety Instructor",
-    "cat": "teach",
-    "desc": "Teaches children to float, recognise rip currents and save themselves in water.",
-    "why": "Learning to survive in water comes from practising with a trusted adult.",
-    "line": "Starfish float, ears in. Rip current? Swim sideways, not back.",
-    "act": "teach",
-    "station": "lifeguard_tower",
-    "biome": "coast",
-    "origin": "Worldwide"
-  },
-  {
     "id": "big-brother-mentor",
     "name": "Youth Mentoring",
     "who": "Volunteer Mentor",
@@ -1638,30 +1482,17 @@
     "origin": "Thailand, Tibet, Myanmar"
   },
   {
-    "id": "meditation-teacher",
-    "name": "Meditation Teaching",
-    "who": "Meditation Teacher",
-    "cat": "teach",
-    "desc": "Guides students in sitting practice and answers questions from their experience.",
-    "why": "A teacher who has sat for decades knows the traps and can meet a student where they are.",
-    "line": "You noticed you wandered. That noticing is the whole practice. Good.",
-    "act": "pray",
-    "station": "gym_mat",
-    "biome": "any",
-    "origin": "Worldwide"
-  },
-  {
     "id": "language-nest",
     "name": "Language Nest Teaching",
     "who": "Kaiako",
     "cat": "teach",
-    "desc": "Immerses preschoolers in the Maori language through song and play at a kohanga reo.",
-    "why": "Kohanga reo revived te reo Maori through elders and children speaking it together.",
+    "desc": "Immerses preschoolers in te reo Māori through song, play and elders' talk at a kōhanga reo.",
+    "why": "Kōhanga reo revived te reo Māori by putting grandparents and toddlers together, speaking nothing else all day.",
     "line": "E noho, tamariki! Let's sing our waiata, all together.",
     "act": "sing",
     "station": "playground",
     "biome": "town",
-    "origin": "New Zealand"
+    "origin": "Aotearoa New Zealand"
   },
   {
     "id": "knowledge-keeper",
@@ -1677,25 +1508,12 @@
     "origin": "Indigenous North America"
   },
   {
-    "id": "kumu-hula",
-    "name": "Hula Teaching",
-    "who": "Kumu Hula",
-    "cat": "teach",
-    "desc": "Teaches hula and its chants in a halau, passing on genealogy, story and protocol.",
-    "why": "A kumu's lineage and chants are given in person. Hula cannot be learned from data.",
-    "line": "Your hands are the rain. Your hips are the waves. Mua, again.",
-    "act": "dance",
-    "station": "stage",
-    "biome": "coast",
-    "origin": "Hawaii"
-  },
-  {
     "id": "wayfinding-teacher",
     "name": "Wayfinding Teaching",
     "who": "Master Navigator",
     "cat": "teach",
     "desc": "Teaches celestial navigation without instruments, reading stars, swells and birds.",
-    "why": "Mau Piailug's knowledge survives because he chose to teach. It is felt at sea.",
+    "why": "Mau Piailug chose to teach outside his island; star paths and swells are learned at sea beside a navigator, not from a book.",
     "line": "Lie in the hull and feel the swell. That one comes from the north.",
     "act": "row",
     "station": "boat",
@@ -1760,7 +1578,7 @@
     "who": "Private Tutor",
     "cat": "teach",
     "desc": "Works with one student at a time, finding the gaps in their understanding and filling them.",
-    "why": "Bloom's two-sigma effect: one-to-one human tutoring transforms results. The bond does it.",
+    "why": "One-to-one tutoring works because the tutor watches the pencil stop, finds the exact misunderstanding and rebuilds from there.",
     "line": "Let's go back to where it stopped making sense. There. That's the gap.",
     "act": "teach",
     "station": "desk",
@@ -1929,7 +1747,7 @@
     "who": "Boat School Teacher",
     "cat": "teach",
     "desc": "Teaches children on solar-powered boats that pick them up from flooded villages.",
-    "why": "Shidhulai's boats bring a teacher to children the floods would otherwise cut off.",
+    "why": "Boat schools bring a teacher to children the monsoon floods would cut off; the lesson travels to them through the water.",
     "line": "All aboard! Today we learn about the rains, on the river itself.",
     "act": "teach",
     "station": "boat",
@@ -1976,25 +1794,12 @@
     "origin": "Worldwide"
   },
   {
-    "id": "stained-glass-teacher",
-    "name": "Stained Glass Teaching",
-    "who": "Glass Teacher",
-    "cat": "teach",
-    "desc": "Teaches cutting glass, leading and soldering panels in evening classes.",
-    "why": "Scoring glass right is a feel for pressure that a teacher shows hand to hand.",
-    "line": "One firm score. Hear it sing? Now snap.",
-    "act": "teach",
-    "station": "workbench",
-    "biome": "town",
-    "origin": "Worldwide"
-  },
-  {
     "id": "sushi-apprenticeship",
     "name": "Sushi Apprenticeship",
     "who": "Itamae",
     "cat": "teach",
     "desc": "Trains apprentices for years in rice, knife and fish, before they may make sushi for guests.",
-    "why": "Shokunin apprenticeship builds skill and attitude over years under a master's eye.",
+    "why": "Years of rice and knife work under a master's eye build the hands and the attitude before an apprentice may serve a guest.",
     "line": "Rice first. For three years, rice. Then we talk about fish.",
     "act": "cook",
     "station": "kitchen",
@@ -2007,7 +1812,7 @@
     "who": "Master Luthier",
     "cat": "teach",
     "desc": "Teaches apprentices to carve violin tops by tapping and listening to the wood.",
-    "why": "Cremona's craft is UNESCO heritage, passed bench to bench by ear and hand.",
+    "why": "An apprentice learns graduation by the master tapping a plate and saying not yet; the ear for wood is passed bench to bench.",
     "line": "Tap it. Hear that? Not yet. Thinner, here, by the f-hole.",
     "act": "teach",
     "station": "workbench",
@@ -2020,25 +1825,12 @@
     "who": "Falconry Mentor",
     "cat": "teach",
     "desc": "Sponsors an apprentice falconer for years, teaching trapping, manning and flying a hawk.",
-    "why": "Falconry is UNESCO-listed heritage, learned through long apprenticeship with a living bird.",
+    "why": "An apprentice learns to man and fly a hawk over seasons beside a mentor who reads the bird's weight, mood and readiness.",
     "line": "Glove up, still arm. Let her settle. Don't look at her eyes yet.",
     "act": "tend_animal",
     "station": "animal_pen",
     "biome": "hills",
     "origin": "Worldwide"
-  },
-  {
-    "id": "sheepdog-trainer",
-    "name": "Sheepdog Handling",
-    "who": "Sheepdog Trainer",
-    "cat": "teach",
-    "desc": "Teaches handlers and young collies the whistles and flanks to gather sheep across a hillside.",
-    "why": "Reading dog and sheep together is decades of field judgement taught person to person.",
-    "line": "Away to me! Lie down. Walk up, steady. See how she works now?",
-    "act": "teach",
-    "station": "animal_pen",
-    "biome": "hills",
-    "origin": "Britain, Worldwide"
   },
   {
     "id": "gurukul-teacher",
@@ -2130,19 +1922,6 @@
     "station": "tea_table",
     "biome": "town",
     "origin": "Worldwide"
-  },
-  {
-    "id": "nippers-coach",
-    "name": "Lifesaving Club Coaching",
-    "who": "Lifesaving Coach",
-    "cat": "teach",
-    "desc": "Trains Nippers, young surf lifesavers, in beach rescue, board paddling and surf awareness.",
-    "why": "Surf clubs pass beach skills through volunteers, generation to generation.",
-    "line": "Flags up, Nippers! Run in, dive under, read the rip. Who's first?",
-    "act": "teach",
-    "station": "lifeguard_tower",
-    "biome": "coast",
-    "origin": "Australia"
   },
   {
     "id": "cycling-teaching",
@@ -2249,45 +2028,6 @@
     "origin": "Ireland"
   },
   {
-    "id": "erhu-teacher",
-    "name": "Erhu Teaching",
-    "who": "Erhu Teacher",
-    "cat": "teach",
-    "desc": "Teaches the two-stringed Chinese fiddle, its sliding pitch and singing tone.",
-    "why": "Erhu tone comes from a teacher's ear guiding each slide and vibrato.",
-    "line": "The bow lives between the strings. Slide up, slowly, like a sigh.",
-    "act": "play_string",
-    "station": "music_stand",
-    "biome": "town",
-    "origin": "China"
-  },
-  {
-    "id": "koto-teacher",
-    "name": "Koto Teaching",
-    "who": "Koto Teacher",
-    "cat": "teach",
-    "desc": "Teaches the thirteen-string koto, plucked with ivory picks, in traditional schools.",
-    "why": "Koto is taught in iemoto schools, teacher to student, nuance by nuance.",
-    "line": "Picks on, thumb first. Press behind the bridge to bend the note.",
-    "act": "play_string",
-    "station": "music_stand",
-    "biome": "town",
-    "origin": "Japan"
-  },
-  {
-    "id": "mridangam-teacher",
-    "name": "Mridangam Teaching",
-    "who": "Mridangam Guru",
-    "cat": "teach",
-    "desc": "Teaches the double-headed drum of Carnatic music through spoken syllables and practice.",
-    "why": "Rhythmic cycles are absorbed through solkattu and repeated with a guru.",
-    "line": "Ta ka dhi mi. Say it. Now play it. Again, faster.",
-    "act": "play_drum",
-    "station": "drums",
-    "biome": "town",
-    "origin": "South India"
-  },
-  {
     "id": "conducting-masterclass",
     "name": "Conducting Teaching",
     "who": "Conducting Teacher",
@@ -2311,19 +2051,6 @@
     "act": "paint",
     "station": "easel",
     "biome": "town",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "weaving-apprenticeship",
-    "name": "Weaving Apprenticeship",
-    "who": "Master Weaver",
-    "cat": "teach",
-    "desc": "Teaches loom weaving, warping and patterns to apprentices over seasons.",
-    "why": "Tension, rhythm and pattern are learned at a master's loom, hand beside hand.",
-    "line": "Beat it firm, not hard. Count the threads. Your pattern is coming.",
-    "act": "weave",
-    "station": "loom",
-    "biome": "meadow",
     "origin": "Worldwide"
   },
   {
@@ -2457,19 +2184,6 @@
     "origin": "Alps, Worldwide"
   },
   {
-    "id": "stone-carving-teacher",
-    "name": "Stone Carving Teaching",
-    "who": "Carving Teacher",
-    "cat": "teach",
-    "desc": "Teaches letter cutting and carving in stone, mallet and chisel, by demonstration.",
-    "why": "Stone forgives nothing. The angle and rhythm are shown by a carver beside you.",
-    "line": "Mallet light, chisel at thirty degrees. Listen to the stone ring.",
-    "act": "chisel",
-    "station": "stone_block",
-    "biome": "hills",
-    "origin": "Worldwide"
-  },
-  {
     "id": "thatching-apprenticeship",
     "name": "Thatching Apprenticeship",
     "who": "Master Thatcher",
@@ -2535,45 +2249,6 @@
     "origin": "Commonwealth"
   },
   {
-    "id": "lacemaking-teaching",
-    "name": "Bobbin Lace Teaching",
-    "who": "Lace Teacher",
-    "cat": "teach",
-    "desc": "Teaches bobbin lace on a pillow, crossing and twisting dozens of bobbins in patterns.",
-    "why": "Lace patterns pass teacher to student in guilds and clubs, by the hands.",
-    "line": "Cross, twist, cross. Pin it. Look, your first ground stitch.",
-    "act": "weave",
-    "station": "bench",
-    "biome": "town",
-    "origin": "Belgium, Europe"
-  },
-  {
-    "id": "shoemaking-teaching",
-    "name": "Shoemaking Teaching",
-    "who": "Cobbler Teacher",
-    "cat": "teach",
-    "desc": "Teaches handsewn shoemaking, lasting, welting and stitching with awl and thread.",
-    "why": "Shoemaking skill passes by watching and doing beside a master.",
-    "line": "Pull the leather over the last, firm. Tack it. Your first shoe.",
-    "act": "teach",
-    "station": "cobbler_bench",
-    "biome": "town",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "spinning-teacher",
-    "name": "Spinning Teaching",
-    "who": "Spinning Teacher",
-    "cat": "teach",
-    "desc": "Teaches spinning on drop spindle and wheel, drafting fibre into even yarn.",
-    "why": "Drafting is a hand feel taught by a spinner guiding your fingers.",
-    "line": "Let the twist run up. Pinch, pull back. See? Yarn.",
-    "act": "spin",
-    "station": "spinning_wheel",
-    "biome": "meadow",
-    "origin": "Worldwide"
-  },
-  {
     "id": "geology-field-tutor",
     "name": "Geology Field Teaching",
     "who": "Field Tutor",
@@ -2613,19 +2288,6 @@
     "origin": "Worldwide"
   },
   {
-    "id": "fishing-teaching",
-    "name": "Fly Fishing Teaching",
-    "who": "Fly Fishing Guide",
-    "cat": "teach",
-    "desc": "Teaches casting and reading rivers, where fish hold and what flies they take.",
-    "why": "Casting rhythm and reading water come from a guide watching your line.",
-    "line": "Ten o'clock, two o'clock. Pause. Let it unroll. There, beautiful.",
-    "act": "fish",
-    "station": "dock",
-    "biome": "river",
-    "origin": "Worldwide"
-  },
-  {
     "id": "foraging-teaching",
     "name": "Foraging Teaching",
     "who": "Foraging Guide",
@@ -2637,45 +2299,6 @@
     "station": "garden_plot",
     "biome": "forest",
     "origin": "Worldwide"
-  },
-  {
-    "id": "cheese-teaching",
-    "name": "Cheesemaking Classes",
-    "who": "Cheese Teacher",
-    "cat": "teach",
-    "desc": "Teaches curd cutting, draining and pressing, and how to judge a clean break.",
-    "why": "The clean break is felt with a finger. A cheesemaker shows you how.",
-    "line": "Finger in, lift. See it split clean? Cut the curd now.",
-    "act": "teach",
-    "station": "cheese_press",
-    "biome": "farmland",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "butchery-teaching",
-    "name": "Butchery Teaching",
-    "who": "Master Butcher",
-    "cat": "teach",
-    "desc": "Teaches whole-animal butchery, seams and cuts by demonstration with knife and saw.",
-    "why": "Following muscle seams is learned by watching and doing beside a butcher.",
-    "line": "Follow the seam, don't cut through. The meat tells you where.",
-    "act": "teach",
-    "station": "butcher_block",
-    "biome": "town",
-    "origin": "Worldwide"
-  },
-  {
-    "id": "cellar-master-mentor",
-    "name": "Winemaking Mentorship",
-    "who": "Cellar Master",
-    "cat": "teach",
-    "desc": "Teaches apprentices to taste, blend and judge wines in the cellar over seasons.",
-    "why": "Taste and judgement are trained by tasting beside a master.",
-    "line": "Taste it. Too young. Remember it, and taste again next month.",
-    "act": "teach",
-    "station": "barrels",
-    "biome": "farmland",
-    "origin": "France, Worldwide"
   },
   {
     "id": "first-words-teaching",
@@ -2741,18 +2364,5 @@
     "station": "fountain",
     "biome": "town",
     "origin": "Worldwide"
-  },
-  {
-    "id": "dry-stone-walling-teacher",
-    "name": "Dry Stone Walling Teaching",
-    "who": "Waller",
-    "cat": "teach",
-    "desc": "Teaches dry stone walling on hillsides, choosing stones by eye and placing them without mortar.",
-    "why": "Picking the right stone is judgement taught by an old waller on the hill.",
-    "line": "One over two, two over one. Hearting in the middle. Never a running joint.",
-    "act": "teach",
-    "station": "stone_block",
-    "biome": "hills",
-    "origin": "Britain, Ireland"
   }
 ]
