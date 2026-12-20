@@ -300,6 +300,10 @@ class Game {
     const q = this.qualityFor();
     this.renderer = new Renderer(this.canvas, q);
     this.scene = this.renderer.scene;
+    // glow halos follow the same sorted list of nearby emitters that feeds the point lights
+    this.lightCand = this.lightCand || [];
+    this.renderer.glowList = this.lightCand;
+    this.renderer.groundAt = (x, z) => this.world.surface(Math.floor(x), Math.floor(z));
     const A = this.assets;
     U.uCloud.value = makeCloudTexture();
     U.uTileCell.value.set(A.tiles.cell / A.tiles.w, A.tiles.cell / A.tiles.h);
@@ -659,22 +663,26 @@ class Game {
   }
   gpuBegin() {
     const T = this.gt;
-    if (!T || T.active || !T.free.length) return;
+    if (!T) return;
+    this.gpuPoll();
+    if (T.active || !T.free.length) return;
     try { const q = T.free.pop(); T.gl.beginQuery(T.ext.TIME_ELAPSED_EXT, q); T.active = q; } catch { this.gt = null; }
   }
   gpuEnd() {
     const T = this.gt;
     if (!T || !T.active) return;
+    try { T.gl.endQuery(T.ext.TIME_ELAPSED_EXT); T.q.push(T.active); T.active = null; } catch { this.gt = null; }
+  }
+  // collect finished timings (they arrive a frame or two late)
+  gpuPoll() {
+    const T = this.gt, gl = T.gl;
     try {
-      T.gl.endQuery(T.ext.TIME_ELAPSED_EXT); T.q.push(T.active); T.active = null;
-      // collect finished results (a frame or two late)
-      const gl = T.gl;
       while (T.q.length && gl.getQueryParameter(T.q[0], gl.QUERY_RESULT_AVAILABLE)) {
         const q = T.q.shift();
         const disjoint = gl.getParameter(T.ext.GPU_DISJOINT_EXT);
         const ns = gl.getQueryParameter(q, gl.QUERY_RESULT);
         T.free.push(q);
-        if (!disjoint) { this.fps.gpu += ns / 1e6; this.fps.gpuN++; }
+        if (!disjoint) { this.fps.gpu += ns / 1e6; this.fps.gpuN++; this.gpuMs = ns / 1e6; }
       }
     } catch { this.gt = null; }
   }

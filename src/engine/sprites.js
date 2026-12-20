@@ -48,7 +48,9 @@ export class SpriteBatch {
     mesh.instanceMatrix = new THREE.InstancedBufferAttribute(this.mat, 16);
     mesh.instanceMatrix.setUsage(usage);
     mesh.castShadow = this.shadows;
-    mesh.receiveShadow = false;
+    // static scenery takes shadows (sampled at the sprite base by the material); per-frame
+    // batches do not need the extra shadow lookups
+    mesh.receiveShadow = !this.dynamic && SpriteBatch.staticShadows;
     if (this.depthMaterial) mesh.customDepthMaterial = this.depthMaterial;
     mesh.frustumCulled = false;
     mesh.count = 0;
@@ -165,3 +167,4 @@ export class SpriteBatch {
     this.mesh.dispose();
   }
 }
+SpriteBatch.staticShadows = true;
