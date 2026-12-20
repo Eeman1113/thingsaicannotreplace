@@ -68,7 +68,11 @@ img.px, .px { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 /* ---------- title ---------- */
 #title { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
-#title .logo-wrap { position: relative; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.25)); animation: bob 5s ease-in-out infinite; }
+#title .logo-wrap { position: relative; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.25)); animation: logoIn 1.3s cubic-bezier(.2, 1.35, .4, 1) both, bob 5s ease-in-out 1.3s infinite; }
+@keyframes logoIn { 0% { opacity: 0; transform: translateY(-60px) scale(0.86); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+#title .tag, #title .menu, #title .foot { animation: fadeUp 0.8s ease-out both; }
+#title .tag { animation-delay: 0.9s; } #title .menu { animation-delay: 1.2s; } #title .foot { animation-delay: 1.6s; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 #title .logo-wrap img { display: block; image-rendering: pixelated; }
 #title .shine { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   background: linear-gradient(105deg, transparent 0 42%, rgba(255, 252, 220, 0.85) 48%, transparent 54% 100%); background-size: 300% 100%; animation: shine 6s ease-in-out infinite; }
@@ -106,7 +110,7 @@ img.px, .px { image-rendering: pixelated; image-rendering: crisp-edges; }
 
 /* speech bubbles anchored to villagers */
 .say { position: fixed; transform: translate(-50%, -100%); background: #fffaf0; color: var(--ink); font-size: 15px; padding: 3px 9px 5px;
-  border: 3px solid #2b1d14; border-radius: 2px; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  border: 3px solid #2b1d14; border-radius: 2px; width: max-content; max-width: 230px; text-align: center; line-height: 1.15; pointer-events: none;
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); }
 .say::after { content: ""; position: absolute; left: 50%; bottom: -9px; margin-left: -5px; border: 5px solid transparent; border-top-color: #2b1d14; }
 .nameplate { position: fixed; transform: translate(-50%, -100%); font-size: 14px; color: #fff; text-shadow: 0 2px 0 #000, 0 0 3px #000; pointer-events: none; white-space: nowrap; }

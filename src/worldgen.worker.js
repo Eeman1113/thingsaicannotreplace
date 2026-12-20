@@ -478,7 +478,9 @@ function generate({ seed, entries, foot, decoKinds }) {
     if (!s.camp) {
       // plaza
       const pr = 3;
-      for (let oy = -pr; oy <= pr; oy++) for (let ox = -pr; ox <= pr; ox++) if (ox * ox + oy * oy <= pr * pr + 1) paint(s.x + ox, s.y + oy, G.PLAZA);
+      const bz = biome[s.y * W + s.x];
+      const plazaG = bz === B.SNOW || bz === B.TUNDRA ? G.GRAVEL : bz === B.DESERT || bz === B.BEACH || bz === B.SAVANNA ? G.SAND : G.PLAZA;
+      for (let oy = -pr; oy <= pr; oy++) for (let ox = -pr; ox <= pr; ox++) if (ox * ox + oy * oy <= pr * pr + 1) paint(s.x + ox, s.y + oy, plazaG);
       // plaza features
       props.push({ kind: "wayshrine", x: s.x, y: s.y - 1, s: s.id, e: -1 });
       reserve(s.x, s.y - 1, 1, 1, F_RESERVED | F_BLOCK);
@@ -492,7 +494,7 @@ function generate({ seed, entries, foot, decoKinds }) {
         if (!occupied(fx2, fy2, 1, 1)) { props.push({ kind: fl, x: fx2, y: fy2, s: s.id, e: -1 }); reserve(fx2, fy2, 1, 1, F_RESERVED | F_BLOCK); }
       }
       // cross streets
-      const streetG = biome[s.y * W + s.x] === B.DESERT || biome[s.y * W + s.x] === B.BEACH ? G.SAND : biome[s.y * W + s.x] === B.SNOW ? G.GRAVEL : G.PATH;
+      const streetG = bz === B.DESERT || bz === B.BEACH || bz === B.SAVANNA ? G.SAND : bz === B.SNOW || bz === B.TUNDRA ? G.GRAVEL : G.PATH;
       for (let d = pr + 1; d <= R + 1; d++) {
         paint(s.x + d, s.y, streetG); paint(s.x - d, s.y, streetG); paint(s.x, s.y + d, streetG); paint(s.x, s.y - d, streetG);
         for (const [xx, yy] of [[s.x + d, s.y], [s.x - d, s.y], [s.x, s.y + d], [s.x, s.y - d]]) flags[yy * W + xx] |= F_ROAD | F_RESERVED;
