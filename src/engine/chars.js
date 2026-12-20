@@ -32,13 +32,14 @@ export class CharDrawer {
     if (!A) return;
     const f = this.frameOf(name, c.animT);
     const cell = this.cell, TW = this.TW, TH = this.TH;
-    const flip = !!c.flip;
+    const hd = this.J.head && this.J.head[name] ? this.J.head[name][f] || this.J.head[name][0] : null;
+    // only side-facing frames are mirrored: a mirrored front or back view would flip the baked
+    // top-left lighting and any asymmetric detail, and its overlays with it
+    const flip = !!c.flip && (hd ? hd[2] === "side" : !/_(down|up)$/.test(name) && name !== "sleep");
     // body
     batch.addRect((A.x + f * cell) / TW, A.y / TH, cell / TW, cell / TH, cell, cell, this.ax, this.ay, c.x, c.y, c.z, flip, c.pal, c.alpha);
     // overlays
-    if (!this.O) return;
-    const hd = this.J.head && this.J.head[name] ? this.J.head[name][f] || this.J.head[name][0] : null;
-    if (!hd) return;
+    if (!this.O || !hd) return;
     const [hx, hy, facing] = hd;
     const hat = c.hat ? this.hats[c.hat] : null;
     const layers = [];

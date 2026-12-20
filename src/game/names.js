@@ -46,4 +46,13 @@ export function nameFor(origin, r) {
   const p = poolFor(origin);
   return p[Math.floor(r * p.length) % p.length];
 }
+// a name nobody else in the same village already has (falls back to the world pool, then numbers)
+export function uniqueName(origin, r, used) {
+  const p = poolFor(origin);
+  const start = Math.floor(r * p.length) % p.length;
+  for (let k = 0; k < p.length; k++) { const n = p[(start + k) % p.length]; if (!used.has(n)) { used.add(n); return n; } }
+  const s2 = Math.floor(r * ALL.length) % ALL.length;
+  for (let k = 0; k < ALL.length; k++) { const n = ALL[(s2 + k * 7) % ALL.length]; if (!used.has(n)) { used.add(n); return n; } }
+  return p[start];
+}
 export const ANY_NAMES = ALL;
