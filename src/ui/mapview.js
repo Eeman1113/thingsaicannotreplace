@@ -292,10 +292,31 @@ export class MapView {
     const night = g.clock.night;
     if (night > 0.02) { ctx.fillStyle = `rgba(16,24,60,${night * 0.45})`; ctx.fillRect(0, 0, Wc, Hc); }
     // villagers: every one of them, moving along their day
-    this.dotsT -= 1;
     const npcs = g.npcs.list;
+    if (!big) {
+      // minimap: only villagers of the settlements in view (a few dozen), not all of them
+      const md = this.miniDots || (this.miniDots = []);
+      md.length = 0;
+      const hr = g.clock.hour, rain = g.weather.raining;
+      for (const s of g.world.settlements) {
+        if (s.x + s.r < x0 - 4 || s.y + s.r < y0 - 4 || s.x - s.r > x0 + vw + 4 || s.y - s.r > y0 + vh + 4) continue;
+        for (const p of g.npcs.rosterOf(s.id)) {
+          if (p.active) { if (!p.hidden) md.push(p.x, p.z); continue; }
+          const a = g.npcs.approxPos(p, hr, rain);
+          if (a.kind !== "sleep") md.push(a.x, a.y);
+        }
+      }
+      ctx.fillStyle = night > 0.5 ? "#ffe08a" : "#ffd25a";
+      for (let i = 0; i < md.length; i += 2) {
+        const sx = (md[i] - x0) * z, sy = (md[i + 1] - y0) * z;
+        if (sx < 0 || sy < 0 || sx > Wc || sy > Hc) continue;
+        ctx.fillRect(sx | 0, sy | 0, 1, 1);
+      }
+      return;
+    }
+    this.dotsT -= 1;
     if (this.dotsT <= 0 || this.dots.length !== npcs.length * 2) {
-      this.dotsT = big ? 2 : 6;
+      this.dotsT = 2;
       if (this.dots.length !== npcs.length * 2) this.dots = new Float32Array(npcs.length * 2);
       const hr = g.clock.hour, rain = g.weather.raining;
       for (let i = 0; i < npcs.length; i++) {
