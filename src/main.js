@@ -351,7 +351,7 @@ class Game {
         this.applyLights(q);
         this.particles.quality = q.particles;
         if (this.chunks.radius !== q.radius) { this.chunks.radius = q.radius; this.stream.key = -1; }
-        this.fps.grace = Math.max(this.fps.grace, 3);
+        this.fps.grace = Math.max(this.fps.grace, 5);
       }
     }
     writeSettings(s);
@@ -696,7 +696,9 @@ class Game {
     const f = this.fps;
     const reset = () => { f.win = 0; f.n = 0; f.bad = 0; f.cpu = 0; f.gpu = 0; f.gpuN = 0; };
     if (this.settings.quality !== "auto") { reset(); return; }
-    if (f.grace > 0) { f.grace -= dt; reset(); return; }
+    // ignore the moments that are slow by design: after a quality change (shaders recompile),
+    // a teleport, or while a burst of chunks streams in behind the fade
+    if (f.grace > 0 || this.stream.urgent || this.holdFade > 0) { f.grace -= dt; reset(); return; }
     const slot = this.vsync * this.vsyncN;
     f.win += dt; f.n++; f.cpu += cpuMs;
     if (dt * 1000 > slot * 1.45 || cpuMs > slot * 0.9) f.bad++;
