@@ -85,7 +85,7 @@ class Game {
     this.assetsUrl = (p) => url(p);
     this.tmpV = new THREE.Vector3();
     this.tmpP = { x: 0, y: 0, z: 0 };
-    this.fps = { level: 0, ceil: 0, win: 0, bad: 0, n: 0, good: 0, grace: 4, gpu: 0, gpuN: 0, fails: [0, 0, 0, 0] };
+    this.fps = { level: 0, win: 0, bad: 0, n: 0, cpu: 0, good: 0, hot: 0, grace: 4, gpu: 0, gpuN: 0, fails: [0, 0, 0, 0] };
     this.frameCb = (t) => this.frame(t);
     this.vsync = 16.67; this.vsyncN = 1; this.vsyncWant = 1; this.skipK = 0; this.lastRaf = 0; this.vsyncT = 500;
     this.vsyncBuf = new Float32Array(90); this.vsyncTmp = new Float32Array(90); this.vsyncI = 0; this.vsyncC = 0;
@@ -119,9 +119,10 @@ class Game {
     const tier = guessTier(test);
     try { test.getExtension("WEBGL_lose_context")?.loseContext(); } catch { /* fine */ }
     this.gpuName = tier.name;
+    // start from last visit's level, one step more hopeful (a busy moment last time should not
+    // condemn this machine to potato forever), but never above the GPU guess
     const saved = this.settings.autoLevel;
-    this.fps.level = Number.isInteger(saved) && saved >= 0 && saved < LEVELS.length ? saved : tier.tier;
-    this.fps.ceil = Math.min(this.fps.level, tier.tier);
+    this.fps.level = Number.isInteger(saved) && saved >= 0 && saved < LEVELS.length ? Math.max(tier.tier, saved - 1) : tier.tier;
     this.assets = new Assets();
     const loadingEl = document.createElement("div");
     loadingEl.id = "loading";
@@ -678,21 +679,28 @@ class Game {
     } catch { this.gt = null; }
   }
 
-  // Auto quality. Every 2 s: if more than a fifth of frames missed their slot (or the GPU is
-  // nearly saturated) drop a level. After 20 s of comfortable frames with plenty of GPU
-  // headroom try one level up, but never back to a level that already failed twice.
+  // Auto quality. In 2 s windows: when more than a fifth of frames miss their slot (or the GPU
+  // is nearly saturated) for two windows running, drop a level. If the GPU timer shows plenty of
+  // headroom and our own CPU work is small, missed frames are someone else's (another app, the
+  // compositor) and lowering our quality would not help, so we hold. After 20 s of comfortable
+  // frames try one level up, but never back to a level that already failed twice.
   adaptQuality(dt, cpuMs) {
     const f = this.fps;
-    if (this.settings.quality !== "auto") { f.win = 0; f.n = 0; f.bad = 0; f.gpu = 0; f.gpuN = 0; return; }
-    if (f.grace > 0) { f.grace -= dt; f.win = 0; f.n = 0; f.bad = 0; f.gpu = 0; f.gpuN = 0; return; }
+    const reset = () => { f.win = 0; f.n = 0; f.bad = 0; f.cpu = 0; f.gpu = 0; f.gpuN = 0; };
+    if (this.settings.quality !== "auto") { reset(); return; }
+    if (f.grace > 0) { f.grace -= dt; reset(); return; }
     const slot = this.vsync * this.vsyncN;
-    f.win += dt; f.n++;
+    f.win += dt; f.n++; f.cpu += cpuMs;
     if (dt * 1000 > slot * 1.45 || cpuMs > slot * 0.9) f.bad++;
     if (f.win < 2) return;
-    const badR = f.bad / Math.max(1, f.n), gpu = f.gpuN ? f.gpu / f.gpuN : -1;
-    f.win = 0; f.n = 0; f.bad = 0; f.gpu = 0; f.gpuN = 0;
-    const hot = badR > 0.2 || gpu > slot * 0.92;
+    const badR = f.bad / Math.max(1, f.n), gpu = f.gpuN ? f.gpu / f.gpuN : -1, cpu = f.cpu / Math.max(1, f.n);
+    reset();
+    const notUs = gpu >= 0 && gpu < slot * 0.45 && cpu < slot * 0.5;
+    const hotNow = (badR > 0.2 && !notUs) || gpu > slot * 0.92;
+    f.hot = hotNow ? f.hot + 1 : 0;
+    const hot = f.hot >= 2 || (hotNow && badR > 0.6 && !notUs);
     if (hot && f.level < LEVELS.length - 1) {
+      f.hot = 0;
       f.fails[f.level]++;
       f.level++; f.good = 0;
       this.onAutoLevel("lower", badR, gpu);
