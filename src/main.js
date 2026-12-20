@@ -605,6 +605,8 @@ class Game {
         this.ui.toast("You helped out", `${p.name} showed you ${e.name.toLowerCase()}. It is harder than it looks.`, this.ui.kit.icon("star", 24));
         this.save();
       }
+      // hand the villager back to their own day
+      try { this.npcs.decide(p); } catch { /* brain will re-plan on its next tick */ }
     }, 4300);
   }
 
