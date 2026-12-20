@@ -102,6 +102,8 @@ export class Assets {
       for (let k = 0; k < f; k++) ctx.drawImage(it.src, it.sx + k * (fw + gap), it.sy, fw, it.h, it.px + k * fw, it.py, fw, it.h);
     }
     this.spriteTex = nearestTex(cv);
+    // linear + the pixel-art AA sampler in the shader = crisp texels without shimmer
+    this.spriteTex.magFilter = this.spriteTex.minFilter = THREE.LinearFilter;
     this.spriteCanvas = cv;
     for (const it of items) {
       const s = it.meta, frames = s.frames || 1;
@@ -126,6 +128,7 @@ export class Assets {
     // ---- tiles ----
     if (tiles) {
       this.tilesTex = nearestTex(tiles.img);
+      this.tilesTex.magFilter = this.tilesTex.minFilter = THREE.LinearFilter;
       const tj = tiles.json, cell = tj.tile || 16;
       const cols = tiles.img.width / cell, rows = tiles.img.height / cell;
       this.tiles = { json: tj, cell, cols, rows, w: tiles.img.width, h: tiles.img.height, map: new Map(), groups: new Map() };

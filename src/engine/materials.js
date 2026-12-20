@@ -35,11 +35,28 @@ function common(shader) {
 }
 
 // ---------- ground / terrain ----------
+const PX = `
+  // pixel-art AA sampling: texels stay crisp, but texel edges get a one-screen-pixel blend.
+  // This stops the shimmer/crawl ("moving roof tiles") when a texel is not exactly one screen
+  // pixel (sloped roofs, perspective). box = allowed uv rect so atlas neighbours never bleed in.
+  uniform vec2 uTexSize;
+  vec2 pxaa(vec2 uv, vec4 box) {
+    vec2 p = uv * uTexSize;
+    vec2 seam = floor(p + 0.5);
+    vec2 d = max(fwidth(p), vec2(1e-4));
+    p = seam + clamp((p - seam) / d, -0.5, 0.5);
+    p = clamp(p, box.xy * uTexSize + 0.5, box.zw * uTexSize - 0.5);
+    return p / uTexSize;
+  }
+`;
+
 export function makeGroundMaterial(tilesTex) {
   const m = new THREE.MeshLambertMaterial({ map: tilesTex });
   m.defines = { USE_CLOUDS: "" };
   m.onBeforeCompile = (shader) => {
     common(shader);
+    shader.uniforms.uTexSize = { value: new THREE.Vector2(tilesTex.image.width, tilesTex.image.height) };
+    shader.uniforms.uTileCellF = U.uTileCell;
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>
         attribute vec2 aUv2; attribute vec4 aAnim; attribute float aEmit; attribute vec2 aAlt;
@@ -59,11 +76,14 @@ export function makeGroundMaterial(tilesTex) {
         vWorldXZ = (modelMatrix * vec4(transformed, 1.0)).xz;`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
-        varying vec2 vUv2; varying float vHas2; varying float vEmit;`)
+        varying vec2 vUv2; varying float vHas2; varying float vEmit;
+        uniform vec2 uTileCellF;
+        ${PX}`)
       .replace("#include <map_fragment>", `
-        vec4 baseC = texture2D(map, vMapUv);
+        vec2 c0 = floor(vMapUv / uTileCellF) * uTileCellF;
+        vec4 baseC = texture2D(map, pxaa(vMapUv, vec4(c0, c0 + uTileCellF)));
         vec4 ovC = vec4(0.0);
-        if (vHas2 > 0.5) { ovC = texture2D(map, vUv2); baseC.rgb = mix(baseC.rgb, ovC.rgb, ovC.a); }
+        if (vHas2 > 0.5) { vec2 c1 = floor(vUv2 / uTileCellF) * uTileCellF; ovC = texture2D(map, pxaa(vUv2, vec4(c1, c1 + uTileCellF))); baseC.rgb = mix(baseC.rgb, ovC.rgb, ovC.a); }
         diffuseColor *= baseC;
         diffuseColor.rgb *= 1.0 - uWet * 0.18;
         ${CLOUD_FRAG}`)
@@ -96,13 +116,14 @@ const SPRITE_VERT_HEAD = `
   attribute vec4 aTint;   // rgb multiply, a = alpha (for dither fade)
   attribute float aSway;  // wind sway amount (0 = rigid)
   uniform float uTime; uniform float uWindAmt;
-  varying vec4 vTint;
+  varying vec4 vTint; varying vec4 vFrame;
 `;
 const SPRITE_UV = `
   {
     float fr = aAnim.x > 1.0 ? floor(mod(uTime * aAnim.y + aAnim.z, aAnim.x)) : 0.0;
     float ux = aAnim.w > 0.5 ? 1.0 - uv.x : uv.x;
     vMapUv = vec2(aRect.x + (fr + ux) * aRect.z, aRect.y + (1.0 - uv.y) * aRect.w);
+    vFrame = vec4(aRect.x + fr * aRect.z, aRect.y, aRect.x + (fr + 1.0) * aRect.z, aRect.y + aRect.w);
     vTint = aTint;
   }
 `;
@@ -115,6 +136,7 @@ export function makeSpriteMaterial(atlasTex, { charPalette = null, receiveSun = 
   if (charPalette) m.defines.CHAR_PALETTE = "";
   m.onBeforeCompile = (shader) => {
     common(shader);
+    shader.uniforms.uTexSize = { value: new THREE.Vector2(atlasTex.image.width, atlasTex.image.height) };
     if (charPalette) shader.uniforms.uPal = { value: charPalette };
     shader.vertexShader = shader.vertexShader
       .replace("#include <common>", `#include <common>
@@ -154,12 +176,17 @@ export function makeSpriteMaterial(atlasTex, { charPalette = null, receiveSun = 
         }`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
-        varying vec4 vTint;
+        varying vec4 vTint; varying vec4 vFrame;
+        ${PX}
         #ifdef CHAR_PALETTE
           uniform sampler2D uPal; varying float vPal;
         #endif`)
       .replace("#include <map_fragment>", `
-        vec4 sc = texture2D(map, vMapUv);
+        #ifdef CHAR_PALETTE
+          vec4 sc = texture2D(map, vMapUv); // index data: must be exact texels
+        #else
+          vec4 sc = texture2D(map, pxaa(vMapUv, vFrame));
+        #endif
         #ifdef CHAR_PALETTE
           if (sc.a > 0.5) {
             int part = int(sc.r * 255.0 / 16.0);
@@ -201,7 +228,7 @@ export function makeSpriteDepthMaterial(atlasTex) {
         ${SPRITE_UV}`);
     shader.fragmentShader = shader.fragmentShader
       .replace("#include <common>", `#include <common>
-        varying vec4 vTint;`)
+        varying vec4 vTint; varying vec4 vFrame;`)
       .replace("#include <alphatest_fragment>", `if (diffuseColor.a * vTint.a < 0.5) discard;`);
   };
   m.customProgramCacheKey = () => "sprite-depth";
