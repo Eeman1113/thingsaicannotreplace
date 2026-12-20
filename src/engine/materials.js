@@ -107,9 +107,11 @@ const SPRITE_UV = `
   }
 `;
 
-export function makeSpriteMaterial(atlasTex, { charPalette = null, receiveSun = true } = {}) {
-  const m = new THREE.MeshLambertMaterial({ map: atlasTex, alphaTest: 0.5, side: THREE.DoubleSide });
+export function makeSpriteMaterial(atlasTex, { charPalette = null, receiveSun = true, blend = false } = {}) {
+  const m = new THREE.MeshLambertMaterial({ map: atlasTex, alphaTest: blend ? 0.01 : 0.5, side: THREE.DoubleSide });
   m.defines = { USE_CLOUDS: "" };
+  // soft particles (smoke, steam, motes) blend smoothly instead of screen-door dithering
+  if (blend) { m.defines.SPRITE_BLEND = ""; m.transparent = true; m.depthWrite = false; }
   if (charPalette) m.defines.CHAR_PALETTE = "";
   m.onBeforeCompile = (shader) => {
     common(shader);
@@ -166,11 +168,13 @@ export function makeSpriteMaterial(atlasTex, { charPalette = null, receiveSun = 
           }
         #endif
         sc.a *= vTint.a;
+        #ifndef SPRITE_BLEND
         if (sc.a < 0.98 && sc.a > 0.02) { if (sc.a < bayer4(gl_FragCoord.xy)) discard; else sc.a = 1.0; }
+        #endif
         diffuseColor *= vec4(sc.rgb * vTint.rgb, sc.a);
         ${CLOUD_FRAG}`);
   };
-  m.customProgramCacheKey = () => (charPalette ? "sprite-char" : "sprite");
+  m.customProgramCacheKey = () => (charPalette ? "sprite-char" : blend ? "sprite-blend" : "sprite");
   return m;
 }
 

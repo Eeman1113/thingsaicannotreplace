@@ -40,7 +40,7 @@ export class World {
   surface(x, y) {
     if (!this.inside(x, y)) return 0;
     const i = y * this.W + x;
-    return this.height[i] * STEP - ((this.flags[i] & F_WATER) ? WATER_DROP : 0);
+    return (this.flags[i] & F_WATER) ? Math.max(this.height[i], 1) * STEP - WATER_DROP : this.height[i] * STEP;
   }
   // smooth ground height under a continuous point, for characters (steps blend over a tiny ramp)
   groundAt(fx, fz) {

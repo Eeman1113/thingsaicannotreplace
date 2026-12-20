@@ -90,7 +90,7 @@ export class Particles {
   // drop everything (after a teleport the old particles would hang in mid air far away)
   clear() { this.n = 0; }
 
-  draw(batch, night) {
+  draw(batch, night, soft) {
     const glowV = 1.4 + night * 1.5;
     for (let i = 0; i < this.n; i++) {
       const ki = this.kind[i], K = this.K[ki], arr = this.spr[ki];
@@ -101,7 +101,9 @@ export class Particles {
       const sc = (K.scale || 1) * (1 + (K.grow || 0) * t);
       const fr = info.frames > 1 ? Math.floor((t * info.frames * 2 + this.ph[i]) % info.frames) : -1;
       const glow = this.glows[ki] ? glowV : 1;
-      batch.add(info, this.x[i], this.y[i], this.z[i], false, 0, glow, glow, glow, a, sc, fr);
+      // see-through things (smoke, steam, motes, any fading particle) go to the blended batch
+      const b = soft && (K.fade || a < 0.98) ? soft : batch;
+      b.add(info, this.x[i], this.y[i], this.z[i], false, 0, glow, glow, glow, a, sc, fr);
     }
   }
 }

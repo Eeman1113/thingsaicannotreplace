@@ -282,13 +282,15 @@ class Game {
   pickStart() {
     const W = this.world;
     // a village near the middle, prefer a lively category
+    // best first impression: a green, lively village near the middle, ideally brick-and-earth builders
     let best = null, bd = 1e9;
     for (const s of W.settlements) {
       if (s.camp) continue;
-      if (CATS[s.cat].id !== "earth") continue;
       const bb = W.biome[s.y * W.W + s.x];
-      if (bb !== B.PLAINS && bb !== B.MEADOW) continue;
-      const d = Math.hypot(s.x - W.W * 0.5, s.y - W.H * 0.55) - s.entries.length * 3;
+      if (bb !== B.PLAINS && bb !== B.MEADOW && bb !== B.HILLS) continue;
+      const cid = CATS[s.cat].id;
+      const bonus = cid === "earth" ? 260 : cid === "food" || cid === "land" || cid === "fiber" ? 120 : 0;
+      const d = Math.hypot(s.x - W.W * 0.5, s.y - W.H * 0.55) - s.entries.length * 3 - bonus;
       if (d < bd) { bd = d; best = s; }
     }
     if (!best) best = W.settlements.find((s) => !s.camp) || W.settlements[0];
@@ -327,6 +329,10 @@ class Game {
     this.chunks.radius = q.radius;
     this.dynBatch = new SpriteBatch(this.spriteMat, this.spriteDepth, 1600, { dynamic: true });
     this.scene.add(this.dynBatch.mesh);
+    this.softMat = makeSpriteMaterial(A.spriteTex, { blend: true });
+    this.softBatch = new SpriteBatch(this.softMat, null, 1000, { dynamic: true, shadows: false });
+    this.softBatch.mesh.renderOrder = 2;
+    this.scene.add(this.softBatch.mesh);
     this.particles = new Particles(A, 900);
     this.initGpuTimer();
     this.particles.quality = q.particles;
@@ -1030,7 +1036,9 @@ class Game {
     // dynamic sprites
     const db = this.dynBatch;
     db.clear();
-    this.particles.draw(db, night);
+    this.softBatch.clear();
+    this.particles.draw(db, night, this.softBatch);
+    this.softBatch.commit();
     for (const a of this.animals) {
       const info = a.moving ? a.walk || a.idle : a.idle || a.walk;
       if (info) db.add(info, a.x, this.world.surface(Math.floor(a.x), Math.floor(a.z)), a.z, a.flip, a.x * 3);

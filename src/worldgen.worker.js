@@ -413,6 +413,30 @@ function generate({ seed, entries, foot, decoKinds }) {
       }
     }
   }
+  // variety: no village should be a row of identical workplaces. Keep at most 3 of any
+  // non-water station per village; swap the extras with other villages' different stations.
+  {
+    const vil = plan.filter((p) => !p.camp);
+    const wetSt = new Set(["dock", "boat", "net_rack", "lifeguard_tower"].map((n) => STATIONS.indexOf(n)));
+    const cnt = (p, st) => p.entries.reduce((n, e) => n + (entries[e][1] === st ? 1 : 0), 0);
+    for (let pass = 0; pass < 2; pass++) for (const p of vil) {
+      const seen = new Map();
+      for (let a = 0; a < p.entries.length; a++) {
+        const st = entries[p.entries[a]][1];
+        if (wetSt.has(st)) continue;
+        const n = (seen.get(st) || 0) + 1; seen.set(st, n);
+        if (n <= 3) continue;
+        for (let tries = 0; tries < 30; tries++) {
+          const q = vil[Math.floor(rnd() * vil.length)];
+          if (q === p || !q.entries.length) continue;
+          const b2 = Math.floor(rnd() * q.entries.length), st2 = entries[q.entries[b2]][1];
+          if (st2 === st || wetSt.has(st2) || cnt(q, st) >= 3 || cnt(p, st2) >= 3) continue;
+          const t = p.entries[a]; p.entries[a] = q.entries[b2]; q.entries[b2] = t;
+          break;
+        }
+      }
+    }
+  }
   // camps after villages so villages take the good spots
   plan.sort((a, b) => (a.camp ? 1 : 0) - (b.camp ? 1 : 0));
 
