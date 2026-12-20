@@ -72,10 +72,11 @@ export class Renderer {
         uHaze: { value: new THREE.Color(0.75, 0.86, 0.95) }, uHazeAmt: { value: 0.12 },
         uShadowTint: { value: new THREE.Vector3(-0.02, 0.0, 0.05) }, uHighTint: { value: new THREE.Vector3(0.05, 0.03, -0.02) },
         uShimmer: { value: 0 }, uTint: { value: new THREE.Vector3(1, 1, 1) },
+        uGreenDesat: { value: 0.5 }, uGreenDim: { value: 0.1 },
       },
       vertexShader: FS_VERT,
       fragmentShader: /* glsl */ `
-        uniform sampler2D tSharp, tBlur, tBloom; uniform float uDof, uBloom, uNight, uVig, uSat, uFade, uFocus, uTime, uMargin, uRays, uHazeAmt, uShimmer;
+        uniform sampler2D tSharp, tBlur, tBloom; uniform float uDof, uBloom, uNight, uVig, uSat, uFade, uFocus, uTime, uMargin, uRays, uHazeAmt, uShimmer, uGreenDesat, uGreenDim;
         uniform vec3 uLift, uGain, uFadeCol, uRayCol, uHaze, uShadowTint, uHighTint, uTint; uniform vec2 uSize, uView, uOff, uRayDir; varying vec2 vUv;
         float h1(float n){ return fract(sin(n) * 43758.5453); }
         float n1(float x){ float i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f); return mix(h1(i), h1(i + 1.0), f); }
@@ -116,6 +117,16 @@ export class Renderer {
           float l = dot(c, vec3(0.299, 0.587, 0.114));
           c += uShadowTint * (1.0 - smoothstep(0.0, 0.55, l)) + uHighTint * smoothstep(0.45, 1.0, l);
           c = mix(vec3(l), c, uSat);
+          // tame vivid greens: grass and leaves get softer, a touch darker and warmer (olive, not neon)
+          float gd = clamp((c.g - max(c.r, c.b)) * 2.2, 0.0, 1.0);
+          float lg = dot(c, vec3(0.299, 0.587, 0.114));
+          c = mix(c, vec3(lg) * vec3(1.03, 1.04, 0.9), gd * uGreenDesat);
+          c *= 1.0 - gd * uGreenDim;
+          c.r += gd * 0.025;
+          // soft-clip chroma so nothing reads as neon (orange paths, red roofs, flowers)
+          float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
+          float chroma = mx - mn;
+          c = mix(vec3(lg), c, 1.0 / (1.0 + max(chroma - 0.32, 0.0) * 1.6));
           // gentle filmic shoulder so highlights roll off instead of clipping
           c = c / (1.0 + max(c - 0.82, 0.0) * 1.4);
           vec2 qv = vUv - 0.5; qv.x *= 1.25;

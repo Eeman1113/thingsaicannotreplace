@@ -688,7 +688,7 @@ class Game {
     }
     const h = this.clock.hour;
     const lowSun = h > 5.5 && h < 20 ? 0.6 + 0.6 * (1 - Math.sin(Math.min(1, Math.max(0, (h - 5.5) / 14)) * Math.PI)) : 0;
-    cu.uSat.value = L.sat * T.sat * (1 - rain * 0.2);
+    cu.uSat.value = L.sat * T.sat * 0.94 * (1 - rain * 0.2);
     cu.uVig.value = 0.3 + night * 0.25;
     cu.uTint.value.set(T.tint[0], T.tint[1], T.tint[2]);
     cu.uHaze.value.setRGB(T.haze[0], T.haze[1], T.haze[2]).lerp(L.fog, 0.35 + night * 0.5);
