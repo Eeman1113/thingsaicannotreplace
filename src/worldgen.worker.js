@@ -1610,6 +1610,48 @@ function decorate(C) {
       }
     }
   }
+  // roadside: a path is never hidden behind a tree. Tree sprites are tall and lean back over the
+  // tiles to their north, so the tiles just south of a road (and beside it) get no trees, the next
+  // band only small ones. In woods the cleared verge looks lightly logged: stumps, a fallen log,
+  // the odd broken dead tree set back from the path.
+  {
+    const kind = (n) => decoKinds.findIndex((d) => d.sprite === n) + 1;
+    const STUMP = kind("stump"), LOG = kind("log"), DEAD = kind("dead_tree"), SMALL = kind("oak_small"), BUSH = kind("bush");
+    const band = new Uint8Array(N); // 1 = must be clear of trees, 2 = small trees only
+    for (let y = 2; y < H - 6; y++) for (let x = 3; x < W - 3; x++) {
+      if (!(flags[y * W + x] & F_ROAD)) continue;
+      // big crowns are ~5 tiles wide and reach ~4-5 tiles north of their trunk
+      for (let dy = -1; dy <= 5; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const j = (y + dy) * W + x + dx;
+        if (j < 0 || j >= N) continue;
+        const v = (dy <= 3 && Math.abs(dx) <= 2) ? 1 : 2;
+        if (!band[j] || v < band[j]) band[j] = v;
+      }
+    }
+    const isTree = (d) => d && decoKinds[d - 1].tree;
+    for (let i = 0; i < N; i++) {
+      const b = band[i];
+      if (!b || !isTree(deco[i])) continue;
+      const bio = biome[i];
+      const woods = bio === B.FOREST || bio === B.JUNGLE || bio === B.HILLS || bio === B.MOUNTAIN || bio === B.TUNDRA;
+      const r = hash2(i % W, (i / W) | 0, S + 4242);
+      let nd = 0;
+      if (b === 1) {
+        // right by the path: cleared, with a few signs of felling in the woods
+        if (woods && r < 0.2 && STUMP) nd = STUMP;
+        else if (woods && r < 0.27 && LOG) nd = LOG;
+      } else {
+        // a step back: low growth, and now and then a snapped dead trunk
+        if (woods && r < 0.09 && DEAD) nd = DEAD;
+        else if (r < 0.42 && SMALL && (bio === B.PLAINS || bio === B.MEADOW || bio === B.HILLS || bio === B.FOREST)) nd = SMALL;
+        else if (r < 0.6 && BUSH) nd = BUSH;
+        else if (woods && r < 0.7 && STUMP) nd = STUMP;
+      }
+      deco[i] = nd;
+      flags[i] &= ~F_BLOCK;
+      if (nd && decoKinds[nd - 1].block) flags[i] |= F_BLOCK;
+    }
+  }
   // cliffs: block steps >=2
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
     const i = y * W + x;

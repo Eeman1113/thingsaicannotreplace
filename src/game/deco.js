@@ -58,4 +58,4 @@ export const DECO = [
 ];
 
 // worker needs only plain data
-export const decoForWorker = () => DECO.map((d) => ({ biomes: d.biomes, density: d.density || 0, cover: d.cover || 0, cluster: !!d.cluster, tree: !!d.tree, block: !!d.block, water: !!d.water, shore: !!d.shore }));
+export const decoForWorker = () => DECO.map((d) => ({ sprite: d.sprite, biomes: d.biomes, density: d.density || 0, cover: d.cover || 0, cluster: !!d.cluster, tree: !!d.tree, block: !!d.block, water: !!d.water, shore: !!d.shore }));
